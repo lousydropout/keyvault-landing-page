@@ -7,8 +7,8 @@ import Footer from "@/components/footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "keyvault",
-  description: "Blockchain-based password manager",
+  title: "Keyvault | Browser password manager",
+  description: "Manage passwords in Chrome or Brave and back up encrypted updates on Astar or Base with your wallet.",
   themeColor: "#0A0C13",
   colorScheme: "dark",
 };

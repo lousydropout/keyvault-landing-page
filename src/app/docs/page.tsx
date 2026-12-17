@@ -1,236 +1,189 @@
-import { Keyvault } from "@/components/keyvault";
+import Link from "next/link";
+import { store, wallet } from "@/components/links";
 
-export default function Documentation() {
+export const metadata = { title: "Set up, sync and restore | Keyvault" };
+const videos = [
+  ["wciwR8Zwf6Q", "Initial setup"],
+  ["aMRcr7iVhhc", "Adding a login"],
+  ["ps53kBl4ph0", "Syncing to a contract"],
+  ["KAmS5s0noT8", "Importing a key"],
+  ["PNsj-duYgJk", "Generating and publishing a keypair"],
+  ["bpCeuNbTv9U", "Encrypting a message"],
+  ["vecmiKWDPH4", "Decrypting a message"],
+];
+
+export default function Guide() {
   return (
-    <>
-      <main className="flex flex-col pt-12 pb-48 gap-8 max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl mb-12 text-primary font-bold">Documentation</h1>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">About Keyvault</h2>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> is a
-          <span className="font-semibold">
-            {" "}
-            not-for-profit, blockchain-based password manager
-          </span>{" "}
-          that prioritizes security, decentralization, and user control. Unlike
-          traditional password managers that rely on centralized servers,{" "}
-          <Keyvault /> <span className="font-semibold">
-            {" "}
-            removes middlemen
-          </span>{" "}
-          by storing encrypted credentials directly on the blockchain.
+    <article className="reading">
+      <p className="eyebrow">Desktop guide · Extension 0.2.0</p>
+      <h1>Set up Keyvault</h1>
+      <p className="lead">
+        You’ll need Chrome or Brave on a computer and a public wallet address.
+        To publish a backup, you’ll also need access to that wallet and enough
+        funds for the network fee.
+      </p>
+      <nav aria-label="Guide sections">
+        <a href="#encryption">Setup</a>
+        <a href="#logins">Logins</a>
+        <a href="#sync">Sync</a>
+        <a href="#restore">Restore</a>
+        <a href="#files">Import &amp; export</a>
+        <a href="#messages">Messages</a>
+      </nav>
+      <aside>
+        Already have a vault?{" "}
+        <a href="#restore">Restore it with your original key</a> before adding
+        passwords in a new browser.
+      </aside>
+      <h2 id="encryption">Create a vault and save the key</h2>
+      <ol>
+        <li>
+          <a href={store}>Install Keyvault</a> from the Chrome Web Store. Open
+          it from the browser’s Extensions menu.
+        </li>
+        <li>
+          At the <strong>pubkey</strong> prompt, paste your public wallet
+          address starting with <strong>0x</strong>. Select{" "}
+          <strong>Confirm</strong>, check the address and choose{" "}
+          <strong>Continue</strong>. Never enter your wallet’s private key or
+          recovery phrase.
+        </li>
+        <li>
+          Keyvault checks Astar and Base for existing records. For a new
+          address, it generates an encryption key. Choose{" "}
+          <strong>Download encryption key</strong> and save{" "}
+          <strong>encryption_key.json</strong> in a secure location outside your
+          browser.
+        </li>
+        <li>
+          Choose <strong>Done with setup</strong>. Open{" "}
+          <strong>Settings → Enabled Chains</strong> and check that the networks
+          you want to use are enabled.
+        </li>
+      </ol>
+      <aside>
+        The key file is unencrypted. Anyone with the file can decrypt records
+        made with that key. Store it separately from your password exports. You
+        can download another copy under{" "}
+        <strong>Settings → Download encryption key</strong> while you still have
+        access.
+      </aside>
+      <h2 id="logins">Save and fill a login</h2>
+      <p>
+        Open the extension and choose <strong>Actions → New Credential</strong>.
+        Check the site URL, enter the username and password, then choose{" "}
+        <strong>Add credential</strong>. Try a test login first.
+      </p>
+      <p>
+        On the sign-in page, check the domain in your address bar before
+        filling. Open <strong>Creds → Current Page</strong> and select the arrow
+        beside the matching login. Switch to <strong>All</strong> to find other
+        saved logins.
+      </p>
+      <h2 id="sync">Back up changes on Astar or Base</h2>
+      <p>
+        Saving a login leaves a pending change in this browser. To make it
+        available from the blockchain, publish it to your chosen network.
+      </p>
+      <ol>
+        <li>
+          In the extension, select <strong>Sync</strong>. Find Astar or Base and
+          choose <strong>Open</strong> in that row. This opens the{" "}
+          <a href={wallet}>wallet sync page</a> with the network selected.
+        </li>
+        <li>
+          Choose <strong>Connect</strong> and use the matching MetaMask account.
+          Check the address and network. If prompted, switch networks in your
+          wallet.
+        </li>
+        <li>
+          Keep that tab active. In the extension, return to{" "}
+          <strong>Sync</strong> and select <strong>Push</strong> on the same
+          row. The page receives the encrypted updates.
+        </li>
+        <li>
+          Review the transaction and <Link href="/pricing">network fee</Link> in
+          your wallet. Approve only the transactions you expect. Wait for
+          confirmation, then choose <strong>Refresh Status</strong> in the
+          extension.
+        </li>
+      </ol>
+      <p>
+        If the page still says it’s waiting, check the active tab and selected
+        account. If you already approved a transaction, check its status in your
+        wallet before trying again.
+      </p>
+      <aside>
+        Keyvault uses AES-256-GCM in your browser. On-chain ciphertext, wallet
+        addresses and transaction history are public. Editing or deleting a
+        login cannot erase earlier blockchain records.
+      </aside>
+      <h2 id="restore">Restore in another browser</h2>
+      <ol>
+        <li>
+          Before removing the original installation, check that your latest
+          changes have been published or <a href="#files">exported</a>. Make
+          sure you have the original encryption key.
+        </li>
+        <li>
+          Install Keyvault and enter the same public address. Select the network
+          or networks containing your data if prompted.
+        </li>
+        <li>
+          Choose <strong>Import encryption key</strong> and select your original
+          key file inside the extension. If no account is detected, check the
+          address and network availability. Use{" "}
+          <strong>Import existing encryption key</strong> if you’re restoring
+          from an export.
+        </li>
+        <li>
+          Check <strong>Creds → All</strong> for a recent login. If you also
+          have a password export, check the import rules below before relying on
+          it to restore changes.
+        </li>
+      </ol>
+      <p>
+        <strong>Reset account</strong> generates a new key. It cannot recover
+        records encrypted with a lost key. Connecting the wallet alone cannot
+        decrypt them either.
+      </p>
+      <h2 id="files">Import and export passwords</h2>
+      <p>
+        In <strong>Settings</strong>, choose{" "}
+        <strong>Export as Encrypted JSON</strong> to save a password file. This
+        export covers password entries. To restore it, first set up Keyvault
+        with the original encryption key. Then choose{" "}
+        <strong>Settings → Import from File</strong> and select the encrypted
+        export.
+      </p>
+      <p>
+        <strong>Export as CSV (unencrypted)</strong> produces a readable list of
+        passwords. Anyone with the CSV can read them. Use it only when
+        necessary. The same import button accepts Chrome password manager CSV
+        files. Import skips a login if its URL and username already exist. Check
+        for missing or older passwords before syncing.
+      </p>
+      <h2 id="messages">Encrypted messages</h2>
+      <p>
+        For OpenPGP messages, use <strong>Actions → Generate Keypair</strong>{" "}
+        and <strong>Actions → Encrypt / Decrypt</strong>. These message keys
+        serve a different purpose from the encryption key you use to restore a
+        vault.
+      </p>
+      <details>
+        <summary>Earlier video guides</summary>
+        <p>
+          These recordings may show older screens. Follow the steps above for
+          version 0.2.0.
         </p>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          Currently, <Keyvault /> operates on the{" "}
-          <span className="font-semibold"> Astar EVM Mainnet</span>, but future
-          expansions to other blockchains are planned.
-        </p>
-
-        <h2 id="encryption" className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">
-          Security & Encryption
-        </h2>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> encrypts all credentials using{" "}
-          <span className="font-semibold"> 256-bit AES-GCM</span>, a highly
-          secure, quantum-resistant encryption standard. Importantly,
-          <span className="font-semibold">
-            {" "}
-            you alone hold your encryption key
-          </span>
-          —
-          <Keyvault /> never has access to it. This ensures total security, but
-          also means that{" "}
-          <span className="font-semibold">
-            {" "}
-            if you lose your encryption key, you will lose access to your
-            credentials permanently
-          </span>
-          .
-        </p>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          256-bit AES-GCM is trusted by governments and security professionals
-          worldwide. Even with quantum computing advancements, brute-forcing a
-          256-bit encryption key remains infeasible.
-        </p>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">Getting Started</h2>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> is currently accessible via the{" "}
-          <span className="font-semibold">
-            {" "}
-            Chrome and Brave desktop browsers
-          </span>
-          . Install the extension from the{" "}
-          <a
-            className="underline text-accent hover:text-primary transition-colors duration-200"
-            rel="nofollow"
-            target="_blank"
-            href="https://chromewebstore.google.com/detail/keyvault-password-manager/mgdcnfdccekpbegddnhalbibogjohfoo"
-          >
-            Chrome Web Store
-          </a>
-          .
-        </p>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          The open-source code for <Keyvault /> can be found on{" "}
-          <a
-            className="underline text-accent hover:text-primary transition-colors duration-200"
-            rel="nofollow"
-            target="_blank"
-            href="https://github.com/lousydropout/keyvault"
-          >
-            Github
-          </a>
-          .
-        </p>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">Key Features</h2>
-        <ul className="text-base sm:text-lg list-disc list-inside space-y-2 text-gray-300 mb-6">
-          <li>
-            Decentralized and blockchain-based, ensuring no reliance on third
-            parties.
-          </li>
-          <li>Securely encrypt and store credentials using 256-bit AES-GCM.</li>
-          <li>
-            Access credentials anywhere, as long as the blockchain remains
-            operational.
-          </li>
-          <li>
-            Supports <span className="font-semibold"> message encryption</span>{" "}
-            using OpenPGP.js.
-          </li>
-          <li>
-            Allows exporting credentials in an encrypted JSON format for backup
-            purposes.
-          </li>
+        <ul>
+          {videos.map(([id, label]) => (
+            <li key={id}>
+              <a href={"https://youtube.com/shorts/" + id}>{label}</a>
+            </li>
+          ))}
         </ul>
-
-        <h3 className="text-2xl sm:text-3xl mt-8 mb-4 text-accent">
-          Encrypting Messages with <Keyvault />
-        </h3>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> allows users to{" "}
-          <span className="font-semibold">
-            {" "}
-            encrypt and decrypt messages securely
-          </span>
-          . Users can generate and publish a{" "}
-          <span className="font-semibold"> public key</span> to the <Keyvault />{" "}
-          smart contract. If <span className="font-semibold"> User A</span>{" "}
-          wants to send a private message to{" "}
-          <span className="font-semibold"> User B</span>,
-          <Keyvault /> will encrypt the message in such a way that only{" "}
-          <span className="font-semibold"> User B</span> can decrypt it.
-        </p>
-
-        <h3 className="text-2xl sm:text-3xl mt-8 mb-4 text-accent">
-          Exporting & Importing Credentials
-        </h3>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> allows users to export their credentials in an
-          <span className="font-semibold"> encrypted JSON file</span>. This
-          ensures that your credentials remain safe during transfer or backup.
-        </p>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          To import your credentials back into <Keyvault />, simply upload the
-          encrypted JSON file, and decrypt it using your{" "}
-          <span className="font-semibold"> original encryption key</span>.
-        </p>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">Video Guides</h2>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-4">
-          Watch these screencasts to see <Keyvault /> in action:
-        </p>
-        <ol className="text-base sm:text-lg list-decimal list-inside space-y-2 text-gray-300 mb-6">
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/wciwR8Zwf6Q?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Initializing the <Keyvault /> extension
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/aMRcr7iVhhc?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Adding a new credential
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/ps53kBl4ph0?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Syncing your credentials to the smart contract
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/KAmS5s0noT8?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Importing encryption key
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/PNsj-duYgJk?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Generating and publishing an encryption keypair
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/bpCeuNbTv9U?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Encrypting a message that only your friend can read
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/vecmiKWDPH4?feature=share"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Decrypting a message
-            </a>
-          </li>
-          <li>
-            <a
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-              href="https://youtube.com/shorts/new_video_link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Exporting and importing credentials
-            </a>
-          </li>
-        </ol>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">Future Plans</h2>
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          More features are in development, including support for additional
-          blockchains, expanded browser compatibility, and mobile app support.
-        </p>
-      </main>
-    </>
+      </details>
+    </article>
   );
 }

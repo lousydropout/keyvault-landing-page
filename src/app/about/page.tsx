@@ -1,100 +1,56 @@
-import { Keyvault } from "@/components/keyvault";
 import Link from "next/link";
+import { repo } from "@/components/links";
+export const metadata = { title: "About the project | Keyvault" };
 
 export default function About() {
   return (
-    <>
-      <main className="flex flex-col pt-12 pb-48 gap-8 max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl mb-12 text-primary font-bold">About</h1>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">About the project</h2>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> is a{" "}
-          <span className="font-semibold"> not-for-profit</span>,
-          blockchain-based password manager designed to offer true ownership and
-          security over your credentials. Unlike traditional password managers
-          that rely on centralized servers or third-party identity providers,{" "}
-          <Keyvault /> <span className="font-semibold"> removes middlemen</span>{" "}
-          by leveraging blockchain technology. Your encrypted credentials are
-          stored directly on the blockchain, ensuring that no single
-          entity—whether a company, website administrator, or social login
-          provider—has control over your data.
-        </p>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          <Keyvault /> was proudly developed as part of{" "}
-          <span className="font-semibold">
-            {" "}
-            Astar&apos;s Unstoppable Community Grant program
-          </span>{" "}
-          and is currently deployed on the{" "}
-          <span className="font-semibold"> Astar EVM Mainnet</span>. Our goal is
-          to provide a{" "}
-          <span className="font-semibold">
-            {" "}
-            decentralized and censorship-resistant
-          </span>{" "}
-          password management solution where users have full control, free from
-          corporate oversight or reliance on a central authority.
-        </p>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          For more details, check out our{" "}
-          <Link href="/docs" className="text-accent hover:text-primary underline transition-colors duration-200">
-            Documentation
-          </Link>
-          .
-        </p>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          An early version of this project was submitted to the Polkadot ink!
-          Hackathon in Oct/Nov 2023.
-        </p>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          Tina Bregović has provided an insightful write-up of the event, which
-          is available on Medium under the title{" "}
-          <a
-            className="text-accent hover:text-primary underline transition-colors duration-200"
-            href="https://www.blog.encode.club/polkadot-ink-hackathon-powered-by-encode-club-prizewinners-and-summary-0ee9efac42ea#a067"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Polkadot ink! Hackathon powered by Encode Club—Prizewinners and
-            Summary
-          </a>
-          .
-        </p>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          Further, while the project did not place in the Astar Bounty track,
-          which offered winners &ldquo;exclusive access to a mentor programme
-          with Astar,&rdquo; I received invaluable encouragement from
-          Astar&apos;s Sofiya Vasylyeva. Her words of encouragement and periodic
-          check-ins on my progress have significantly contributed to the
-          continued development of this project. Without her support, the
-          journey to this point would have been much longer and more
-          challenging.
-        </p>
-
-        <h2 className="text-3xl sm:text-4xl mt-8 mb-4 text-accent">About the team</h2>
-
-        <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-          Thus far, this project has been a solo endeavor by me, Vincent Chan,
-          who often goes by the handle lousydropout. I am a cloud developer who
-          has caught the blockchain bug, graduated{" "}
-          <a
-            className="text-accent hover:text-primary underline transition-colors duration-200"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://kodadot.xyz/ahp/gallery/56-6"
-          >
-            Polkadot Blockchain Academy at Berkeley
-          </a>
-          , and has been exploring the possibilities of blockchain.
-        </p>
-      </main>
-    </>
+    <article className="reading">
+      <p className="eyebrow">About Keyvault</p>
+      <h1>About the project</h1>
+      <p className="lead">
+        Keyvault is a password manager for people who want to keep their own
+        encryption key and choose where to back up their logins.
+      </p>
+      <p>
+        I’m Vincent Chan, also known as{" "}
+        <a href="https://github.com/lousydropout">lousydropout</a>. I’m a cloud
+        developer and a graduate of the{" "}
+        <a href="https://kodadot.xyz/ahp/gallery/56-6">
+          Polkadot Blockchain Academy at Berkeley
+        </a>
+        . Keyvault is my open-source, not-for-profit project.
+      </p>
+      <h2>How it works</h2>
+      <p>
+        The extension encrypts passwords in your browser. You decide when to
+        publish encrypted updates to Astar or Base. Your wallet approves the
+        transaction. Your encryption key lets you read the records again.
+      </p>
+      <p>
+        That choice comes with responsibility. The blockchain keeps a public
+        history of encrypted updates. I can’t recover a lost key or remove past
+        transactions.{" "}
+        <Link href="/docs#encryption">Learn how to protect your key</Link>.
+      </p>
+      <h2>Where it started</h2>
+      <p>
+        I submitted an early version to the{" "}
+        <a href="https://www.blog.encode.club/polkadot-ink-hackathon-powered-by-encode-club-prizewinners-and-summary-0ee9efac42ea#a067">
+          2023 Polkadot ink! Hackathon
+        </a>
+        . The project didn’t place in the Astar bounty track, but Sofiya
+        Vasylyeva at Astar kept checking in and encouraging me to continue.
+      </p>
+      <p>
+        I developed Keyvault as part of Astar’s Unstoppable Community Grant
+        program.
+      </p>
+      <h2>Explore the code</h2>
+      <p>
+        You can <a href={repo}>read the source on GitHub</a> or{" "}
+        <a href={repo + "/issues"}>report a problem</a>. Keep passwords, key
+        files and recovery phrases out of public reports.
+      </p>
+    </article>
   );
 }

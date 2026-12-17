@@ -19,8 +19,8 @@ const config: Config = {
       },
       colors: {
         "dark-blue": "#0A0C13",
-        primary: "#9F7AEA",
-        accent: "#4698A7",
+        primary: "#bbaaff",
+        accent: "#87decd",
       },
     },
   },

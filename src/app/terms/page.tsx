@@ -1,7 +1,7 @@
 export default function Terms() {
   return (
     <>
-      <main className="flex flex-col pt-12 pb-48 gap-8 max-w-4xl mx-auto">
+      <article className="flex flex-col pt-12 pb-48 gap-8 max-w-4xl mx-auto">
         <h1 className="text-4xl sm:text-5xl mb-12 text-primary font-bold">Terms and Conditions</h1>
         <div className="mb-8">
           <p className="text-base sm:text-lg text-gray-300 mb-4">
@@ -94,7 +94,7 @@ export default function Terms() {
           commitment to comply with them. If you do not agree with any part of
           these terms, please do not use Keyvault.
         </p>
-      </main>
+      </article>
     </>
   );
 }

@@ -1,186 +1,86 @@
-import { Keyvault } from "@/components/keyvault";
 import Link from "next/link";
+export const metadata = { title: "Frequently asked questions | Keyvault" };
 
 export default function FAQ() {
-  const faqs = [
-    {
-      question: "How does blockchain storage work?",
-      answer: (
-        <>
-          <Keyvault /> stores your encrypted credentials directly on the blockchain
-          using smart contracts. When you save a credential, it&apos;s encrypted
-          on your device using your encryption key, and only the encrypted data is
-          sent to the blockchain. This means your credentials are decentralized and
-          accessible from anywhere, as long as the blockchain remains operational.
-          Unlike traditional password managers that rely on centralized servers,
-          there&apos;s no single point of failure or third-party control.
-        </>
-      ),
-    },
-    {
-      question: "What happens if I lose my encryption key?",
-      answer: (
-        <>
-          If you lose your encryption key, you will permanently lose access to
-          your encrypted credentials. This is by design for security purposes—since
-          <Keyvault /> never has access to your encryption key, we cannot recover
-          your data. It&apos;s crucial to securely backup your encryption key in a
-          safe location. We recommend storing it in a secure physical location or
-          using a secondary encrypted backup method.
-        </>
-      ),
-    },
-    {
-      question: "Is Keyvault really free?",
-      answer: (
-        <>
-          Yes, <Keyvault /> is completely free to use. We do not charge any fees
-          for storing or managing your credentials. However, because your data is
-          stored on the blockchain, you will incur gas fees required by the
-          blockchain network to process transactions. These fees are determined by
-          the network and are not collected by <Keyvault />. Currently on Astar
-          EVM mainnet, storing one encrypted credential costs approximately $0.01
-          USD.
-        </>
-      ),
-    },
-    {
-      question: "How secure is 256-bit AES-GCM encryption?",
-      answer: (
-        <>
-          256-bit AES-GCM is a military-grade encryption standard trusted by
-          governments and security professionals worldwide. It&apos;s considered
-          quantum-resistant, meaning even with future quantum computing
-          advancements, brute-forcing a 256-bit encryption key remains infeasible.
-          Combined with the fact that you alone hold the encryption key, this
-          provides exceptional security for your credentials.
-        </>
-      ),
-    },
-    {
-      question: "Can I use Keyvault on mobile?",
-      answer: (
-        <>
-          Currently, <Keyvault /> is available for Chrome and Brave desktop
-          browsers only. Mobile app support is planned for future releases. For
-          the latest updates on mobile availability, check our{" "}
-          <Link
-            href="/docs"
-            className="text-accent hover:text-primary underline transition-colors duration-200"
-          >
-            documentation
-          </Link>{" "}
-          or follow the project on{" "}
-          <a
-            href="https://github.com/lousydropout/keyvault"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent hover:text-primary underline transition-colors duration-200"
-          >
-            GitHub
-          </a>
-          .
-        </>
-      ),
-    },
-    {
-      question: "What blockchains are supported?",
-      answer: (
-        <>
-          Currently, <Keyvault /> operates on the{" "}
-          <span className="font-semibold">Astar EVM Mainnet</span>. Future
-          expansions to other blockchains are planned. The goal is to provide
-          users with options across multiple blockchain networks while maintaining
-          the same level of security and decentralization.
-        </>
-      ),
-    },
-    {
-      question: "How do I get started with Keyvault?",
-      answer: (
-        <>
-          Getting started is easy! Install the <Keyvault /> extension from the{" "}
-          <a
-            href="https://chromewebstore.google.com/detail/keyvault-password-manager/mgdcnfdccekpbegddnhalbibogjohfoo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent hover:text-primary underline transition-colors duration-200"
-          >
-            Chrome Web Store
-          </a>
-          . After installation, you&apos;ll be prompted to create or import an
-          encryption key. Once set up, you can start adding and managing your
-          credentials securely. For detailed instructions, check out our{" "}
-          <Link
-            href="/docs"
-            className="text-accent hover:text-primary underline transition-colors duration-200"
-          >
-            documentation
-          </Link>{" "}
-          and video guides.
-        </>
-      ),
-    },
-    {
-      question: "Can I export my credentials?",
-      answer: (
-        <>
-          Yes, <Keyvault /> allows you to export your credentials in an encrypted
-          JSON format. This ensures your credentials remain secure during transfer
-          or backup. You can import the encrypted JSON file back into{" "}
-          <Keyvault /> using your original encryption key. This feature is useful
-          for creating backups or migrating between devices.
-        </>
-      ),
-    },
-  ];
-
   return (
-    <>
-      <main className="flex flex-col pt-12 pb-48 gap-8 max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl mb-12 text-primary font-bold">
-          Frequently Asked Questions
-        </h1>
-
-        <div className="space-y-6">
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="bg-card border border-gray-800 rounded-xl p-6 shadow-lg hover:border-primary/30 transition-colors duration-200"
-            >
-              <h2 className="text-xl sm:text-2xl mb-4 text-accent font-semibold">
-                {faq.question}
-              </h2>
-              <p className="text-base sm:text-lg leading-relaxed text-gray-300">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 bg-card border border-gray-800 rounded-xl p-6 shadow-lg">
-          <p className="text-base sm:text-lg text-gray-300">
-            Still have questions? Check out our{" "}
-            <Link
-              href="/docs"
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-            >
-              documentation
-            </Link>{" "}
-            or visit our{" "}
-            <a
-              href="https://github.com/lousydropout/keyvault"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent hover:text-primary underline transition-colors duration-200"
-            >
-              GitHub repository
-            </a>
-            .
-          </p>
-        </div>
-      </main>
-    </>
+    <article className="reading">
+      <p className="eyebrow">Help</p>
+      <h1>Frequently asked questions</h1>
+      <details open>
+        <summary>Can I recover passwords with my wallet?</summary>
+        <p>
+          You need the original encryption key as well. If you still have a
+          working installation, use{" "}
+          <strong>Settings → Download encryption key</strong> before removing
+          it. Without a copy of the key or a working installation, Keyvault
+          cannot recover encrypted passwords.{" "}
+          <Link href="/docs#restore">Restore a vault</Link>.
+        </p>
+      </details>
+      <details>
+        <summary>Which browsers and networks can I use?</summary>
+        <p>
+          Use Chrome or Brave on desktop. The extension supports Astar EVM and
+          Base. Under <strong>Settings → Enabled Chains</strong>, choose which
+          networks appear in Sync. You can read this guide on a phone, but the
+          extension requires a desktop browser.
+        </p>
+      </details>
+      <details>
+        <summary>When will my edits appear in another browser?</summary>
+        <p>
+          Edits stay in the browser where you made them until you publish them.{" "}
+          <Link href="/docs#sync">Push your changes</Link> and wait for
+          confirmation. Check that the other browser uses the same wallet
+          address, encryption key and network. Refresh the credentials there
+          before editing again.
+        </p>
+      </details>
+      <details>
+        <summary>Why is the wallet page waiting for updates?</summary>
+        <p>
+          The website waits for the extension. Keep the wallet tab active,
+          connect the matching account and select <strong>Push</strong> beside
+          your chosen network in the extension. If you’ve already approved a
+          transaction, check your wallet before sending another.
+        </p>
+      </details>
+      <details>
+        <summary>What does a backup cost?</summary>
+        <p>
+          Keyvault charges no subscription fee. Publishing a backup costs a{" "}
+          <Link href="/pricing">network fee</Link>. Your wallet shows an
+          estimate before you approve.
+        </p>
+      </details>
+      <details>
+        <summary>What can people see on the blockchain?</summary>
+        <p>
+          They can see your public address, transaction activity and encrypted
+          records. The extension encrypts passwords before publishing. Anyone
+          who obtains your key can decrypt those records, including older
+          versions.
+        </p>
+      </details>
+      <details>
+        <summary>What if I shared my encryption key by mistake?</summary>
+        <p>
+          Treat passwords saved with that key as exposed. Change them directly
+          with each service, revoke active sessions and move future logins to a
+          fresh vault with a new key. Deleting an entry cannot erase old
+          on-chain copies.
+        </p>
+      </details>
+      <details>
+        <summary>Which file should I keep?</summary>
+        <p>
+          Keep your private encryption key file. Save an encrypted password
+          export separately if you want a file backup. The key contains no
+          passwords, and an encrypted export needs the matching key. A CSV
+          contains readable passwords.{" "}
+          <Link href="/docs#files">Compare export options</Link>.
+        </p>
+      </details>
+    </article>
   );
 }
-

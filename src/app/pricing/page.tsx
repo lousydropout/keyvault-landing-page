@@ -1,34 +1,37 @@
-import { Keyvault } from "@/components/keyvault";
-
+import Link from "next/link";
+export const metadata = { title: "Pricing and network fees | Keyvault" };
 export default function Pricing() {
   return (
-    <>
-      <main className="flex flex-col pt-12 pb-48 gap-8 max-w-4xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl mb-12 text-primary font-bold">Pricing</h1>
-        <div className="bg-card border border-gray-800 rounded-xl p-8 shadow-lg">
-          <h2 className="text-2xl sm:text-3xl mb-6 text-accent">Free to Use</h2>
-          <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-            <Keyvault /> is completely free to use; we do not charge anything for
-            storing or managing your credentials. However, because your encrypted
-            credentials are stored on the <Keyvault /> smart contract, you will
-            incur gas fees for storage. These fees are determined entirely by the
-            blockchain network and are required to process transactions.{" "}
-            <Keyvault /> does not profit from the gas fees.
-          </p>
-        </div>
-        <div className="bg-card border border-gray-800 rounded-xl p-8 shadow-lg">
-          <h2 className="text-2xl sm:text-3xl mb-6 text-accent">Gas Fees</h2>
-          <p className="text-base sm:text-lg leading-relaxed text-gray-300 mb-6">
-            Currently, <Keyvault /> operates on the
-            <span className="font-semibold italic"> Astar EVM mainnet</span>,
-            where the cost of storing one encrypted credential is approximately
-            <span className="font-semibold text-primary"> $0.01 USD</span> as of
-            <span className="font-semibold"> February 2025</span>. Gas fees may
-            vary depending on network conditions and may differ if <Keyvault />{" "}
-            expands to other blockchains in the future.
-          </p>
-        </div>
-      </main>
-    </>
+    <article className="reading">
+      <p className="eyebrow">Pricing</p>
+      <h1>Free to use. Pay the network when you publish.</h1>
+      <p className="lead">
+        Keyvault charges no subscription or storage fee. Saving, editing and
+        filling passwords in your browser costs nothing.
+      </p>
+      <h2>What costs money?</h2>
+      <p>
+        Publishing encrypted changes requires a blockchain transaction. You pay
+        the network in <strong>ASTR on Astar</strong> or{" "}
+        <strong>ETH on Base</strong>. Keyvault receives none of that fee.
+      </p>
+      <h2>How much will I pay?</h2>
+      <p>
+        The fee depends on the network, current demand and the data you send.
+        Several changes can go into one transaction. Larger updates may require
+        several approvals.
+      </p>
+      <aside>
+        Check the estimate in your wallet before each approval. Publishing to
+        both networks means paying a separate fee on each one.
+      </aside>
+      <h2>Can I wait?</h2>
+      <p>
+        Yes. Until you publish, pending changes are local to that browser.{" "}
+        <Link href="/docs#files">Export an encrypted copy</Link> before
+        switching browsers or removing the extension.
+      </p>
+      <Link href="/docs#sync">How to back up your changes →</Link>
+    </article>
   );
 }

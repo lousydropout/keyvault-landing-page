@@ -8,7 +8,8 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Keyvault | Browser password manager",
-  description: "Manage passwords in Chrome or Brave and back up encrypted updates on Astar or Base with your wallet.",
+  description:
+    "Manage passwords in Chrome or Brave and back up encrypted updates on Astar or Base with your wallet.",
 };
 
 export const viewport: Viewport = {
@@ -22,14 +23,19 @@ export default function HomeLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark bg-dark-blue gradient-mesh" style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+    <html
+      lang="en"
+      className="dark bg-dark-blue"
+      style={{ colorScheme: "dark" }}
+      suppressHydrationWarning
+    >
       <body
         className={`${inter.className} bg-dark-blue text-white min-h-screen w-full`}
-        style={{ backgroundColor: '#0A0C13', color: 'white' }}
+        style={{ backgroundColor: "#0A0C13", color: "white" }}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="wrap flex-1">{children}</main>
           <Footer />
         </div>
       </body>

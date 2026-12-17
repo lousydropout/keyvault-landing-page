@@ -6,6 +6,7 @@ export default function Footer() {
       <span>© {new Date().getFullYear()} Keyvault</span>
       <a href={store}>Chrome Web Store</a>
       <a href={repo}>GitHub</a>
+      <Link href="/security">Security</Link>
       <Link href="/terms">Terms &amp; Conditions</Link>
     </footer>
   );

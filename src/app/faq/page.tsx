@@ -6,6 +6,15 @@ export default function FAQ() {
     <article className="reading">
       <p className="eyebrow">Help</p>
       <h1>Frequently asked questions</h1>
+      <details>
+        <summary>Can AI or a quantum computer read my passwords?</summary>
+        <p>
+          Recent disclosures have not shown a practical break of AES-256 vault
+          encryption. Wallet signatures and encrypted messages have different
+          risks.{" "}
+          <Link href="/security">Read the security review and sources</Link>.
+        </p>
+      </details>
       <details open>
         <summary>Can I recover passwords with my wallet?</summary>
         <p>

@@ -638,3 +638,67 @@ button {
     font-size: 12px;
   }
 }
+.risk {
+  overflow-wrap: anywhere;
+}
+.layers {
+  margin: 28px 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #121420;
+}
+.layers dt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 24px 26px 0;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  font-weight: 620;
+  color: white;
+}
+.layers dt span {
+  font:
+    500 13px/1.5 ui-monospace,
+    monospace;
+  color: var(--mint);
+  letter-spacing: 0;
+}
+.layers dd {
+  padding: 10px 26px 24px;
+  font-size: 16px;
+}
+.layers dd + dt {
+  border-top: 1px solid var(--line);
+}
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 24px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.figures div {
+  padding: 22px 25px;
+  background: linear-gradient(130deg, #211c39, #131525);
+  border: 1px solid #39344f;
+  border-radius: 14px;
+}
+.figures strong {
+  display: block;
+  color: var(--iris);
+  font-size: 40px;
+  letter-spacing: -0.045em;
+}
+@media (max-width: 540px) {
+  .figures {
+    grid-template-columns: 1fr;
+  }
+  .layers dt,
+  .layers dd {
+    padding-inline: 18px;
+  }
+}

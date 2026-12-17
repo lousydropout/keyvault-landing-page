@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "STATIC_SITE=1 bun run build",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "redirects": [{ "source": "/", "destination": "/home", "permanent": true }]
+}

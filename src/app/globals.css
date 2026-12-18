@@ -524,7 +524,7 @@ button {
     inset: -8% -4%;
   }
 }
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .bar {
     min-height: 68px;
   }
@@ -727,4 +727,8 @@ button {
   .layers dd {
     padding-inline: 18px;
   }
+}
+.steps.papers {
+  border-top: 0;
+  padding-bottom: 0;
 }

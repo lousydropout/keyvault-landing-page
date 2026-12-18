@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { guide, pdf, privacy } from "@/components/links";
+import {
+  guide,
+  pdf,
+  privacy,
+  releaseZip,
+  repo,
+  wallet,
+} from "@/components/links";
 
 export const metadata = {
   title: "Keyvault 0.5.0 preview | GitHub sync, codes and passkeys",
@@ -19,15 +26,17 @@ export default function PreviewGuide() {
         vault key file. You can leave wallet setup and server sync off.
       </p>
       <aside>
-        <strong>Installed from the Chrome Web Store?</strong> The current
-        release is 0.2.0. Start with the <Link href="/docs">wallet guide</Link>.
-        Before upgrading,{" "}
+        <strong>Already have Keyvault?</strong> Check the version beside the
+        logo. If it says 0.2.0, start with the{" "}
+        <Link href="/docs">wallet guide</Link>. Before upgrading,{" "}
         <Link href="/docs#files">
           save your encryption key and an encrypted export
         </Link>
         . Keep the existing installation.
       </aside>
       <nav aria-label="Preview guide sections">
+        <a href="#install">Install</a>
+        <a href="#wallet">Wallet sync</a>
         <a href="#protection">Unlock settings</a>
         <a href="#github">GitHub setup</a>
         <a href="#logins">Logins</a>
@@ -35,6 +44,32 @@ export default function PreviewGuide() {
         <a href={guide}>Full guide ↗</a>
         <a href={pdf}>PDF ↗</a>
       </nav>
+      <h2 id="install">Install the 0.5.0 preview</h2>
+      <ol>
+        <li>
+          <a href={releaseZip}>Download the Chrome 0.5.0 ZIP</a> from the
+          Keyvault release. Extract it to a folder you’ll keep.
+        </li>
+        <li>
+          For a first test, use a separate browser profile. Open{" "}
+          <code>chrome://extensions</code> in Chrome or{" "}
+          <code>brave://extensions</code> in Brave. Turn on{" "}
+          <strong>Developer mode</strong> and choose{" "}
+          <strong>Load unpacked</strong>.
+        </li>
+        <li>
+          Select the folder containing <code>manifest.json</code>. Open Keyvault
+          from the Extensions menu and check for <strong>0.5.0</strong>.
+        </li>
+      </ol>
+      <p>
+        A separate installation starts with its own storage. To upgrade an
+        unpacked copy in place,{" "}
+        <a href={repo + "/blob/main/README.md#upgrading-an-unpacked-extension"}>
+          follow the upgrade steps
+        </a>
+        . Keep your original profile until you verify a restore.
+      </p>
       <h2 id="protection">Choose when to unlock</h2>
       <p>
         On <strong>Protect this browser</strong>, choose a passphrase of at
@@ -189,6 +224,45 @@ export default function PreviewGuide() {
       <p>
         For legacy backups, conflicts and wallet sync, see the{" "}
         <a href={guide}>illustrated user guide</a>.
+      </p>
+      <h2 id="wallet">Publish updates with a wallet</h2>
+      <p>
+        Use this route for blockchain storage. GitHub vaults sync in the
+        extension and can skip these steps.
+      </p>
+      <ol>
+        <li>
+          In the extension, choose <strong>Sync → Manual uploads</strong>.
+          Select <strong>Open</strong> beside Astar or Base.
+        </li>
+        <li>
+          On the <a href={wallet}>wallet sync page</a>, connect the same
+          MetaMask account you use with Keyvault. If you see{" "}
+          <strong>Ready for updates</strong>, keep that tab active.
+        </li>
+        <li>
+          Open the extension’s side panel again. Under{" "}
+          <strong>Sync → Manual uploads</strong>, select <strong>Push</strong>{" "}
+          for that network.
+        </li>
+        <li>
+          Check the account, network and fee in your wallet before approving.
+          Wait for confirmation. If the connection drops, check wallet activity
+          before retrying.
+        </li>
+      </ol>
+      <aside>
+        Keep passwords, recovery codes and vault key files off the wallet page.
+        Published ciphertext and transaction details are public.
+      </aside>
+      <h2>Other Keyvault guides</h2>
+      <p>
+        For manual transfers, see the{" "}
+        <a href={repo + "/blob/main/mobile/docs/user-guide.md"}>
+          mobile preview guide
+        </a>
+        . For read-only GitHub checks and Vercel status, see the{" "}
+        <a href={repo + "/blob/main/agent-cli/USER_GUIDE.md"}>agent guide</a>.
       </p>
     </article>
   );

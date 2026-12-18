@@ -1,0 +1,283 @@
+.tour {
+  max-width: 1000px;
+  margin: 66px auto 0;
+}
+.tour h1 {
+  font-size: clamp(38px, 4.6vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -0.061em;
+  font-weight: 650;
+  margin: 17px 0;
+}
+.tour h1 em {
+  color: var(--iris);
+  font-style: normal;
+}
+.lead {
+  color: #bec4d6;
+  line-height: 1.6;
+  font-size: 18px;
+  max-width: 760px;
+}
+.demo {
+  margin-top: 38px;
+  border: 1px solid #44445e;
+  background:
+    radial-gradient(ellipse at 80% 60%, #31285369, transparent 63%), #121420;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px #0003;
+  overflow: hidden;
+}
+.path,
+.path li,
+.record h3,
+.controls > div,
+.change,
+.controls small,
+.options {
+  display: flex;
+  align-items: center;
+}
+.path {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 5%;
+  gap: 24px;
+}
+.path li {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 580;
+  gap: 10px;
+}
+.path li:not(:last-child) {
+  flex: 1;
+}
+.path li:not(:last-child):after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  margin-left: 14px;
+  background: #41425a;
+}
+.path span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  background: #27283a;
+  border-radius: 50%;
+}
+.path [aria-current] {
+  color: var(--ink);
+}
+.path [aria-current] span {
+  background: var(--iris);
+  color: #16142c;
+  box-shadow: 0 0 0 4px #bbaaff14;
+}
+.path li.done,
+.path li.done span {
+  color: var(--mint);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 7%;
+  padding: 42px 5%;
+  align-items: center;
+}
+.copy h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.copy p,
+.controls p {
+  line-height: 1.6;
+  color: #bec4d6;
+}
+.copy label {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.copy select {
+  display: block;
+  margin-top: 7px;
+  padding: 11px 8px;
+  border-radius: 9px;
+  background: #212436;
+  border: 1px solid #54546e;
+  width: 100%;
+  font-weight: 470;
+}
+.options {
+  padding: 4px;
+  gap: 5px;
+  border-radius: 11px;
+  border: 1px solid #383b50;
+  background: #10111e;
+  margin-bottom: 14px;
+}
+.options button {
+  flex: 1;
+  padding: 9px;
+  font-size: 14px;
+  font-weight: 580;
+  color: #bcc3d5;
+}
+.options button[aria-pressed="true"] {
+  color: #e5ddff;
+  background: #393254;
+  border-radius: 7px;
+}
+.options button:hover,
+.change:hover {
+  color: var(--mint);
+}
+.record {
+  grid-row: 1/3;
+  grid-column: 2;
+  align-self: center;
+  border: 1px solid #4f4d6d;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #242539, #151624);
+  box-shadow: 0 12px 28px #0003;
+  min-width: 0;
+}
+.record h3 {
+  gap: 10px;
+  font-weight: 620;
+  font-size: 16px;
+  padding: 19px 22px;
+  border-bottom: 1px solid #393a50;
+}
+.record h3 svg {
+  color: var(--iris);
+}
+.record small {
+  margin-left: auto;
+  font: 600 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+}
+.login,
+.bytes {
+  padding: 20px 22px;
+  overflow-wrap: anywhere;
+}
+.login dt,
+.bytes b {
+  color: var(--muted);
+  font-weight: 480;
+  font-size: 13px;
+}
+.login dd,
+.bytes code {
+  display: block;
+  margin-top: 4px;
+}
+.login dd {
+  font-weight: 540;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.login dd:not(:last-child),
+.bytes code:not(:last-child) {
+  margin-bottom: 16px;
+}
+.bytes code {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #d7ccff;
+}
+.change {
+  font-size: 14px;
+  font-weight: 550;
+  gap: 9px;
+  justify-content: center;
+  padding: 16px 10px;
+  width: 100%;
+  border-top: 1px solid #393a50;
+  color: var(--iris);
+}
+.controls {
+  align-self: start;
+  margin-top: 22px;
+}
+.controls > div {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.controls p {
+  font-size: 14px;
+  color: #ffbabc;
+  margin-bottom: 16px;
+}
+.controls small {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 15px;
+}
+.controls small svg {
+  flex: none;
+  color: var(--mint);
+}
+@media (max-width: 780px) {
+  .tour {
+    margin: 36px auto 0;
+    max-width: 560px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .demo {
+    margin-top: 22px;
+  }
+  .grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 5%;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+  .record {
+    margin-top: 20px;
+    width: 100%;
+  }
+  .record h3,
+  .login,
+  .bytes {
+    padding: 14px 16px;
+  }
+  .path {
+    padding: 16px 5%;
+    gap: 8px;
+  }
+  .path li {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .path li:not(:last-child):after {
+    margin-left: 2px;
+  }
+  .path span {
+    width: 23px;
+    height: 23px;
+    font-size: 11px;
+  }
+  .controls {
+    width: 100%;
+  }
+  .controls > div {
+    gap: 12px;
+  }
+}

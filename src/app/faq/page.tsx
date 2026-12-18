@@ -9,9 +9,8 @@ export default function FAQ() {
       <details open>
         <summary>Do I need a wallet? Where is GitHub sync?</summary>
         <p>
-          The <Link href="/docs">Chrome Web Store version (0.2.0)</Link> uses a
-          wallet address. In the{" "}
-          <Link href="/preview#github">0.5.0 preview</Link>, choose{" "}
+          The <Link href="/docs">0.2.0 release</Link> uses a wallet address. In
+          the <Link href="/preview#github">0.5.0 preview</Link>, choose{" "}
           <strong>Use GitHub</strong> to sync with a private repository without
           a wallet.
         </p>

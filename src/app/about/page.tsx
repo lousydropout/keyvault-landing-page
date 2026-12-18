@@ -22,10 +22,9 @@ export default function About() {
       </p>
       <h2>How it works</h2>
       <p>
-        The Chrome Web Store release (0.2.0) encrypts passwords in your browser.
-        You decide when to publish encrypted updates to Astar or Base. Your
-        wallet approves the transaction. Your encryption key lets you read the
-        records again.
+        Keyvault 0.2.0 encrypts passwords in your browser. You decide when to
+        publish encrypted updates to Astar or Base. Your wallet approves the
+        transaction. Your encryption key lets you read the records again.
       </p>
       <p>
         That choice comes with responsibility. The blockchain keeps a public
@@ -37,6 +36,12 @@ export default function About() {
         The <Link href="/preview">0.5.0 preview</Link> adds a private GitHub
         repository as a storage option. You can sync and restore without a
         wallet. Keep the vault key file somewhere separate from the repository.
+      </p>
+      <p>
+        <Link href="/home#papers">
+          Read the white paper, mathematics and technical paper
+        </Link>{" "}
+        for the design, limits and verification steps.
       </p>
       <h2>Where it started</h2>
       <p>

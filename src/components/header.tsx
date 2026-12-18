@@ -48,6 +48,7 @@ export default function Header() {
           className={open ? "expanded" : ""}
         >
           {Object.entries({
+            "how-it-works": "How it works",
             docs: "Guide",
             preview: "0.5.0 preview",
             security: "Security",

@@ -15,7 +15,7 @@ const videos = [
 export default function Guide() {
   return (
     <article className="reading">
-      <p className="eyebrow">Chrome Web Store · 0.2.0</p>
+      <p className="eyebrow">Wallet guide · 0.2.0</p>
       <h1>Set up Keyvault</h1>
       <p className="lead">
         You’ll need Chrome or Brave on a computer and a public wallet address.
@@ -42,8 +42,9 @@ export default function Guide() {
       <h2 id="encryption">Create a vault and save the key</h2>
       <ol>
         <li>
-          <a href={store}>Install Keyvault</a> from the Chrome Web Store. Open
-          it from the browser’s Extensions menu.
+          Check the version of <a href={store}>Keyvault</a> in Chrome. For
+          0.5.0, use the <Link href="/preview">preview guide</Link>. For 0.2.0,
+          open it from the browser’s Extensions menu.
         </li>
         <li>
           At the <strong>pubkey</strong> prompt, paste your public wallet
@@ -96,7 +97,7 @@ export default function Guide() {
           <a href={wallet}>wallet sync page</a> with the network selected.
         </li>
         <li>
-          Choose <strong>Connect</strong> and use the matching MetaMask account.
+          Choose <strong>Connect wallet</strong> and use the matching MetaMask account.
           Check the address and network. If prompted, switch networks in your
           wallet.
         </li>

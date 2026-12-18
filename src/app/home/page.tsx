@@ -4,11 +4,36 @@ import {
   ArrowUpRight,
   Chrome,
   Github,
+  Download,
+  BookOpen,
+  Sigma,
+  Code2,
   KeyRound,
   ShieldCheck,
 } from "lucide-react";
 import Preview from "@/components/preview";
-import { store } from "@/components/links";
+import { store, releaseZip, papers } from "@/components/links";
+
+const publications = [
+  [
+    BookOpen,
+    "White paper",
+    "Who can read your logins? Who can restore them? Compare GitHub and wallet storage, including what happens if you lose a device.",
+    "white-paper.md",
+  ],
+  [
+    Sigma,
+    "The mathematics",
+    "Follow the keys from a browser passphrase to an encrypted vault. Work through a one-time code and see how a passkey signs a challenge.",
+    "mathematics.md",
+  ],
+  [
+    Code2,
+    "Technical paper",
+    "Trace a change across two browsers, see how Keyvault handles conflicting edits and learn how to test transaction recovery.",
+    "technical-paper.md",
+  ],
+] as const;
 
 const features = [
   [
@@ -54,22 +79,28 @@ export default function Home() {
             own private GitHub repository.
           </p>
           <div className="actions">
-            <Link href="/preview" className="primary">
-              Explore 0.5.0 <ArrowRight size={19} />
-            </Link>
+            <a href={releaseZip} className="primary">
+              <Download size={18} /> Download 0.5.0 ZIP
+            </a>
             <a href={store} className="textlink">
-              <Chrome size={18} /> Get 0.2.0 for Chrome{" "}
-              <ArrowUpRight size={15} />
+              <Chrome size={18} /> Chrome Web Store <ArrowUpRight size={15} />
             </a>
           </div>
           <p className="fine">
-            The Chrome Web Store version uses a wallet.{" "}
-            <Link href="/docs">Read the 0.2.0 guide</Link>
+            <Link href="/preview#install">Install the 0.5.0 preview</Link>
+            {" · "}Already on 0.2.0?{" "}
+            <Link href="/docs">Read the wallet guide</Link>
           </p>
         </div>
         <Preview />
       </section>
       <section className="steps">
+        <Link
+          className="textlink float-right text-[var(--iris)] max-md:float-none max-md:mb-6"
+          href="/how-it-works"
+        >
+          Try the interactive demo <ArrowRight size={17} />
+        </Link>
         <p className="eyebrow">What’s new in the preview</p>
         <h2>From your first login to your next device</h2>
         <div className="columns">
@@ -100,6 +131,24 @@ export default function Home() {
           Back up 0.2.0 <ArrowRight size={17} />
         </Link>
       </aside>
+      <section className="steps papers" id="papers">
+        <p className="eyebrow">Project papers · Chrome 0.5.0</p>
+        <h2>How Keyvault protects your logins</h2>
+        <div className="columns">
+          {publications.map(([Icon, title, summary, file]) => (
+            <div key={file}>
+              <div className="stepicon">
+                <Icon size={27} aria-hidden />
+              </div>
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <a href={papers + file} aria-label={title + " on GitHub"}>
+                Read on GitHub <ArrowUpRight size={16} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

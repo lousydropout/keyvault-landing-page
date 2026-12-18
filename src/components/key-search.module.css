@@ -76,7 +76,7 @@
   font-size: 23px;
   letter-spacing: -0.035em;
 }
-.chart h3 + small {
+.total + small {
   display: block;
   margin-top: 6px;
   color: #ffdc93;
@@ -172,5 +172,191 @@
   }
   .layout {
     gap: 12px;
+  }
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 16px;
+}
+.presets button {
+  padding: 11px 16px;
+  border: 1px solid #45455f;
+  border-radius: 10px;
+  color: #c8cddd;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.presets button:hover {
+  color: white;
+  border-color: var(--iris);
+}
+.presets button[aria-pressed="true"] {
+  background: #30294c;
+  color: #ddd4ff;
+  border-color: #8974c6;
+}
+.scenario {
+  border-left: 2px solid var(--iris);
+  padding-left: 16px;
+  max-width: 890px;
+  color: #c7cde0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.scenario strong {
+  display: block;
+  color: var(--iris);
+  margin-bottom: 4px;
+}
+.total {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 14px;
+  color: #c7cde0;
+}
+.total strong {
+  color: var(--iris);
+}
+.sources {
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 840px;
+  color: #c7cde0;
+}
+.sources summary,
+.sources a {
+  color: var(--iris);
+  cursor: pointer;
+}
+.sources summary:hover,
+.sources a:hover {
+  color: var(--mint);
+}
+.sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sources p,
+.sources ul {
+  margin-top: 12px;
+}
+.sources ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+@media (max-width: 700px) {
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .presets button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 2px;
+  }
+  .scenario {
+    font-size: 14px;
+    padding-left: 12px;
+  }
+}
+
+.cost {
+  border-block: 1px solid var(--line);
+  padding: 24px 0;
+  margin-bottom: 22px;
+}
+.cost h3 {
+  font-size: 23px;
+  letter-spacing: -0.035em;
+  font-weight: 630;
+}
+.cost p {
+  color: #bdc3d6;
+  font-size: 15px;
+  max-width: 850px;
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.fields label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fields input {
+  margin-top: 8px;
+  display: block;
+  width: 100%;
+  background: #131521;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #45455f;
+  color: var(--ink);
+}
+.bill table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.bill th,
+.bill td {
+  text-align: left;
+  padding: 9px 12px;
+  font-weight: 500;
+}
+.bill th {
+  color: #bdc3d6;
+  font-size: 14px;
+}
+.bill tbody {
+  background: #191b2b;
+}
+.bill td:last-child {
+  color: var(--mint);
+  font-weight: 620;
+}
+@media (max-width: 700px) {
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .fields label {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .fields input {
+    width: 46%;
+    flex-shrink: 0;
+    margin: 0;
+  }
+  .bill th,
+  .bill td {
+    font-size: 12px;
+    padding: 7px 4px;
+    overflow-wrap: anywhere;
+  }
+  .bill table {
+    table-layout: fixed;
+  }
+  .bill th:last-child {
+    width: 30%;
   }
 }

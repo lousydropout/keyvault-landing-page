@@ -100,7 +100,7 @@ footer span {margin-right:auto}
 </header>
 <main class="wrap">
 <article>
-<p class="kicker">Chrome 0.5.0 · December 2026</p>
+<p class="kicker">Chrome storage design · 0.5.0 to 0.6.1 · December 2026</p>
 <h1>Keyvault technical paper</h1>
 <nav class="tools" aria-label="Paper formats">
 <a class="pdf" href="technical-paper.pdf" download="keyvault-technical-paper.pdf"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
@@ -110,9 +110,13 @@ footer span {margin-right:auto}
 <details class="contents"><summary>On this page</summary><a href="#abstract-and-scope">Abstract and scope</a>
 <a href="#component-boundaries">Component boundaries</a>
 <a href="#local-persistence">Local persistence</a>
+<a href="#what-isolates-a-saved-password">What isolates a saved password?</a>
+<a href="#from-the-side-panel-to-a-sign-in-form">From the side panel to a sign-in form</a>
 <a href="#profile-lifecycle-and-key-rotation">Profile lifecycle and key rotation</a>
 <a href="#repository-setup-and-migration">Repository setup and migration</a>
 <a href="#github-replication">GitHub replication</a>
+<a href="#one-revision-log-on-two-storage-systems">One revision log on two storage systems</a>
+<a href="#numbered-batches-and-checkpoints">Numbered batches and checkpoints</a>
 <a href="#concurrent-edits-and-lost-replies">Concurrent edits and lost replies</a>
 <a href="#snapshot-size-and-work-per-edit">Snapshot size and work per edit</a>
 <a href="#blockchain-publication">Blockchain publication</a>
@@ -121,8 +125,8 @@ footer span {margin-right:auto}
 <a href="#authentication-and-other-clients">Authentication and other clients</a>
 <a href="#verification">Verification</a></details>
 <h2 id="abstract-and-scope">Abstract and scope</h2>
-<p>Keyvault has two replication paths with different units of consistency. GitHub stores a signed snapshot of a revision log. Blockchain mode publishes batches of encrypted entries and can use an independent server to exchange edits before publication. A single “saved” flag cannot describe both paths. This paper identifies the verification point for each operation and what survives interruption.</p>
-<p>The baseline is the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">v0.5.0 extension</a>. Relative source links track the current repository. The wallet page is deployed separately. Mobile and agent previews on the main branch are separate clients, outside the Chrome package.</p>
+<p>Keyvault has two replication paths with different units of consistency. GitHub stores encrypted revisions under a signed index. Blockchain mode publishes batches of encrypted entries and can use an independent server to exchange edits before publication. A single “saved” flag cannot describe both paths. This paper identifies the verification point for each operation and what survives interruption.</p>
+<p>This paper compares the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">v0.5.0 snapshot</a> with 0.6.1 storage and subsequent development safeguards. The wallet page is deployed separately. Mobile and agent previews on the main branch are separate clients, outside the Chrome package.</p>
 <h2 id="component-boundaries">Component boundaries</h2>
 <div class="comparison" tabindex="0"><table>
 
@@ -146,7 +150,7 @@ footer span {margin-right:auto}
 </tr>
 <tr class="odd">
 <td>GitHub API</td>
-<td>Token, repository metadata and signed encrypted snapshot</td>
+<td>Token, repository metadata, signed index and encrypted batches</td>
 <td>Controls access and availability. A repository write alone cannot sign new vault contents.</td>
 </tr>
 <tr class="even">
@@ -166,6 +170,27 @@ footer span {margin-right:auto}
 <p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/localVault.ts">local storage adapter</a> seals selected fields under a profile key, including credential data, the portable key, GitHub configuration and sync journals. A sealed box contains a version marker, IV and ciphertext. The field name is authenticated. Settings outside the protected list can remain readable.</p>
 <p>The profile header records the unlock policy. Passphrase profiles can unwrap the same key through either of two slots. <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/rememberedKey.ts">Remembered access</a> stores session or persistent key material according to policy. A timed interval runs from unlock. Policy changes can re-encrypt local data without rotating the portable secret.</p>
 <p>The adapter serializes mutations under a browser lock and checks the session when committing work. Logout clears the profile’s local state. A restored profile must independently establish access to the provider and import the portable key. A new passphrase alone cannot do that.</p>
+<h2 id="what-isolates-a-saved-password">What isolates a saved password?</h2>
+<h3 id="chrome-enforces-the-storage-boundary">Chrome enforces the storage boundary</h3>
+<p>The Chrome build uses <a href="https://developer.chrome.com/docs/extensions/reference/api/storage">chrome.storage</a>, scoped to the extension in the browser profile. Ordinary websites and unrelated extensions cannot use their own storage APIs to retrieve Keyvault’s records. The web page’s <code>window.localStorage</code> is a separate store. In particular, a content script using that web API would share the page’s storage.</p>
+<p>Chrome permits an extension’s own content scripts to access its local area by default. Keyvault’s <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/scripts/background.chrome.ts">Chrome worker</a> requests <code>TRUSTED_CONTEXTS</code> for that area on startup. Chrome restricts the session area to trusted contexts by default. This reduces what code exposed to a page can read directly. Messages to trusted code still need validation. See <a href="https://developer.chrome.com/docs/extensions/develop/security-privacy/stay-secure">Chrome’s security guidance</a>.</p>
+<h3 id="keyvault-encrypts-inside-that-boundary">Keyvault encrypts inside that boundary</h3>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/localVault.ts">local vault</a> serializes each protected field and encrypts it under a random 256-bit profile key with AES-GCM and a fresh 12-byte IV. Additional authenticated data includes the prefix <code>keyvault/local/v1/</code> and the field name. A box for <code>pendingCreds</code> fails authentication if substituted for <code>jwk</code>. A valid older box under the same field and key can still authenticate. Detecting rollback needs independent state.</p>
+<p>In the development build the protected fields include login caches, pending edits, message keys, contacts, provider tokens and vault secrets. The selected login for editing is sealed even in session storage. The shared writer rejects unknown fields and accepts protected values only when prepared for that field during the same unlock. Setup seals recognized legacy data when the user completes protection. Older profile backups may still contain plaintext.</p>
+<h3 id="what-a-profile-compromise-changes">What a profile compromise changes</h3>
+<p>Field names, lengths, unlock policy, wallet address, network choices and counters can be visible. The browser may retain a usable unlock grant. Someone controlling an unlocked profile can use the extension, and compromised privileged code could ask a non-extractable key to decrypt. A website can read values filled into its forms. Short idle locking reduces exposure on shared computers. It cannot undo a disclosure.</p>
+<h2 id="from-the-side-panel-to-a-sign-in-form">From the side panel to a sign-in form</h2>
+<h3 id="capture-and-persistence">Capture and persistence</h3>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/side_panel/loginForm.tsx">login editor</a> holds the username and password in React state. Saving adds a revision to the encrypted local queue. Decrypted data also exists during import, search, sync, OTP generation and passkey operations. The current panel can hold whole decrypted histories. A masked password reduces visual exposure only. JavaScript cannot promise that every old string is immediately erased.</p>
+<h3 id="release-to-a-website">Release to a website</h3>
+<ol type="1">
+<li>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/activeSite.ts">active-site check</a> asks the isolated top-frame script for the origin. A saved URL must resolve to an explicit HTTPS origin. Paths do not distinguish security boundaries. A subdomain or a different effective port changes the origin.</li>
+<li>When the user selects <strong>Fill</strong>, the <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/side_panel/credentialCard.tsx">credential card</a> checks the active tab ID and origin again. The updated source build drops a pending fill if the panel locked, the session expired or the control disappeared during that check.</li>
+<li>The message to frame zero carries the selected username, password and expected origin. The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/scripts/contentScript.chrome.js">content script</a> checks the extension sender, top frame, HTTPS and current origin before inserting the values. The site can read them through the DOM without waiting for submission. The page receives neither the vault key nor the rest of the credential record in this message.</li>
+</ol>
+<h3 id="where-further-protection-matters">Where further protection matters</h3>
+<p>A compromised website can capture what the user releases to it. A malicious extension update or compromised privileged browser context could access the entire unlocked vault. Isolating storage alone cannot prevent that. Review privileged message handlers, dependencies, builds and updates as part of the security boundary. Reducing the number of decrypted records held by the panel is a future hardening goal. Copying to the clipboard and exporting plaintext CSV create separate copies outside that boundary.</p>
+<p>The Chromium test in <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/test/e2e/protection.mjs">protection.mjs</a> checks the page and isolated script separately, then tests a matching site, another subdomain and a lock during the origin check. Synthetic tests establish behavior for the tested build and browser only.</p>
 <h2 id="profile-lifecycle-and-key-rotation">Profile lifecycle and key rotation</h2>
 <p>Consider two windows that share an unlocked profile. Window A starts reading a repository. Window B changes the unlock policy. A successful HTTP response tells A nothing about whether its original key is still authorized to update this browser. The extension must check the local session again before committing the result.</p>
 <h3 id="recover-a-session">Recover a session</h3>
@@ -201,15 +226,16 @@ footer span {margin-right:auto}
 <h3 id="change-the-protection-boundary">Change the protection boundary</h3>
 <p>After verifying a passphrase profile, switching its prompt interval can retain the local key. The client changes the header identity, replaces the proof and retires the old grant. Moving into or out of device mode generates a new local key and re-encrypts protected fields. The transient edit buffer is discarded. This operation leaves the portable vault key unchanged. A previously exported key file still opens the corresponding remote history.</p>
 <h2 id="repository-setup-and-migration">Repository setup and migration</h2>
-<p>A repository name is a locator. The numeric ID identifies the storage target even when a name is reused. During setup the client checks the authenticated account and repository metadata. It expects a personal private repository owned by that user and rejects forks, archives and disabled repositories. The linked configuration includes the ID and default branch. Rechecking them limits accidental writes to a replacement target. The signature binds the numeric ID. The branch check is a separate client rule.</p>
+<p>A repository name is a locator. The numeric ID identifies the storage target even when a name is reused. During setup the client checks the authenticated account and repository metadata. It expects a personal private repository owned by that user and rejects forks, archives and disabled repositories. The linked configuration includes the ID and default branch. Rechecking them limits accidental writes to a replacement target. Both formats sign the repository ID. The v2 signature also binds the branch.</p>
 <h3 id="choose-the-direction-before-transferring">Choose the direction before transferring</h3>
-<p><strong>Restore</strong> starts with an empty destination. Keyvault refuses to silently replace local vault data. It checks repository access, opens the downloaded file with the supplied backup key, validates the log and establishes the first checkpoint. A wrong key and a corrupted file both stop the import. The access token stays in the local encrypted configuration.</p>
+<p><strong>Restore</strong> starts with an empty destination. Keyvault refuses to silently replace local vault data. It checks repository access, opens the downloaded history with the supplied backup key, validates the log and establishes the first checkpoint. A wrong key and a corrupted file both stop the import. The access token stays in the local encrypted configuration.</p>
 <p><strong>Move</strong> starts with an existing vault. The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/storage.ts">storage coordinator</a> checks that automatic cache sync is off, gathers the source history and accounts for pending changes. Complete revision identities prevent a pending entry that already appears in the source from being imported twice. An ID alone would collapse a series of password changes into one row.</p>
 <h3 id="close-the-gap-between-two-stores">Close the gap between two stores</h3>
-<p>The first upload omits a prior SHA. If GitHub reports a creation conflict, the client can accept an existing file only after verifying it and comparing its history with the intended rows. This covers a first upload whose success response never arrived. A different vault at the path requires intervention.</p>
+<p>An empty repository needs an initial commit. For a populated import, the writer can create a temporary marker before committing the index and batches. A marker cannot restore a vault. The client checks any existing history against the intended rows. This covers a first upload whose success response never arrived. A different vault at the path requires intervention.</p>
 <p>There is no atomic transaction across GitHub and a browser. While the upload runs, the user may edit a login. Under the local queue lock, the coordinator compares the source again before installing the new provider, rows and checkpoint. If the source changed, the remote file may already exist while the browser still uses its previous provider. Preserve both copies and compare the histories before proceeding. A provider change leaves earlier blockchain publications intact.</p>
 <h2 id="github-replication">GitHub replication</h2>
-<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">API adapter</a> checks the account and private repository, including its numeric identity and default branch. The normal flow uses a fine-grained token with Contents read/write on one repository. The extension reads and writes <code>keyvault-v1.json</code>. The signed snapshot contains four fields.</p>
+<h3 id="the-050-snapshot">The 0.5.0 snapshot</h3>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">API adapter</a> checks the account and private repository, including its numeric identity and default branch. The normal flow uses a fine-grained token with Contents read/write on one repository. In 0.5.0 the extension read and wrote <code>keyvault-v1.json</code>. The signed snapshot contains four fields.</p>
 <div class="comparison" tabindex="0"><table>
 
 <thead>
@@ -247,23 +273,47 @@ footer span {margin-right:auto}
 <li>Preserve both histories. For each explicit resolution, append the selected value with a timestamp later than both alternatives. Write against the observed SHA. A concurrent update can invalidate that write.</li>
 <li>Read the result back and match both SHA and exact contents before accepting the upload checkpoint. A read with no local additions can adopt the verified remote log without writing.</li>
 </ol>
+<h2 id="one-revision-log-on-two-storage-systems">One revision log on two storage systems</h2>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/249636b8966295a1c222fc73aee84947e8359d15/README.md">2024 proposal</a> put a predecessor index, timestamp and login fields inside each encrypted change. The first record used <code>idx = -1</code>. A deletion referred to its predecessor. Appending avoided replacing an entire vault with a stale device’s copy. Modern rows use stable item IDs. Some chain records also carry explicit revision parents.</p>
+<h3 id="from-one-edit-to-a-stored-entry">From one edit to a stored entry</h3>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/credentials.ts">credential codec</a> converts rows into compact tuples. Keyvault serializes a batch with MessagePack, encrypts it with AES-256-GCM and appends the authentication tag. A compact entry joins the 16 Base64 characters of the 12-byte IV with Base64 ciphertext and tag. A fresh IV is sampled for each encryption. IV reuse under one key would undermine confidentiality and authentication.</p>
+<p>A contract can store that string in a sender’s sequence. GitHub can store the same representation in a numbered file. An encrypted batch may contain more than one revision. A file number describes storage order and reveals no explicit site or account identifier. The browser reconstructs the current view after decryption. A tombstone suppresses a login without erasing earlier ciphertext.</p>
+<h3 id="where-compatibility-ends">Where compatibility ends</h3>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/shared/wire.ts">wire reader</a> also supports a versioned chain envelope. Its visible routing information can link multiple edits. Compact GitHub batches do not carry this header. The repository’s signed index, commits and group files have no counterpart in the contract. Moving a wallet vault to GitHub decodes the history and repacks rows. Copying a repository tree into a contract would bypass those checks. Keyvault does not automatically mirror GitHub commits to a chain.</p>
+<h3 id="observations-outside-the-cipher">Observations outside the cipher</h3>
+<p>Randomized encryption conceals field values and normally hides equality between independent encryptions. It does not hide length, update timing or volume. Identical ciphertext copied into a checkpoint can be correlated exactly. GitHub can see the repository, branch, paths and commit metadata. Chain observers can see addresses, fees and calldata indefinitely. Public key publication deliberately reveals the public certificate and any identity information in it.</p>
+<h2 id="numbered-batches-and-checkpoints">Numbered batches and checkpoints</h2>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/batches.ts">0.6.1 writer</a> adds up to 50 revisions per numbered file under <code>keyvault-entries/</code>. It splits large batches. Five consecutive equal-width ranges can form a checkpoint up to 256 KiB. Supported group widths are 5, 25 and 125 original entries.</p>
+<pre class="text"><code>keyvault.json                   signed encrypted index
+keyvault-entries/1.enc          original batch
+keyvault-entries/2.enc          next batch
+...                             through 5.enc
+keyvault-entries/1-5.group.enc  original lines joined by LF
+keyvault-entries/6.enc          next append</code></pre>
+<h3 id="what-authenticates-the-order">What authenticates the order?</h3>
+<p>The encrypted index lists ordered ranges, sizes, counts, SHA-256 digests of stored bytes and digests of canonical revisions. Ed25519 signs the compact JSON array below. The repository ID, branch and vault ID come from the expected context.</p>
+<pre class="text"><code>[&quot;keyvault-github-v2&quot;, repositoryId, branch, vaultId, iv, ciphertext]</code></pre>
+<p>The reader pins one commit, checks the signature, decrypts the index and requires contiguous coverage. It checks the group digest and each line against its original Git blob ID, then checks GCM tags and revision digests. A Git object ID alone cannot authorize a change. Verified cached rows can be reused if the range identity and local digest still match.</p>
+<h3 id="missing-group-missing-original-or-old-history">Missing group, missing original or old history?</h3>
+<p>A missing or corrupt checkpoint can be reconstructed from the numbered files if the resulting bytes match the signed digest. A missing required original stops sync. The older 0.6.0 group-only format permits rebuilding originals from authenticated lines. The first sync of a 0.5.0 snapshot verifies and migrates it. Older clients should stop writing.</p>
+<p>A new commit includes the index and changed files. Keyvault requests a non-forced branch update and checks the result before accepting it. An independent <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/history.ts">checkpoint receipt</a> lets a fresh browser check a previously saved prefix. It cannot establish whether the provider omitted later commits.</p>
 <h2 id="concurrent-edits-and-lost-replies">Concurrent edits and lost replies</h2>
 <p>The <a href="https://www.blockchainkeyvault.com/home#design">interactive example</a> compresses a race into four rows. Let A be the last agreed revision of login 7. Both clients remember a count of one and the digest of the serialized list containing A. The laptop publishes B at time 110. The desktop saves C offline at time 120. Times below are illustrative milliseconds.</p>
 <pre class="text"><code>verified prefix       [A]
-GitHub                [A, B]          blob s1
+GitHub                [A, B]          commit s1
 desktop               [A, C]          digest d1
 decision              keep B          bound to s1/d1
 proposed history      [A, B, C, B&#39;]   B&#39; time = max(now, 111, 121)</code></pre>
 <p>At local time 115, B' gets time 121. This makes the selected value newer than both candidates even when the clock runs behind. It leaves the rejected change in the log. A deletion competes with a password edit under the same item key. If C belongs to login 8 instead, the item keys differ and the merged list ends at C.</p>
 <h3 id="three-points-where-the-answer-can-change">Three points where the answer can change</h3>
 <ol type="1">
-<li><strong>Before the user chooses.</strong> A new desktop edit changes the local digest. A new GitHub blob changes the SHA. Either change invalidates the decision for this pair of histories. Recompute the differences before applying a choice.</li>
+<li><strong>Before the user chooses.</strong> A new desktop edit changes the local digest. A new GitHub commit changes the SHA. Either change invalidates the decision for this pair of histories. Recompute the differences before applying a choice.</li>
 <li><strong>After choosing, before writing.</strong> Another client can win the update. The expected SHA makes the write conditional. A failed condition requires a fresh read. Retrying with a newer SHA and the old body could discard the other writer’s work.</li>
 <li><strong>After writing, before acknowledgment.</strong> Suppose GitHub stored all four rows but the reply was lost. The desktop still has A and C. On retry, C is already in the verified remote suffix. With no new local work, the client adopts all four rows without appending another C.</li>
 </ol>
 <p>One more check protects edits made during the network round trip. The coordinator takes the local queue lock and rechecks its input before saving the result. A browser lock can serialize local writers. Only the provider sees writers on other machines.</p>
 <h2 id="snapshot-size-and-work-per-edit">Snapshot size and work per edit</h2>
-<p>The GitHub path authenticates a complete log. The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">file reader</a> checks the requested path, size and blob identity. It can fetch a separate blob if the contents response omits inline data. The client checks encoding and uses strict UTF-8 decoding before parsing the envelope. Its 6 MiB ceiling applies to the file, including textual encodings and signature.</p>
+<p>This calculation describes the 0.5.0 snapshot. The numbered design instead bounds individual files. The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">file reader</a> checks the requested path, size and blob identity. It can fetch a separate blob if the contents response omits inline data. The client checks encoding and uses strict UTF-8 decoding before parsing the envelope. Its 6 MiB ceiling applies to the file, including textual encodings and signature.</p>
 <h3 id="count-the-bytes">Count the bytes</h3>
 <p>The <a href="https://www.blockchainkeyvault.com/papers/mathematics#7-a-complete-signed-snapshot">empty example</a> has 40 Base64 characters for the encrypted payload and 214 other ASCII bytes. Keep the same compact serializer, 12-byte IV and hex signature. With a MessagePack plaintext of P bytes, the file size in bytes is</p>
 <div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>214</mn><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mrow><mi>P</mi><mo>+</mo><mn>16</mn></mrow><mn>3</mn></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -384,7 +434,7 @@ D                     [B, C]          D</code></pre>
 <ol type="1">
 <li>Run <code>bun test browser-extension/src/github/paper.test.ts</code>. The fixed public fixture opens on repository 174. Change only the repository ID to 175 and signature verification must fail. The second test unwraps the browser slot and compares all 32 recovered bytes.</li>
 <li>In a mock repository, accept an upload but drop the response. Repeat sync from the unchanged profile. Count the occurrences of the pending revision and check the stored digest against the verified remote list. Expect one occurrence.</li>
-<li>Give a previously synced browser a signed snapshot shorter than its checkpoint. Repeat in a clean test profile with the same portable key. Only the former has independent evidence of truncation.</li>
+<li>Give a previously synced browser a signed snapshot shorter than its checkpoint. Repeat in a clean test profile with the same portable key. Without a separately saved receipt, only the first browser has evidence of truncation.</li>
 <li>On a local chain, interrupt after broadcast. Preserve the intent and recover using the matching hash. Compare the stored range with the encoded call. A second payment should be unnecessary.</li>
 </ol>
 <p>The last three are experiments for a controlled environment. A passing fixture checks a particular serialization and cryptographic path. It says nothing about how many revisions a remote service might be hiding.</p>
@@ -395,9 +445,13 @@ D                     [B, C]          D</code></pre>
 <a href="#abstract-and-scope">Abstract and scope</a>
 <a href="#component-boundaries">Component boundaries</a>
 <a href="#local-persistence">Local persistence</a>
+<a href="#what-isolates-a-saved-password">What isolates a saved password?</a>
+<a href="#from-the-side-panel-to-a-sign-in-form">From the side panel to a sign-in form</a>
 <a href="#profile-lifecycle-and-key-rotation">Profile lifecycle and key rotation</a>
 <a href="#repository-setup-and-migration">Repository setup and migration</a>
 <a href="#github-replication">GitHub replication</a>
+<a href="#one-revision-log-on-two-storage-systems">One revision log on two storage systems</a>
+<a href="#numbered-batches-and-checkpoints">Numbered batches and checkpoints</a>
 <a href="#concurrent-edits-and-lost-replies">Concurrent edits and lost replies</a>
 <a href="#snapshot-size-and-work-per-edit">Snapshot size and work per edit</a>
 <a href="#blockchain-publication">Blockchain publication</a>
@@ -410,6 +464,6 @@ D                     [B, C]          D</code></pre>
 <a class="related" href="https://www.blockchainkeyvault.com/papers/mathematics">Mathematics</a>
 </aside>
 </main>
-<footer class="wrap"><span>Keyvault · Chrome 0.5.0</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
+<footer class="wrap"><span>Keyvault · Chrome storage design · 0.5.0 to 0.6.1</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
 </body>
 </html>

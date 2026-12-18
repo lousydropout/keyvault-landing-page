@@ -100,7 +100,7 @@ footer span {margin-right:auto}
 </header>
 <main class="wrap">
 <article>
-<p class="kicker">Chrome 0.5.0 · December 2026</p>
+<p class="kicker">Chrome storage design · 0.5.0 to 0.6.1 · December 2026</p>
 <h1>Keyvault white paper</h1>
 <nav class="tools" aria-label="Paper formats">
 <a class="pdf" href="white-paper.pdf" download="keyvault-white-paper.pdf"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
@@ -110,6 +110,8 @@ footer span {margin-right:auto}
 <details class="contents"><summary>On this page</summary><a href="#abstract">Abstract</a>
 <a href="#design-goals">Design goals</a>
 <a href="#one-login-two-storage-choices">One login, two storage choices</a>
+<a href="#who-can-read-a-saved-password">Who can read a saved password?</a>
+<a href="#the-idea-behind-the-first-vault">The idea behind the first vault</a>
 <a href="#what-changes-when-sam-saves-a-login">What changes when Sam saves a login?</a>
 <a href="#recovery-is-a-separate-product-feature">Recovery is a separate product feature</a>
 <a href="#the-cost-of-a-storage-decision">The cost of a storage decision</a>
@@ -117,8 +119,8 @@ footer span {margin-right:auto}
 <a href="#a-recovery-rehearsal">A recovery rehearsal</a>
 <a href="#scope-and-evidence">Scope and evidence</a></details>
 <h2 id="abstract">Abstract</h2>
-<p>A password manager has to answer two different questions. Who can read a saved login? Who can give you a copy when your laptop is gone? Keyvault separates those decisions. The extension encrypts records locally. The user keeps the decryption key and chooses where the encrypted records live. A private GitHub repository supports ordinary two-way sync. A wallet can instead publish encrypted updates to Astar or Base.</p>
-<p>This arrangement makes recovery possible without a Keyvault account. It also puts the burden of keeping a usable key and a recent copy on the user. The most important test is whether a second browser can recover a recent login while the first browser still works.</p>
+<p>Who can read a login? Who can return a copy after a laptop is lost? Keyvault encrypts records in the extension. The user keeps the decryption key and chooses a private GitHub repository or wallet publication to Astar or Base.</p>
+<p>The most sensitive step happens <a href="https://www.blockchainkeyvault.com/papers/white-paper#who-can-read-a-saved-password">inside the browser</a>. An unlocked panel can read the vault. A website can read the password the user fills. Recovery also rests with the user. Test a restore while the original browser still works.</p>
 <h2 id="design-goals">Design goals</h2>
 <ol type="1">
 <li><strong>Work through an outage.</strong> Once set up, a local vault should still let the user find a login and save a change while the remote service is unavailable.</li>
@@ -140,7 +142,7 @@ footer span {margin-right:auto}
 <tbody>
 <tr class="odd">
 <td>Who accepts writes?</td>
-<td>GitHub checks repository access. Keyvault also verifies the signed snapshot.</td>
+<td>GitHub checks repository access. Keyvault also verifies the signed history.</td>
 <td>The account authorizes a transaction. The contract stores strings under the sender.</td>
 </tr>
 <tr class="even">
@@ -161,6 +163,30 @@ footer span {margin-right:auto}
 </tbody>
 </table></div>
 <p>In GitHub mode, Sam checks <strong>Verified on GitHub</strong> before leaving. In wallet mode, Sam checks the transaction and the extension’s pending count. A local save or a successful transfer to the optional server alone cannot establish that the change is on-chain.</p>
+<h2 id="who-can-read-a-saved-password">Who can read a saved password?</h2>
+<p>Suppose Sam saves a password for <code>https://studio.example</code>. The answer changes as the password moves through the browser.</p>
+<h3 id="when-sam-saves-it">When Sam saves it</h3>
+<p>Sam types into the extension’s side panel. The form needs the actual password while Sam edits it. When Sam saves, Keyvault encrypts the record before writing it to <a href="https://developer.chrome.com/docs/extensions/reference/api/storage">Chrome extension storage</a>. A separate local key protects the saved copy, including the vault key used for remote records. A page reading its own <code>localStorage</code> cannot see that data. Chrome gives each extension its own storage area. Keyvault also restricts access from its own scripts running on websites.</p>
+<h3 id="when-sam-unlocks">When Sam unlocks</h3>
+<p>The panel decrypts records so it can search, display codes and fill a selected login. The dots on a password card hide it from view. They do not remove it from memory. An attacker who controls the unlocked extension could read many logins, authenticator seeds and software passkeys together. A stolen vault key plus matching records creates a separate risk, even if this browser is locked.</p>
+<h3 id="when-sam-chooses-fill">When Sam chooses Fill</h3>
+<p>Keyvault checks the active tab and the exact HTTPS origin, including the port. A different subdomain does not qualify. The extension passes the selected username and password to its top-level page script. The site can read those values immediately. A compromised script on the correct site can do the same. Copying a password exposes it to the system clipboard and potentially its history.</p>
+<h3 id="how-to-limit-the-damage">How to limit the damage</h3>
+<p>Use a strong passphrase with the five-minute inactivity lock on a shared computer. Lock before walking away. Without a passphrase, anyone using that browser profile can open the vault. Longer remembered unlocks also extend exposure. Keep a separate sign-in factor for high-value accounts. If an unlocked device is compromised, use a trusted device to revoke sessions and replace affected secrets. Changing the local passphrase cannot retrieve passwords already copied.</p>
+<h2 id="the-idea-behind-the-first-vault">The idea behind the first vault</h2>
+<p>How can two devices work offline without overwriting each other’s vault? The <a href="https://github.com/lousydropout/keyvault/blob/249636b8966295a1c222fc73aee84947e8359d15/README.md">August 2024 design</a> proposed an append-only log. Each device can add an encrypted record. A browser that has the key can read the sequence and reconstruct the current logins. The storage service only has to keep the records in order.</p>
+<h3 id="three-changes-to-one-login">Three changes to one login</h3>
+<ol type="1">
+<li><strong>Create.</strong> Sam saves a login. In the original proposal, the encrypted record contained the site, username, password and a previous index of <code>-1</code>, meaning this was the first version.</li>
+<li><strong>Edit.</strong> Sam changes the password. A new record points back to the previous version. A device still holding the first version can catch up by reading the addition.</li>
+<li><strong>Delete.</strong> A final record marks the login deleted. A reader that sees it removes the login from the current view. Earlier ciphertext remains in history.</li>
+</ol>
+<p>Today’s records use item identities and revisions. If two devices edit the same login offline, keeping both revisions makes the disagreement visible. The log alone cannot decide which password works.</p>
+<h3 id="why-the-same-idea-fits-two-stores">Why the same idea fits two stores</h3>
+<p>A contract can append encrypted strings under a wallet address. GitHub can keep numbered files such as <code>1.enc</code> and <code>2.enc</code> in successive commits. Each file can hold several changes. A group such as <code>1-5.group.enc</code> copies five encrypted entries together so a new browser can fetch them in one read. It preserves the originals. The extension checks a signed index before accepting the history.</p>
+<h3 id="what-stays-private">What stays private</h3>
+<p>The extension puts the login fields inside authenticated encryption before upload. GitHub filenames contain sequence numbers. The contract receives encrypted payloads. Neither provider needs the site, username, password or vault secret to store an update. Fresh random initialization vectors (IVs) make repeated encryptions of the same login look different. An exact copy in a group is still recognizable.</p>
+<p>Observers can count files or transactions, compare lengths and correlate timing. Chain addresses and some revision links are public. A private repository limits who can download its contents. Encryption remains necessary if someone obtains a copy.</p>
 <h2 id="what-changes-when-sam-saves-a-login">What changes when Sam saves a login?</h2>
 <p>Suppose the laptop loses its connection just after a website accepts Sam’s new password. Three systems can now disagree. The website knows which password works. The browser has a record of what Sam saved. The remote vault has the last version that reached storage. None can infer the state of the other two from a clock reading.</p>
 <h3 id="at-the-website">At the website</h3>
@@ -168,13 +194,13 @@ footer span {margin-right:auto}
 <h3 id="in-the-browser">In the browser</h3>
 <p>Keyvault preserves changes as revisions. The extension protects the local copy with a browser-specific key. Sam can choose a passphrase or rely on access to the browser profile. Remembering an unlock reduces repeated prompts and lengthens the time another person with that device might use the vault. A shared computer and a personal laptop warrant different choices.</p>
 <h3 id="at-the-storage-provider">At the storage provider</h3>
-<p>Once connectivity returns, Sam’s laptop can send encrypted changes. The GitHub path replaces a signed file using the version it just read. The wallet path can publish a batch of encrypted entries. The optional synchronization service can relay pending revisions between browsers before a wallet approves them. Each path has its own evidence of completion.</p>
+<p>Once connectivity returns, Sam’s laptop can send encrypted changes. The GitHub path adds encrypted batches and updates the signed index in one commit. The wallet path can publish a batch of encrypted entries. The optional synchronization service can relay pending revisions between browsers before a wallet approves them. Each path has its own evidence of completion.</p>
 <p>If the desktop also edited that login, the two changes may conflict. Sam might have saved a tentative password there before leaving. Keyvault can preserve both changes and record a choice. Only the website can confirm the working password. The <a href="https://www.blockchainkeyvault.com/papers/technical-paper#concurrent-edits-and-lost-replies">worked merge</a> follows the case where the earlier edit is the right one.</p>
 <h2 id="recovery-is-a-separate-product-feature">Recovery is a separate product feature</h2>
 <p>The browser passphrase protects a particular local copy. Its recovery code can reset access while that profile still has its protected data. A new profile needs the original vault key file and a source of encrypted records. A GitHub token authorizes an API request. It cannot reconstruct a lost encryption key.</p>
 <p>For example, Sam can set a different passphrase in a second profile, authorize the same repository and select the original vault key file. Keyvault verifies the file from GitHub and reconstructs the logins. Sam checks the changed password before clearing anything. If GitHub is unavailable, a separately stored encrypted export provides another copy as of its export date.</p>
 <h3 id="who-controls-access">Who controls access?</h3>
-<p>GitHub can deny a download or revoke a token. It does not have the vault secret from hosting the signed snapshot. Conversely, a person who already has the ciphertext and master backup can decrypt the data offline, even after the owner revokes GitHub access. The backup secret also derives the signing key. A separate repository credential is still needed to put new signed data in the private repository.</p>
+<p>GitHub can deny a download or revoke a token. It does not have the vault secret from hosting the encrypted history. Conversely, a person who already has the ciphertext and master backup can decrypt the data offline, even after the owner revokes GitHub access. The backup secret also derives the signing key. A separate repository credential is still needed to put new signed data in the private repository.</p>
 <p><strong>A key file is a secret.</strong> Anyone with the file and matching records can decrypt them. Keep it outside the repository, separate from the export, and keep another way to access GitHub. Keyvault has no administrator reset that can replace a lost vault secret.</p>
 <h3 id="loss-of-one-component">Loss of one component</h3>
 <div class="comparison" tabindex="0"><table>
@@ -209,13 +235,13 @@ footer span {margin-right:auto}
 </tr>
 <tr class="odd">
 <td>Portable key and repository access</td>
-<td>Authenticate and open the supplied snapshot</td>
+<td>Authenticate and open the supplied history</td>
 <td>A fresh profile cannot independently prove freshness.</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="the-cost-of-a-storage-decision">The cost of a storage decision</h2>
-<p>A private repository makes the provider responsible for account access, file availability and repository history. The user can grant a token access to a single pre-existing repository and withdraw that permission later. There is no need to fund a wallet. Every change still travels in a complete encrypted snapshot. Old revisions take space and the current reader enforces a 6 MiB file limit.</p>
+<p>A private repository makes the provider responsible for account access, file availability and repository history. The user can grant a token access to a single pre-existing repository and withdraw that permission later. There is no need to fund a wallet. Chrome 0.5.0 rewrote the entire encrypted history on each change. The 0.6.1 source build adds new batches, updates the index and occasionally groups entries. The 6 MiB reader limit applies per file. History still grows.</p>
 <p>A blockchain changes who can observe and maintain the records. A wallet holder pays to write, and observers can copy transaction data without asking the holder. Batching can reduce the number of approvals. For 45 ready entries, the contract limit of 20 requires at least three batches. The fee depends on the network and the submitted bytes. Three transactions do not imply three equal fees.</p>
 <h3 id="how-much-work-could-disappear">How much work could disappear?</h3>
 <p>Sam exports every Sunday at 18:00. The laptop fails on Friday at 18:00. The most recent verified repository sync was Thursday at 18:00. If the repository remains available and current, the gap is one day. If the only usable copy is Sunday’s export, it is five days. The loss is the set of changes during that gap. A single lost email-account password can matter more than dozens of older entries.</p>
@@ -225,14 +251,14 @@ footer span {margin-right:auto}
 <h2 id="trust-and-limits">Trust and limits</h2>
 <ul>
 <li><strong>Browser and device.</strong> The design assumes trustworthy extension code, a trustworthy browser and a device the user controls. Malware in an unlocked profile may read secrets. Longer unlock periods extend that exposure. With no passphrase, anyone able to use the profile can open the vault.</li>
-<li><strong>Remote history.</strong> A signature authenticates a particular snapshot. A provider can still withhold a newer snapshot. An existing browser remembers a checkpoint. A clean restore has no independent memory of the latest state. Keep dated exports and compare recent changes.</li>
+<li><strong>Remote history.</strong> A provider can withhold a newer signed history. An existing browser remembers a checkpoint. A clean restore can check a separately saved receipt up to the time it was made. Keep dated exports and compare recent changes.</li>
 <li><strong>Shared authority.</strong> Browsers with the same backup secret can sign for the same vault. A signature cannot identify which browser made a change. Revoking a token or changing a local passphrase cannot invalidate a copied vault key.</li>
 <li><strong>Sign-in factors.</strong> Storing a password and its OTP seed together simplifies sign-in and concentrates risk. Keep separate factors for accounts that require independent protection. Software passkeys can travel with the encrypted export. Sites requiring hardware attestation may reject them.</li>
 <li><strong>Deletion.</strong> A deleted login may remain in previous revisions, provider backups, public transactions and exported files. If a secret leaks, replace it at the issuing service.</li>
 </ul>
 <h3 id="what-an-observer-could-establish">What an observer could establish</h3>
 <p>A repository operator might see a large update shortly after a user signs in to GitHub. A chain observer might see two updates sharing a parent and a later revision joining them. Neither observation identifies the password. Repeated observations can still reveal activity patterns. Encryption protects the contents of a record while leaving the storage system enough information to handle it.</p>
-<p>A more serious case arises if a second browser with a valid key writes a misleading change. Its signature verifies. That fact proves that someone with signing authority produced the snapshot. It does not decide whether the user intended the change or whether the website accepted it. Per-device attribution would require a different design, such as separately authorized signing keys and a way for readers to learn which devices have been revoked.</p>
+<p>A more serious case arises if a second browser with a valid key writes a misleading change. Its signature verifies. That fact proves that someone with signing authority signed that history. It does not decide whether the user intended the change or whether the website accepted it. Per-device attribution would require a different design, such as separately authorized signing keys and a way for readers to learn which devices have been revoked.</p>
 <h2 id="a-recovery-rehearsal">A recovery rehearsal</h2>
 <p>Use a second browser profile while the original is still working. Keep the original available until the comparison is complete. This rehearsal tests whether the parts of a backup work together.</p>
 <ol type="1">
@@ -245,7 +271,7 @@ footer span {margin-right:auto}
 <h3 id="if-the-rehearsal-fails">If the rehearsal fails</h3>
 <p>Keep the working profile intact. Establish whether the problem is provider access, a mismatched key or a stale copy. A rejected token affects retrieval. A signature failure concerns the supplied snapshot and its binding. A successful restore with missing recent entries points to a different question about completeness. Creating a new vault at the same location can make diagnosis harder.</p>
 <h2 id="scope-and-evidence">Scope and evidence</h2>
-<p>This paper describes the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">Chrome 0.5.0 source</a>. The mobile and agent previews have separate security boundaries. Mobile transfers use files. The agent host grants limited provider reads and has no general login retrieval interface.</p>
+<p>This paper compares the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">Chrome 0.5.0 release</a> with the <a href="https://github.com/lousydropout/keyvault/blob/main/docs/plans/github-storage.md">0.6.1 storage design</a>. The mobile and agent previews have separate security boundaries. Mobile transfers use files. The agent host grants limited provider reads and has no general login retrieval interface.</p>
 <p>The <a href="https://www.blockchainkeyvault.com/papers/technical-paper#verification">technical paper</a> lists reproducible checks and their limits. These documents describe the design and implementation. They do not constitute an independent audit. See the <a href="https://github.com/lousydropout/keyvault/blob/main/PRIVACY.md">privacy policy</a> for permission and data handling details.</p>
 <h3 id="respond-to-the-authority-that-was-lost">Respond to the authority that was lost</h3>
 <p><strong>Repository token.</strong> Revoke it at GitHub, review repository activity and compare a known good copy before reconnecting. A token with write access can delete or replace a file. With the original key still private, an attacker may replay a signed older file but cannot produce a fresh valid signature for arbitrary edits.</p>
@@ -260,6 +286,8 @@ footer span {margin-right:auto}
 <a href="#abstract">Abstract</a>
 <a href="#design-goals">Design goals</a>
 <a href="#one-login-two-storage-choices">One login, two storage choices</a>
+<a href="#who-can-read-a-saved-password">Who can read a saved password?</a>
+<a href="#the-idea-behind-the-first-vault">The idea behind the first vault</a>
 <a href="#what-changes-when-sam-saves-a-login">What changes when Sam saves a login?</a>
 <a href="#recovery-is-a-separate-product-feature">Recovery is a separate product feature</a>
 <a href="#the-cost-of-a-storage-decision">The cost of a storage decision</a>
@@ -271,6 +299,6 @@ footer span {margin-right:auto}
 <a class="related" href="https://www.blockchainkeyvault.com/papers/technical-paper">Technical paper</a>
 </aside>
 </main>
-<footer class="wrap"><span>Keyvault · Chrome 0.5.0</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
+<footer class="wrap"><span>Keyvault · Chrome storage design · 0.5.0 to 0.6.1</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
 </body>
 </html>

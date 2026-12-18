@@ -25,7 +25,11 @@ export default function Security() {
         For the 0.5.0 preview, see{" "}
         <Link href="/preview#protection">browser protection options</Link> and
         the <a href={privacy}>privacy policy</a> for details about remembered
-        access and GitHub sync.
+        access and GitHub sync. The updated white paper follows{" "}
+        <a href="/papers/white-paper#who-can-read-a-saved-password">
+          who can read a password
+        </a>{" "}
+        from the unlocked panel to the website where you fill it.
       </p>
       <aside>
         <strong>What to do today</strong>

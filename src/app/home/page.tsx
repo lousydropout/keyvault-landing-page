@@ -20,7 +20,7 @@ const publications = [
   [
     BookOpen,
     "White paper",
-    "Compare GitHub and wallet storage, rehearse a restore and see what someone could do with a stolen token or key file.",
+    "See who can read a password from the moment you save it to the moment you fill a form. Compare GitHub and blockchain storage.",
     "white-paper",
   ],
   [
@@ -32,7 +32,7 @@ const publications = [
   [
     Code2,
     "Technical paper",
-    "Trace competing edits across browsers, calculate the cost of a growing revision log and follow a wallet transaction to finality.",
+    "Trace the extension’s storage and fill checks, then see how the original append-only design works with numbered files and on-chain records.",
     "technical-paper",
   ],
 ] as const;
@@ -139,7 +139,7 @@ export default function Home() {
         </Link>
       </aside>
       <section className="steps papers" id="papers">
-        <p className="eyebrow">Project papers · Chrome 0.5.0</p>
+        <p className="eyebrow">Project papers · Security and storage</p>
         <h2>How Keyvault protects your logins</h2>
         <div className="columns">
           {publications.map(([Icon, title, summary, file]) => (

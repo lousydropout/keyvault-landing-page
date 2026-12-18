@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c13">
+<title>Keyvault white paper | Keyvault papers</title>
+<meta name="description" content="Compare custody, recovery and storage choices for your Keyvault logins.">
+<link rel="canonical" href="https://www.blockchainkeyvault.com/papers/white-paper">
+<style>
+:root { color-scheme:dark; --paper:#0a0c13; --panel:#151724; --ink:#f5f6ff; --text:#c7cde0; --muted:#aab3cb; --line:#303247; --iris:#bbaaff; --mint:#87decd; scroll-padding-top:94px }
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--text);font:17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a {color:var(--iris);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover {color:var(--mint)}
+:focus-visible {outline:2px solid var(--mint);outline-offset:4px}
+.wrap {width:min(1100px,90%);margin:auto}
+header {position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+header nav,footer,.brand,.tools,.tools a {display:flex;align-items:center}
+header nav,footer {gap:28px;min-height:76px;font-size:14px}
+header a,footer a {text-decoration:none;color:var(--text)}
+.brand {margin-right:auto;font-size:23px;letter-spacing:-1px;font-weight:700;color:var(--ink);gap:9px}
+.brand span,.kicker,aside strong {font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.brand span {border:1px solid #493d67;padding:2px 6px;border-radius:5px;font-size:11px;color:var(--iris)}
+main {display:grid;grid-template-columns:minmax(0,760px) minmax(200px,1fr);gap:8%;align-items:start;padding:68px 0}
+.kicker {color:var(--mint);margin:0}
+h1,h2,h3 {color:var(--ink);line-height:1.14;font-weight:650;text-wrap:balance}
+h1 {margin:16px 0;font-size:clamp(38px,5vw,62px);letter-spacing:-.06em}
+h2 {font-size:clamp(25px,3vw,32px);letter-spacing:-.04em;border-top:1px solid var(--line);padding-top:34px;margin:46px 0 16px}
+h3 {margin:30px 0 12px;font-size:22px;letter-spacing:-.025em}
+p,ul,ol {margin:16px 0}
+li {margin-bottom:12px}
+li::marker {color:var(--mint);font-weight:650}
+strong {color:var(--ink)}
+.tools {gap:16px 22px;margin:26px 0 38px;flex-wrap:wrap}
+.tools a {font-size:14px;gap:8px;font-weight:600;text-decoration:none}
+.tools .pdf {background:var(--iris);color:#131221;padding:11px 16px;border-radius:10px}
+.tools .pdf:hover {background:#d4caff}
+aside {position:sticky;top:120px;display:grid;gap:12px;padding-left:24px;border-left:1px solid var(--line);font-size:14px;line-height:1.45}
+aside strong {color:var(--mint);margin:0 0 5px}
+aside a {text-decoration:none;color:var(--muted)}
+aside .more {margin-top:16px}
+aside .related {color:var(--iris)}
+code {color:#dbd4ff;font: .89em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+pre,.equation,.comparison {border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:auto;margin:22px 0}
+pre {padding:18px;white-space:pre-wrap}
+.equation {padding:20px;color:var(--ink);font-size:1.19em}
+math[display=block] {width:max-content;max-width:none;margin:auto}
+math[display=inline] {color:var(--ink)}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.55}
+th,td {vertical-align:top;padding:14px 16px;overflow-wrap:anywhere}
+th {background:#22243a;color:var(--ink)}
+td {border-top:1px solid var(--line)}
+footer {border-top:1px solid var(--line);color:var(--muted)}
+footer span {margin-right:auto}
+@media(max-width:860px){
+ main {display:flex;flex-direction:column;gap:36px;padding:40px 0}
+ article,aside {width:100%}
+ aside {position:static}
+ aside a:not(.related),aside strong:first-child {display:none}
+ aside .more {margin:0}
+}
+@media(max-width:560px){
+ body {font-size:16px}
+ header nav,footer {min-height:66px;font-size:13px;gap:12px}
+ .brand {font-size:19px;gap:6px}
+ .brand span,header nav a:last-child {display:none}
+ .tools {gap:13px}
+ .tools a {font-size:13px}
+ .equation {padding:14px 6px;font-size:clamp(13px,4vw,17px)}
+ table {font-size:14px}
+ th,td {padding:10px 8px}
+ table:has(th:nth-child(3)) {min-width:490px}
+}
+@media print {
+ :root {color-scheme:light;--paper:white;--panel:#f3f4fa;--ink:black;--text:#191929;--iris:#493da2;--mint:#246557;--line:#dddded}
+ header,footer,aside,.tools {display:none}
+ main,article {display:block;padding:0}
+ body {font-size:11pt}
+ h1 {font-size:24pt}
+ h2,h3 {break-after:avoid}
+ h2 {margin-top:18px;padding-top:14px;font-size:17pt}
+ code {color:var(--text)}
+ pre,tr,.equation {break-inside:avoid}
+ .comparison {overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Keyvault">
+<a class="brand" href="https://www.blockchainkeyvault.com/home"><svg aria-hidden="true" width="33" height="37" viewBox="0 0 34 38" fill="none"><path fill="#bbabff" fill-rule="evenodd" d="M17 1 33 10v18l-13 7.4V23a6 6 0 1 0-6 0v12.4L1 28V10L17 1Z"/><path d="M1 10 12 16a6 6 0 0 0 2 7v12.4L1 28Z" fill="#8b74e7"/></svg>Keyvault <span>Beta</span></a>
+<a href="https://www.blockchainkeyvault.com/home#papers">All papers</a>
+<a href="https://www.blockchainkeyvault.com/how-it-works">Interactive demo ↗</a>
+</nav>
+</header>
+<main class="wrap">
+<article>
+<p class="kicker">Chrome 0.5.0 · December 2026</p>
+<h1>Keyvault white paper</h1>
+<nav class="tools" aria-label="Paper formats">
+<a class="pdf" href="white-paper.pdf" download="keyvault-white-paper.pdf"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
+<a href="https://github.com/lousydropout/keyvault/blob/main/docs/papers/white-paper.md">Markdown ↗</a>
+<a href="white-paper.html" download="keyvault-white-paper.html">Save HTML</a>
+</nav>
+<h2 id="abstract">Abstract</h2>
+<p>A password manager has to answer two different questions. Who can read a saved login? Who can give you a copy when your laptop is gone? Keyvault separates those decisions. The extension encrypts records locally. The user keeps the decryption key and chooses where the encrypted records live. A private GitHub repository supports ordinary two-way sync. A wallet can instead publish encrypted updates to Astar or Base.</p>
+<p>This arrangement makes recovery possible without a Keyvault account. It also puts the burden of keeping a usable key and a recent copy on the user. The most important test is whether a second browser can recover a recent login while the first browser still works.</p>
+<h2 id="design-goals">Design goals</h2>
+<ol type="1">
+<li><strong>Work through an outage.</strong> Once set up, a local vault should still let the user find a login and save a change while the remote service is unavailable.</li>
+<li><strong>Make storage replaceable.</strong> Users should be able to keep an independent encrypted export and move a wallet vault to a private repository.</li>
+<li><strong>Make a conflict visible.</strong> Two offline browsers may edit the same account. A clock alone cannot tell which password the website accepted.</li>
+<li><strong>Keep authorization specific.</strong> Selecting a login, approving a passkey, writing a repository file and publishing a wallet transaction are separate decisions.</li>
+</ol>
+<h2 id="one-login-two-storage-choices">One login, two storage choices</h2>
+<p>Imagine Sam changes a password on a laptop before a trip. The new password works immediately from that browser. Whether it will work from a second computer depends on the next step.</p>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Decision</th>
+<th>Private GitHub repository</th>
+<th>Wallet publication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Who accepts writes?</td>
+<td>GitHub checks repository access. Keyvault also verifies the signed snapshot.</td>
+<td>The account authorizes a transaction. The contract stores strings under the sender.</td>
+</tr>
+<tr class="even">
+<td>When is the change available?</td>
+<td>After successful sync, another unlocked panel can fetch the change.</td>
+<td>After publication and confirmation, another browser can read the chain. An optional server can share pending edits earlier.</td>
+</tr>
+<tr class="odd">
+<td>What can observers learn?</td>
+<td>The provider can see account and repository information, sizes and timing.</td>
+<td>Anyone can inspect the sender, network, fees, timing and published ciphertext. Versioned records also expose linkage.</td>
+</tr>
+<tr class="even">
+<td>What can go wrong?</td>
+<td>Access can expire. History can be removed or rolled back.</td>
+<td>Transactions can fail or cost more than expected. Historical data may stay public indefinitely.</td>
+</tr>
+</tbody>
+</table></div>
+<p>In GitHub mode, Sam checks <strong>Verified on GitHub</strong> before leaving. In wallet mode, Sam checks the transaction and the extension’s pending count. A local save or a successful transfer to the optional server alone cannot establish that the change is on-chain.</p>
+<h2 id="recovery-is-a-separate-product-feature">Recovery is a separate product feature</h2>
+<p>The browser passphrase protects a particular local copy. Its recovery code can reset access while that profile still has its protected data. A new profile needs the original vault key file and a source of encrypted records. A GitHub token authorizes an API request. It cannot reconstruct a lost encryption key.</p>
+<p>For example, Sam can set a different passphrase in a second profile, authorize the same repository and select the original vault key file. Keyvault verifies the file from GitHub and reconstructs the logins. Sam checks the changed password before clearing anything. If GitHub is unavailable, a separately stored encrypted export provides another copy as of its export date.</p>
+<h3 id="who-controls-access">Who controls access?</h3>
+<p>GitHub can deny a download or revoke a token. It does not have the vault secret from hosting the signed snapshot. Conversely, a person who already has the ciphertext and master backup can decrypt the data offline, even after the owner revokes GitHub access. The backup secret also derives the signing key. A separate repository credential is still needed to put new signed data in the private repository.</p>
+<p><strong>A key file is a secret.</strong> Anyone with the file and matching records can decrypt them. Keep it outside the repository, separate from the export, and keep another way to access GitHub. Keyvault has no administrator reset that can replace a lost vault secret.</p>
+<h2 id="trust-and-limits">Trust and limits</h2>
+<ul>
+<li><strong>Browser and device.</strong> The design assumes trustworthy extension code, a trustworthy browser and a device the user controls. Malware in an unlocked profile may read secrets. Longer unlock periods extend that exposure. With no passphrase, anyone able to use the profile can open the vault.</li>
+<li><strong>Remote history.</strong> A signature authenticates a particular snapshot. A provider can still withhold a newer snapshot. An existing browser remembers a checkpoint. A clean restore has no independent memory of the latest state. Keep dated exports and compare recent changes.</li>
+<li><strong>Shared authority.</strong> Browsers with the same backup secret can sign for the same vault. A signature cannot identify which browser made a change. Revoking a token or changing a local passphrase cannot invalidate a copied vault key.</li>
+<li><strong>Sign-in factors.</strong> Storing a password and its OTP seed together simplifies sign-in and concentrates risk. Keep separate factors for accounts that require independent protection. Software passkeys can travel with the encrypted export. Sites requiring hardware attestation may reject them.</li>
+<li><strong>Deletion.</strong> A deleted login may remain in previous revisions, provider backups, public transactions and exported files. If a secret leaks, replace it at the issuing service.</li>
+</ul>
+<h2 id="scope-and-evidence">Scope and evidence</h2>
+<p>This paper describes the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">Chrome 0.5.0 source</a>. The mobile and agent previews have separate security boundaries. Mobile transfers use files. The agent host grants limited provider reads and has no general login retrieval interface.</p>
+<p>The <a href="https://www.blockchainkeyvault.com/papers/technical-paper#verification">technical paper</a> lists reproducible checks and their limits. These documents describe the design and implementation. They do not constitute an independent audit. See the <a href="https://github.com/lousydropout/keyvault/blob/main/PRIVACY.md">privacy policy</a> for permission and data handling details.</p>
+
+</article>
+<aside aria-label="Paper navigation">
+<strong>On this page</strong>
+<a href="#abstract">Abstract</a>
+<a href="#design-goals">Design goals</a>
+<a href="#one-login-two-storage-choices">One login, two storage choices</a>
+<a href="#recovery-is-a-separate-product-feature">Recovery is a separate product feature</a>
+<a href="#trust-and-limits">Trust and limits</a>
+<a href="#scope-and-evidence">Scope and evidence</a>
+<strong class="more">Related papers</strong>
+<a class="related" href="https://www.blockchainkeyvault.com/papers/mathematics">Mathematics</a>
+<a class="related" href="https://www.blockchainkeyvault.com/papers/technical-paper">Technical paper</a>
+</aside>
+</main>
+<footer class="wrap"><span>Keyvault · Chrome 0.5.0</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>

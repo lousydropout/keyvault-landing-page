@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c13">
+<title>Keyvault technical paper | Keyvault papers</title>
+<meta name="description" content="Explore Keyvault’s local storage, GitHub replication, wallet publication and verification procedures.">
+<link rel="canonical" href="https://www.blockchainkeyvault.com/papers/technical-paper">
+<style>
+:root { color-scheme:dark; --paper:#0a0c13; --panel:#151724; --ink:#f5f6ff; --text:#c7cde0; --muted:#aab3cb; --line:#303247; --iris:#bbaaff; --mint:#87decd; scroll-padding-top:94px }
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--text);font:17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a {color:var(--iris);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover {color:var(--mint)}
+:focus-visible {outline:2px solid var(--mint);outline-offset:4px}
+.wrap {width:min(1100px,90%);margin:auto}
+header {position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+header nav,footer,.brand,.tools,.tools a {display:flex;align-items:center}
+header nav,footer {gap:28px;min-height:76px;font-size:14px}
+header a,footer a {text-decoration:none;color:var(--text)}
+.brand {margin-right:auto;font-size:23px;letter-spacing:-1px;font-weight:700;color:var(--ink);gap:9px}
+.brand span,.kicker,aside strong {font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.brand span {border:1px solid #493d67;padding:2px 6px;border-radius:5px;font-size:11px;color:var(--iris)}
+main {display:grid;grid-template-columns:minmax(0,760px) minmax(200px,1fr);gap:8%;align-items:start;padding:68px 0}
+.kicker {color:var(--mint);margin:0}
+h1,h2,h3 {color:var(--ink);line-height:1.14;font-weight:650;text-wrap:balance}
+h1 {margin:16px 0;font-size:clamp(38px,5vw,62px);letter-spacing:-.06em}
+h2 {font-size:clamp(25px,3vw,32px);letter-spacing:-.04em;border-top:1px solid var(--line);padding-top:34px;margin:46px 0 16px}
+h3 {margin:30px 0 12px;font-size:22px;letter-spacing:-.025em}
+p,ul,ol {margin:16px 0}
+li {margin-bottom:12px}
+li::marker {color:var(--mint);font-weight:650}
+strong {color:var(--ink)}
+.tools {gap:16px 22px;margin:26px 0 38px;flex-wrap:wrap}
+.tools a {font-size:14px;gap:8px;font-weight:600;text-decoration:none}
+.tools .pdf {background:var(--iris);color:#131221;padding:11px 16px;border-radius:10px}
+.tools .pdf:hover {background:#d4caff}
+aside {position:sticky;top:120px;display:grid;gap:12px;padding-left:24px;border-left:1px solid var(--line);font-size:14px;line-height:1.45}
+aside strong {color:var(--mint);margin:0 0 5px}
+aside a {text-decoration:none;color:var(--muted)}
+aside .more {margin-top:16px}
+aside .related {color:var(--iris)}
+code {color:#dbd4ff;font: .89em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+pre,.equation,.comparison {border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:auto;margin:22px 0}
+pre {padding:18px;white-space:pre-wrap}
+.equation {padding:20px;color:var(--ink);font-size:1.19em}
+math[display=block] {width:max-content;max-width:none;margin:auto}
+math[display=inline] {color:var(--ink)}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.55}
+th,td {vertical-align:top;padding:14px 16px;overflow-wrap:anywhere}
+th {background:#22243a;color:var(--ink)}
+td {border-top:1px solid var(--line)}
+footer {border-top:1px solid var(--line);color:var(--muted)}
+footer span {margin-right:auto}
+@media(max-width:860px){
+ main {display:flex;flex-direction:column;gap:36px;padding:40px 0}
+ article,aside {width:100%}
+ aside {position:static}
+ aside a:not(.related),aside strong:first-child {display:none}
+ aside .more {margin:0}
+}
+@media(max-width:560px){
+ body {font-size:16px}
+ header nav,footer {min-height:66px;font-size:13px;gap:12px}
+ .brand {font-size:19px;gap:6px}
+ .brand span,header nav a:last-child {display:none}
+ .tools {gap:13px}
+ .tools a {font-size:13px}
+ .equation {padding:14px 6px;font-size:clamp(13px,4vw,17px)}
+ table {font-size:14px}
+ th,td {padding:10px 8px}
+ table:has(th:nth-child(3)) {min-width:490px}
+}
+@media print {
+ :root {color-scheme:light;--paper:white;--panel:#f3f4fa;--ink:black;--text:#191929;--iris:#493da2;--mint:#246557;--line:#dddded}
+ header,footer,aside,.tools {display:none}
+ main,article {display:block;padding:0}
+ body {font-size:11pt}
+ h1 {font-size:24pt}
+ h2,h3 {break-after:avoid}
+ h2 {margin-top:18px;padding-top:14px;font-size:17pt}
+ code {color:var(--text)}
+ pre,tr,.equation {break-inside:avoid}
+ .comparison {overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Keyvault">
+<a class="brand" href="https://www.blockchainkeyvault.com/home"><svg aria-hidden="true" width="33" height="37" viewBox="0 0 34 38" fill="none"><path fill="#bbabff" fill-rule="evenodd" d="M17 1 33 10v18l-13 7.4V23a6 6 0 1 0-6 0v12.4L1 28V10L17 1Z"/><path d="M1 10 12 16a6 6 0 0 0 2 7v12.4L1 28Z" fill="#8b74e7"/></svg>Keyvault <span>Beta</span></a>
+<a href="https://www.blockchainkeyvault.com/home#papers">All papers</a>
+<a href="https://www.blockchainkeyvault.com/how-it-works">Interactive demo ↗</a>
+</nav>
+</header>
+<main class="wrap">
+<article>
+<p class="kicker">Chrome 0.5.0 · December 2026</p>
+<h1>Keyvault technical paper</h1>
+<nav class="tools" aria-label="Paper formats">
+<a class="pdf" href="technical-paper.pdf" download="keyvault-technical-paper.pdf"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
+<a href="https://github.com/lousydropout/keyvault/blob/main/docs/papers/technical-paper.md">Markdown ↗</a>
+<a href="technical-paper.html" download="keyvault-technical-paper.html">Save HTML</a>
+</nav>
+<h2 id="abstract-and-scope">Abstract and scope</h2>
+<p>Keyvault has two replication paths with different units of consistency. GitHub stores a signed snapshot of a revision log. Blockchain mode publishes batches of encrypted entries and can use an independent server to exchange edits before publication. A single “saved” flag cannot describe both paths. This paper identifies the verification point for each operation and what survives interruption.</p>
+<p>The baseline is the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">v0.5.0 extension</a>. Relative source links track the current repository. The wallet page is deployed separately. Mobile and agent previews on the main branch are separate clients, outside the Chrome package.</p>
+<h2 id="component-boundaries">Component boundaries</h2>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Data and authority</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chrome side panel</td>
+<td>Unlocked records, vault keys, GitHub authorization and approvals</td>
+<td>Trusted extension context. Locks and logout invalidate session handles.</td>
+</tr>
+<tr class="even">
+<td>Content scripts</td>
+<td>Active origin, selected fill values, WebAuthn requests and responses</td>
+<td>Page input is untrusted. A page can read a password filled into its fields.</td>
+</tr>
+<tr class="odd">
+<td>GitHub API</td>
+<td>Token, repository metadata and signed encrypted snapshot</td>
+<td>Controls access and availability. A repository write alone cannot sign new vault contents.</td>
+</tr>
+<tr class="even">
+<td>Wallet page and MetaMask</td>
+<td>Address, target chain, transaction data and encrypted entries</td>
+<td>The user approves network writes. This page does not need the vault key.</td>
+</tr>
+<tr class="odd">
+<td>Optional cache</td>
+<td>Signed policy, requests and encrypted records</td>
+<td>Can delay or omit records. A successful cache write leaves publication pending.</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="https://github.com/lousydropout/keyvault/blob/main/PRIVACY.md">Chrome permissions</a> and the <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/manifests">source manifest directory</a>.</p>
+<h2 id="local-persistence">Local persistence</h2>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/localVault.ts">local storage adapter</a> seals selected fields under a profile key, including credential data, the portable key, GitHub configuration and sync journals. A sealed box contains a version marker, IV and ciphertext. The field name is authenticated. Settings outside the protected list can remain readable.</p>
+<p>The profile header records the unlock policy. Passphrase profiles can unwrap the same key through either of two slots. <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/rememberedKey.ts">Remembered access</a> stores session or persistent key material according to policy. A timed interval runs from unlock. Policy changes can re-encrypt local data without rotating the portable secret.</p>
+<p>The adapter serializes mutations under a browser lock and checks the session when committing work. Logout clears the profile’s local state. A restored profile must independently establish access to the provider and import the portable key. A new passphrase alone cannot do that.</p>
+<h2 id="github-replication">GitHub replication</h2>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">API adapter</a> checks the account and private repository, including its numeric identity and default branch. The normal flow uses a fine-grained token with Contents read/write on one repository. The extension reads and writes <code>keyvault-v1.json</code>. The signed snapshot contains four fields.</p>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Encoding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>format</code></td>
+<td>Literal <code>keyvault-github-v1</code></td>
+</tr>
+<tr class="even">
+<td><code>iv</code></td>
+<td>Base64 of a fresh 12-byte IV</td>
+</tr>
+<tr class="odd">
+<td><code>ciphertext</code></td>
+<td>Base64 of encrypted MessagePack data and GCM tag</td>
+</tr>
+<tr class="even">
+<td><code>signature</code></td>
+<td>Hex Ed25519 signature covering format, repository ID, vault ID, IV and ciphertext</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/history.ts">history implementation</a> validates credentials and includes deletions. See the <a href="https://www.blockchainkeyvault.com/papers/mathematics#4-authenticity-and-freshness-on-github">exact signing input</a>. The repository token and local passphrase are outside the snapshot.</p>
+<h3 id="read-merge-and-commit">Read, merge and commit</h3>
+<ol type="1">
+<li>Check the local history against its saved prefix checkpoint. Recheck repository identity and fetch the remote file and its blob SHA.</li>
+<li>Verify the signature, decrypt, validate each row and verify the same prefix on the remote history. A missing linked file stops sync.</li>
+<li>Compare the local and remote suffixes by complete revision identity. Omit local revisions already present remotely. This handles a previous write whose response was lost.</li>
+<li>Compare the latest distinct changes for each credential type and ID. Disjoint changes merge automatically. For a collision, present both versions. Bind the choice to the remote SHA and local digest so a stale choice cannot silently resolve a different conflict.</li>
+<li>Preserve both histories. For each explicit resolution, append the selected value with a timestamp later than both alternatives. Write against the observed SHA. A concurrent update can invalidate that write.</li>
+<li>Read the result back and match both SHA and exact contents before accepting the upload checkpoint. A read with no local additions can adopt the verified remote log without writing.</li>
+</ol>
+<p><strong>Example.</strong> Both browsers start at <code>[A]</code>. One edits A to B while the other edits A to C. If B arrives first, the other browser compares B and C. Selecting C yields <code>[A,B,C,C']</code> where C' records that decision. If C had instead been a new login, no resolution row would be necessary.</p>
+<p>The client processes the whole file. Transfer and history validation grow with the serialized log, even for a single edit. The adapter limits file size to 6 MiB. A new profile lacks the previously trusted checkpoint. A valid older snapshot can therefore pass initial verification. Independent exports and a second profile help detect loss.</p>
+<h2 id="blockchain-publication">Blockchain publication</h2>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/src/lib/wire.ts">wire codec</a> accepts legacy IV-plus-ciphertext strings and versioned records. In a versioned record, <code>binding</code> is itself compact JSON text.</p>
+<pre class="text"><code>binding = JSON.stringify([&quot;keyvault-sync&quot;, 1, vault, epoch, item, id, parents])
+wire    = JSON.stringify([binding, iv, ciphertext])</code></pre>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/sync/protocol.ts">sync protocol</a> decrypts the inner binding and credential, compares the binding to the transmitted header and validates the credential. Parent references describe revision ancestry. Exposed identifiers reveal relationships even though the login values are encrypted.</p>
+<p><strong>Optional server.</strong> The <a href="https://github.com/lousydropout/keyvault/blob/main/shared/signing.ts">signing module</a> uses distinct labels for policy, request and record signatures. Request proofs cover the policy revision, timestamp, nonce, action and its arguments. The service can use local SQLite or a hosted database. The extension talks to a sync endpoint. Database credentials belong on the server. Disabling this path stops new automatic transfers from that profile.</p>
+<p><strong>Manual publication.</strong> The extension sends encrypted entries to the configured wallet page. The <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/src/machines/batchSubmission.machine.ts">submission machine</a> checks the expected wallet and chain before submitting. The <a href="https://github.com/lousydropout/keyvault/blob/main/contract/contracts/Keyvault.sol">contract</a> accepts at most 20 entries per batch under the sender. It does not validate the off-chain credential schema or guarantee that an account keeps its history. Resetting the count permits later writes to reuse slots. Historical transaction input remains public.</p>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/src/machines/publication.ts">publication verifier</a> checks receipt identity, sender, destination, exact calldata and canonical block. It checks finality outside the local development chain and compares the stored range against the submitted entries. The extension also tracks <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/sync/browserPublication.ts">publication state</a>. If broadcast status is unknown, check wallet activity and reconnect the transaction hash before sending again. Retrying blindly can duplicate writes and fees.</p>
+<h2 id="authentication-and-other-clients">Authentication and other clients</h2>
+<ul>
+<li><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/otp.ts">One-time codes</a> use a time step or an unsigned 64-bit counter stored as decimal text. Generating HOTP advances state. Concurrent offline generators can reuse a counter. Use one device at a time.</li>
+<li><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/passkeys.ts">Passkeys</a> use ES256 and no attestation. Approval is scoped to the active origin and relying party. A fresh passphrase check supplies user verification when required. Encrypted exports can include the private key.</li>
+<li><a href="https://github.com/lousydropout/keyvault/blob/main/mobile/docs/user-guide.md">Mobile</a> exchanges encrypted snapshots manually. It retains OTP and passkey fields for transfer. Its device unlock and backup recovery code are separate from browser protection.</li>
+<li><a href="https://github.com/lousydropout/keyvault/blob/main/agent-cli/USER_GUIDE.md">Agent host</a> uses dedicated provider tokens and a scoped local socket. Isolate the owner environment. A socket label cannot authenticate an agent with access to that socket.</li>
+</ul>
+<h2 id="verification">Verification</h2>
+<p>Use a disposable checkout with Node.js 24 and Bun. Run from the repository root. Browser scripts rebuild the extension. Never point a personal vault at a test build.</p>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bun install --frozen-lockfile</code> then <code>bun run test</code></td>
+<td>Unit and integration checks including key derivation, OTP vectors, merge logic, hooks and contract behavior</td>
+</tr>
+<tr class="even">
+<td><code>bunx playwright-core install chromium</code> then <code>bun run test:protection</code></td>
+<td>Browser lock, recovery and remembered-access transitions</td>
+</tr>
+<tr class="odd">
+<td><code>bun run test:authenticators</code></td>
+<td>Synthetic origin, registration and assertion checks</td>
+</tr>
+<tr class="even">
+<td><code>bun run test:github-vault</code></td>
+<td>Disposable browser profiles and mock GitHub API</td>
+</tr>
+<tr class="odd">
+<td><code>bun run test:publication</code></td>
+<td>Local Anvil, simulated wallet, transaction recovery and multiple profiles. Build contract artifacts with <code>bun run test:contract</code> first.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These checks cannot establish production provider availability, behavior on every relying party, device integrity or absence of vulnerabilities. For release-specific packaging and permission checks see the <a href="https://github.com/lousydropout/keyvault/blob/main/docs/releases/chrome-0.5.0.md">Chrome release notes</a>.</p>
+
+</article>
+<aside aria-label="Paper navigation">
+<strong>On this page</strong>
+<a href="#abstract-and-scope">Abstract and scope</a>
+<a href="#component-boundaries">Component boundaries</a>
+<a href="#local-persistence">Local persistence</a>
+<a href="#github-replication">GitHub replication</a>
+<a href="#blockchain-publication">Blockchain publication</a>
+<a href="#authentication-and-other-clients">Authentication and other clients</a>
+<a href="#verification">Verification</a>
+<strong class="more">Related papers</strong>
+<a class="related" href="https://www.blockchainkeyvault.com/papers/white-paper">White paper</a>
+<a class="related" href="https://www.blockchainkeyvault.com/papers/mathematics">Mathematics</a>
+</aside>
+</main>
+<footer class="wrap"><span>Keyvault · Chrome 0.5.0</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>

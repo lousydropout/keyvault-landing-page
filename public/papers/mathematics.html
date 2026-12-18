@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c13">
+<title>The mathematics behind Keyvault | Keyvault papers</title>
+<meta name="description" content="Follow Keyvault’s cryptographic operations from passphrase to one-time code and passkey assertion.">
+<link rel="canonical" href="https://www.blockchainkeyvault.com/papers/mathematics">
+<style>
+:root { color-scheme:dark; --paper:#0a0c13; --panel:#151724; --ink:#f5f6ff; --text:#c7cde0; --muted:#aab3cb; --line:#303247; --iris:#bbaaff; --mint:#87decd; scroll-padding-top:94px }
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--text);font:17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a {color:var(--iris);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover {color:var(--mint)}
+:focus-visible {outline:2px solid var(--mint);outline-offset:4px}
+.wrap {width:min(1100px,90%);margin:auto}
+header {position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+header nav,footer,.brand,.tools,.tools a {display:flex;align-items:center}
+header nav,footer {gap:28px;min-height:76px;font-size:14px}
+header a,footer a {text-decoration:none;color:var(--text)}
+.brand {margin-right:auto;font-size:23px;letter-spacing:-1px;font-weight:700;color:var(--ink);gap:9px}
+.brand span,.kicker,aside strong {font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+.brand span {border:1px solid #493d67;padding:2px 6px;border-radius:5px;font-size:11px;color:var(--iris)}
+main {display:grid;grid-template-columns:minmax(0,760px) minmax(200px,1fr);gap:8%;align-items:start;padding:68px 0}
+.kicker {color:var(--mint);margin:0}
+h1,h2,h3 {color:var(--ink);line-height:1.14;font-weight:650;text-wrap:balance}
+h1 {margin:16px 0;font-size:clamp(38px,5vw,62px);letter-spacing:-.06em}
+h2 {font-size:clamp(25px,3vw,32px);letter-spacing:-.04em;border-top:1px solid var(--line);padding-top:34px;margin:46px 0 16px}
+h3 {margin:30px 0 12px;font-size:22px;letter-spacing:-.025em}
+p,ul,ol {margin:16px 0}
+li {margin-bottom:12px}
+li::marker {color:var(--mint);font-weight:650}
+strong {color:var(--ink)}
+.tools {gap:16px 22px;margin:26px 0 38px;flex-wrap:wrap}
+.tools a {font-size:14px;gap:8px;font-weight:600;text-decoration:none}
+.tools .pdf {background:var(--iris);color:#131221;padding:11px 16px;border-radius:10px}
+.tools .pdf:hover {background:#d4caff}
+aside {position:sticky;top:120px;display:grid;gap:12px;padding-left:24px;border-left:1px solid var(--line);font-size:14px;line-height:1.45}
+aside strong {color:var(--mint);margin:0 0 5px}
+aside a {text-decoration:none;color:var(--muted)}
+aside .more {margin-top:16px}
+aside .related {color:var(--iris)}
+code {color:#dbd4ff;font: .89em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+pre,.equation,.comparison {border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:auto;margin:22px 0}
+pre {padding:18px;white-space:pre-wrap}
+.equation {padding:20px;color:var(--ink);font-size:1.19em}
+math[display=block] {width:max-content;max-width:none;margin:auto}
+math[display=inline] {color:var(--ink)}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.55}
+th,td {vertical-align:top;padding:14px 16px;overflow-wrap:anywhere}
+th {background:#22243a;color:var(--ink)}
+td {border-top:1px solid var(--line)}
+footer {border-top:1px solid var(--line);color:var(--muted)}
+footer span {margin-right:auto}
+@media(max-width:860px){
+ main {display:flex;flex-direction:column;gap:36px;padding:40px 0}
+ article,aside {width:100%}
+ aside {position:static}
+ aside a:not(.related),aside strong:first-child {display:none}
+ aside .more {margin:0}
+}
+@media(max-width:560px){
+ body {font-size:16px}
+ header nav,footer {min-height:66px;font-size:13px;gap:12px}
+ .brand {font-size:19px;gap:6px}
+ .brand span,header nav a:last-child {display:none}
+ .tools {gap:13px}
+ .tools a {font-size:13px}
+ .equation {padding:14px 6px;font-size:clamp(13px,4vw,17px)}
+ table {font-size:14px}
+ th,td {padding:10px 8px}
+ table:has(th:nth-child(3)) {min-width:490px}
+}
+@media print {
+ :root {color-scheme:light;--paper:white;--panel:#f3f4fa;--ink:black;--text:#191929;--iris:#493da2;--mint:#246557;--line:#dddded}
+ header,footer,aside,.tools {display:none}
+ main,article {display:block;padding:0}
+ body {font-size:11pt}
+ h1 {font-size:24pt}
+ h2,h3 {break-after:avoid}
+ h2 {margin-top:18px;padding-top:14px;font-size:17pt}
+ code {color:var(--text)}
+ pre,tr,.equation {break-inside:avoid}
+ .comparison {overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Keyvault">
+<a class="brand" href="https://www.blockchainkeyvault.com/home"><svg aria-hidden="true" width="33" height="37" viewBox="0 0 34 38" fill="none"><path fill="#bbabff" fill-rule="evenodd" d="M17 1 33 10v18l-13 7.4V23a6 6 0 1 0-6 0v12.4L1 28V10L17 1Z"/><path d="M1 10 12 16a6 6 0 0 0 2 7v12.4L1 28Z" fill="#8b74e7"/></svg>Keyvault <span>Beta</span></a>
+<a href="https://www.blockchainkeyvault.com/home#papers">All papers</a>
+<a href="https://www.blockchainkeyvault.com/how-it-works">Interactive demo ↗</a>
+</nav>
+</header>
+<main class="wrap">
+<article>
+<p class="kicker">Chrome 0.5.0 · December 2026</p>
+<h1>The mathematics behind Keyvault</h1>
+<nav class="tools" aria-label="Paper formats">
+<a class="pdf" href="mathematics.pdf" download="keyvault-mathematics.pdf"><svg aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a>
+<a href="https://github.com/lousydropout/keyvault/blob/main/docs/papers/mathematics.md">Markdown ↗</a>
+<a href="mathematics.html" download="keyvault-mathematics.html">Save HTML</a>
+</nav>
+<p>The browser passphrase, vault secret and website passkeys serve three different purposes. This note follows each value from its source to the operation it authorizes. It describes existing protocols and their assumptions. It is neither a security proof nor an implementation specification for a new cipher.</p>
+<p>Throughout, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∥</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x \parallel y</annotation></semantics></math> means byte concatenation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> means SHA-256, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J(x)</annotation></semantics></math> means UTF-8 bytes of JavaScript <code>JSON.stringify(x)</code>. Literal labels use UTF-8. Base64 and hexadecimal are reversible encodings.</p>
+<h2 id="1-unlocking-a-single-browser">1. Unlocking a single browser</h2>
+<p><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/localVault.ts">Local vault protection</a> generates a random 256-bit data key <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. With a passphrase, <a href="https://github.com/lousydropout/keyvault/blob/main/shared/vaultCrypto.ts">key wrapping</a> runs twice. Each invocation takes a fresh 16-byte salt <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>. The input <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> is either the passphrase or the Base64 text of a separate random 32-byte recovery value.</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>p</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">K</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">F</mi><mn mathvariant="normal">2</mn></mrow><mtext mathvariant="normal">HMAC-SHA-512</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>s</mi><mo>,</mo><msup><mn>10</mn><mn>6</mn></msup><mo>,</mo><mn>32</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+W_p = \mathrm{PBKDF2}_{\text{HMAC-SHA-512}}(p,s,10^6,32)
+</annotation></semantics></math></div>
+<p>The final argument specifies 32 output bytes. One HMAC-SHA-512 block is enough. The first input appends the four bytes <code>00 00 00 01</code> to the salt. Each later step uses the previous result.</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi></mrow><mtext mathvariant="normal">SHA-512</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>U</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>∥</mo><msub><mtext mathvariant="normal">00000001</mtext><mn>16</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>U</mi><mi>i</mi></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><msup><mn>10</mn><mn>6</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+F(x) &amp;= \mathrm{HMAC}_{\text{SHA-512}}(p,x) \\
+U_1 &amp;= F(s \parallel \text{00000001}_{16}) \\
+U_i &amp;= F(U_{i-1}) \quad (2 \leq i \leq 10^6)
+\end{aligned}
+</annotation></semantics></math></div>
+<p>Take the first 32 bytes of the XOR of all one million values. See <a href="https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2">RFC 8018 section 5.2</a>.</p>
+<p>Each header slot holds <code>Base64(s || AES-KW(W_p, L))</code>. Wrapping 32 bytes adds eight bytes, so the decoded slot is 56 bytes. Either slot can recover the same local key. Losing the entire header removes both routes. PBKDF2 increases the work per offline guess. A predictable passphrase remains guessable. See <a href="https://www.rfc-editor.org/rfc/rfc3394.html">RFC 3394</a>.</p>
+<p>With <strong>No passphrase</strong>, the browser retains a usable local key in IndexedDB. The passphrase calculation above does not apply. Remembered access also lets the profile use a key without retyping the passphrase for the selected period.</p>
+<h2 id="2-a-portable-vault-has-a-separate-root">2. A portable vault has a separate root</h2>
+<p>For a new master backup, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> is a random 32-byte secret. <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/sync/vaultKeys.ts">Vault key derivation</a> uses <a href="https://www.rfc-editor.org/rfc/rfc5869.html#section-2">HKDF-SHA-256</a>. Each output fits one expansion block.</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>P</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi></mrow><mtext mathvariant="normal">SHA-256</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">keyvault/v1</mtext><mo>,</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi></mrow><mtext mathvariant="normal">SHA-256</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>t</mi><mo>∥</mo><msub><mtext mathvariant="normal">01</mtext><mn>16</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P &amp;= \mathrm{HMAC}_{\text{SHA-256}}(\text{keyvault/v1}, M) \\
+D(t) &amp;= \mathrm{HMAC}_{\text{SHA-256}}(P,t \parallel \text{01}_{16})
+\end{aligned}
+</annotation></semantics></math></div>
+<p>Here <code>01</code> is one byte. The distinct labels separate the encryption and signing uses.</p>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Input type</th>
+<th>AES-256-GCM key</th>
+<th>Ed25519 seed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Master backup</td>
+<td>D(<code>master/aes-256-gcm</code>)</td>
+<td>D(<code>master/ed25519</code>)</td>
+</tr>
+<tr class="even">
+<td>Legacy 256-bit JWK</td>
+<td>Original raw key</td>
+<td>D(<code>legacy-jwk/ed25519</code>) with that raw key as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>The client recomputes the Ed25519 public key and compares it with the master backup. The vault ID is derived by applying SHA-256 to <code>keyvault/vault/</code> followed by the lowercase hexadecimal public key. Take the first 32 hexadecimal digits, replace zero-based positions 12 and 16 with <code>4</code> and <code>8</code>, and insert UUID hyphens. This leaves 120 digest bits. The full signing public key authenticates signatures. The shorter ID routes records.</p>
+<p><strong>Consequence.</strong> A browser can change its local protection without changing the portable key. Conversely, anyone who copies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> can derive both portable keys.</p>
+<h2 id="3-authenticated-encryption">3. Authenticated encryption</h2>
+<p>For a 96-bit IV <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, AES-GCM forms <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mn>0</mn></msub><mo>=</mo><mi>N</mi><mo>∥</mo><msup><mn>0</mn><mn>31</mn></msup><mo>∥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">J_0=N\parallel 0^{31}\parallel 1</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>0</mn><mn>128</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=\mathrm{AES}_K(0^{128})</annotation></semantics></math>. Omitting standard padding and length encodings in the notation, ciphertext <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> and the 128-bit tag <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> are</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>C</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">R</mi></mrow><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mn>32</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>T</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">S</mi></mrow><mi>K</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊕</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">H</mi></mrow><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+C &amp;= \mathrm{GCTR}_K(\mathrm{inc}_{32}(J_0),P_{\mathrm{plain}}) \\
+T &amp;= \mathrm{AES}_K(J_0)\oplus \mathrm{GHASH}_B(A,C).
+\end{aligned}
+</annotation></semantics></math></div>
+<p>GHASH folds padded blocks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math> including the final length block via <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_0=0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⊕</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">Y_i=(Y_{i-1}\oplus X_i)B</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">F</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>2</mn><mn>128</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{GF}(2^{128})</annotation></semantics></math>. Web Crypto handles this operation and checks the tag during decryption. See <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf">NIST SP 800-38D, sections 6–8</a>.</p>
+<ul>
+<li>Local fields use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>, JSON plaintext and associated data <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> equal to <code>keyvault/local/v1/</code> followed by the field name. Moving a sealed value to a different field breaks authentication.</li>
+<li><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/encryption.ts">Portable encryption</a> uses the vault AES key and MessagePack plaintext. The ciphertext field encodes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∥</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">C\parallel T</annotation></semantics></math>. Versioned sync records include their routing metadata inside the encrypted payload and check it against the outer header. GitHub uses a separate snapshot signature.</li>
+</ul>
+<p><strong>Nonce budget.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> independent uniform random IV draws under one key, the union bound gives</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtext mathvariant="normal">any repeat</mtext><mo stretchy="true" form="postfix">]</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>q</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mn>2</mn><mrow><mo>−</mo><mn>96</mn></mrow></msup><mo>=</mo><mfrac><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mn>2</mn><mn>97</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr[\text{any repeat}] \leq \binom{q}{2}2^{-96}=\frac{q(q-1)}{2^{97}}.
+</annotation></semantics></math></div>
+<p>At one million encryptions this is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.31</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>18</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6.31\times10^{-18}</annotation></semantics></math>. Count all devices using the same key. This estimates only the risk of an IV collision under the stated assumptions. Reusing an IV with the same GCM key is unsafe.</p>
+<h2 id="4-authenticity-and-freshness-on-github">4. Authenticity and freshness on GitHub</h2>
+<p><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/history.ts">GitHub history</a> encrypts <code>{history: JSON.stringify(rows)}</code>. It signs the exact JSON array below with <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1">Ed25519</a>, using the <a href="https://github.com/lousydropout/keyvault/blob/main/shared/signing.ts">vault signing handle</a>.</p>
+<pre class="text"><code>[&quot;keyvault-github-v1&quot;, repositoryId, vaultId, ivBase64, ciphertextBase64]</code></pre>
+<p>The displayed spaces are explanatory. The signed bytes use compact JSON. Binding the numeric repository ID and vault ID prevents transplanting a valid signature to another repository or vault.</p>
+<p>For ordered rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>, the local checkpoint is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n,d)=(|R|,H(J(R)))</annotation></semantics></math>. A candidate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">R&#39;</annotation></semantics></math> must have at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> rows and satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>:</mo><mi>n</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">H(J(R&#39;[0:n]))=d</annotation></semantics></math>. The slice excludes index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Both the local and remote history must pass.</p>
+<p>For example, after confirming <code>[a,b]</code> the client accepts the prefix in <code>[a,b,c]</code>, rejects <code>[a]</code> and rejects <code>[a,x,c]</code>. A client that only confirmed <code>[a]</code> cannot tell whether a signed <code>[a,b]</code> is missing a newer <code>c</code>. A signature proves control of signing material. It supplies no independent clock.</p>
+<h2 id="5-one-time-codes">5. One-time codes</h2>
+<p><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/otp.ts">Keyvault’s OTP generator</a> decodes a Base32 secret <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and encodes counter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> as eight big-endian bytes. With HMAC digest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math> be the low four bits of the final digest byte.</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>v</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">E</mi><mn mathvariant="normal">32</mn></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>o</mi><mo>:</mo><mi>o</mi><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><msup><mn>2</mn><mn>31</mn></msup></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>v</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><msup><mn>10</mn><mi>d</mi></msup></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+v &amp;= \mathrm{BE32}(h[o:o+4]) \bmod 2^{31} \\
+\mathrm{code} &amp;= v \bmod 10^d
+\end{aligned}
+</annotation></semantics></math></div>
+<p>Read four bytes from offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math> as a big-endian integer and clear the top bit to get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Pad the final code on the left with zeros to reach <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> digits. HOTP uses the stored counter. TOTP uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>t</mi><mi>/</mi><mi>Δ</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">c=\lfloor t/\Delta\rfloor</annotation></semantics></math> for Unix seconds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and step size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>. Defaults are SHA-1, six digits and 30 seconds. The implementation also accepts SHA-256, SHA-512 and seven or eight digits. The service must agree on every parameter.</p>
+<p><strong>Reproducible example.</strong> Using the public ASCII test secret <code>12345678901234567890</code>, SHA-1 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>59</mn></mrow><annotation encoding="application/x-tex">t=59</annotation></semantics></math>, the 30-second counter is 1. The eight-digit value is <code>94287082</code>. Its final six digits match HOTP counter 1, <code>287082</code>. See <a href="https://www.rfc-editor.org/rfc/rfc4226.html#appendix-D">RFC 4226 Appendix D</a> and <a href="https://www.rfc-editor.org/rfc/rfc6238.html#appendix-B">RFC 6238 Appendix B</a>. Never enroll this test secret.</p>
+<h2 id="6-passkey-assertions">6. Passkey assertions</h2>
+<p><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/passkeys.ts">Software passkeys</a> use a separate P-256 key pair per registration. The relying party receives the public key. For a sign-in, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> be the authenticator data and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> the exact client data JSON bytes containing the challenge and origin. The extension produces an ES256 signature over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∥</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A\parallel H(D)</annotation></semantics></math>, so the ECDSA message digest is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∥</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(A\parallel H(D))</annotation></semantics></math>.</p>
+<p>The authenticator data starts with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">RP ID</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">H(\text{RP ID})</annotation></semantics></math>, a flags byte and a four-byte zero counter. The extension sets user verification only after a fresh passphrase check. It converts the two fixed-width signature integers to DER. The relying party must validate the challenge, origin, RP ID, flags and signature. The zero counter cannot detect cloning. See the <a href="https://www.w3.org/TR/webauthn-2/#sctn-verifying-assertion">WebAuthn assertion verification procedure</a>.</p>
+<p>These keys are portable software credentials. Vault compromise can expose the passkey private material and OTP seeds alongside passwords. See the <a href="https://www.blockchainkeyvault.com/papers/white-paper#trust-and-limits">threat model</a> and <a href="https://www.blockchainkeyvault.com/papers/technical-paper#verification">test plan</a>.</p>
+
+</article>
+<aside aria-label="Paper navigation">
+<strong>On this page</strong>
+<a href="#1-unlocking-a-single-browser">1. Unlocking a single browser</a>
+<a href="#2-a-portable-vault-has-a-separate-root">2. A portable vault has a separate root</a>
+<a href="#3-authenticated-encryption">3. Authenticated encryption</a>
+<a href="#4-authenticity-and-freshness-on-github">4. Authenticity and freshness on GitHub</a>
+<a href="#5-one-time-codes">5. One-time codes</a>
+<a href="#6-passkey-assertions">6. Passkey assertions</a>
+<strong class="more">Related papers</strong>
+<a class="related" href="https://www.blockchainkeyvault.com/papers/white-paper">White paper</a>
+<a class="related" href="https://www.blockchainkeyvault.com/papers/technical-paper">Technical paper</a>
+</aside>
+</main>
+<footer class="wrap"><span>Keyvault · Chrome 0.5.0</span><a href="https://www.blockchainkeyvault.com/preview">User guide</a><a href="#">Back to top ↑</a></footer>
+</body>
+</html>

@@ -59,7 +59,7 @@ export default function HowItWorks() {
             ["Mathematics", "mathematics"],
             ["Technical paper", "technical-paper"],
           ].map(([title, file]) => (
-            <a key={file} href={papers + file + ".md"}>
+            <a key={file} href={papers + file}>
               {title} <ArrowUpRight className="inline" size={15} />
             </a>
           ))}

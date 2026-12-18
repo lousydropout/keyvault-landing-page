@@ -19,19 +19,19 @@ const publications = [
     BookOpen,
     "White paper",
     "Who can read your logins? Who can restore them? Compare GitHub and wallet storage, including what happens if you lose a device.",
-    "white-paper.md",
+    "white-paper",
   ],
   [
     Sigma,
     "The mathematics",
     "Follow the keys from a browser passphrase to an encrypted vault. Work through a one-time code and see how a passkey signs a challenge.",
-    "mathematics.md",
+    "mathematics",
   ],
   [
     Code2,
     "Technical paper",
     "Trace a change across two browsers, see how Keyvault handles conflicting edits and learn how to test transaction recovery.",
-    "technical-paper.md",
+    "technical-paper",
   ],
 ] as const;
 
@@ -142,9 +142,18 @@ export default function Home() {
               </div>
               <h3>{title}</h3>
               <p>{summary}</p>
-              <a href={papers + file} aria-label={title + " on GitHub"}>
-                Read on GitHub <ArrowUpRight size={16} />
-              </a>
+              <div className="paper-links">
+                <a href={papers + file} aria-label={"Read " + title}>
+                  Read online <ArrowRight size={16} />
+                </a>
+                <a
+                  href={papers + file + ".pdf"}
+                  download={"keyvault-" + file + ".pdf"}
+                  aria-label={"Download " + title + " PDF"}
+                >
+                  <Download size={16} /> PDF
+                </a>
+              </div>
             </div>
           ))}
         </div>

@@ -732,3 +732,9 @@ button {
   border-top: 0;
   padding-bottom: 0;
 }
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: auto;
+}

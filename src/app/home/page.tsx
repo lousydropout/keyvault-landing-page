@@ -11,6 +11,7 @@ import {
   KeyRound,
   ShieldCheck,
 } from "lucide-react";
+import Design from "@/components/design";
 import Preview from "@/components/preview";
 import { store, releaseZip, papers } from "@/components/links";
 
@@ -18,19 +19,19 @@ const publications = [
   [
     BookOpen,
     "White paper",
-    "Who can read your logins? Who can restore them? Compare GitHub and wallet storage, including what happens if you lose a device.",
+    "Compare GitHub and wallet storage, rehearse a restore and see what someone could do with a stolen token or key file.",
     "white-paper",
   ],
   [
     Sigma,
     "The mathematics",
-    "Follow the keys from a browser passphrase to an encrypted vault. Work through a one-time code and see how a passkey signs a challenge.",
+    "Reproduce a signed snapshot byte by byte, unwrap a browser key and follow the equations behind OTP codes and passkey signatures.",
     "mathematics",
   ],
   [
     Code2,
     "Technical paper",
-    "Trace a change across two browsers, see how Keyvault handles conflicting edits and learn how to test transaction recovery.",
+    "Trace competing edits across browsers, calculate the cost of a growing revision log and follow a wallet transaction to finality.",
     "technical-paper",
   ],
 ] as const;
@@ -91,9 +92,13 @@ export default function Home() {
             {" · "}Already on 0.2.0?{" "}
             <Link href="/docs">Read the wallet guide</Link>
           </p>
+          <a className="textlink mt-5 text-[var(--iris)]" href="#design">
+            Explore the math and design <ArrowRight size={16} />
+          </a>
         </div>
         <Preview />
       </section>
+      <Design />
       <section className="steps">
         <Link
           className="textlink float-right text-[var(--iris)] max-md:float-none max-md:mb-6"

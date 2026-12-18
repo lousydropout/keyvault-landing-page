@@ -1,0 +1,200 @@
+.section h2 {
+  margin-bottom: 24px;
+}
+.tabs,
+.more {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tabs button,
+.diagram button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #3b3d54;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tabs [aria-pressed="true"],
+.diagram [aria-pressed="true"] {
+  background: #30294c;
+  color: #ddd4ff;
+  border-color: #8974c6;
+}
+.tabs button:hover,
+.diagram button:hover {
+  border-color: var(--iris);
+  color: var(--ink);
+}
+.body {
+  margin: 32px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  align-items: center;
+  column-gap: 7%;
+  row-gap: 18px;
+}
+.body h3 {
+  font-size: 26px;
+  letter-spacing: -0.045em;
+  font-weight: 620;
+}
+.body p,
+.body label {
+  margin-top: 14px;
+  color: #bdc3d6;
+  line-height: 1.65;
+}
+.body input,
+.body label {
+  display: block;
+  width: 100%;
+  accent-color: var(--iris);
+}
+.body input {
+  margin-top: 12px;
+}
+.body .formula {
+  font:
+    19px/1.6 Georgia,
+    serif;
+  color: #ebe5ff;
+}
+.body a,
+.more a {
+  color: var(--iris);
+}
+.diagram {
+  grid-area: 1/2/3/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at top, #28253f, transparent 80%), #131521;
+  border: 1px solid #45455f;
+  border-radius: 18px;
+  min-height: 325px;
+  text-align: center;
+  min-width: 0;
+}
+.diagram code {
+  color: #dbd5ff;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.diagram small,
+.diagram svg {
+  color: var(--mint);
+}
+.diagram small {
+  font:
+    13px/1.4 ui-monospace,
+    monospace;
+}
+.diagram mark {
+  background: var(--mint);
+  color: var(--paper);
+}
+.diagram .otp {
+  font: 600 38px monospace;
+  color: var(--mint);
+  letter-spacing: 0.14em;
+  margin-top: 12px;
+}
+.fork {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  margin-top: 32px;
+}
+.fork:before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: 25%;
+  right: 25%;
+  height: 14px;
+  border: 1px solid #777095;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+.fork:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -33px;
+  height: 14px;
+  border-left: 1px solid #777095;
+}
+.fork div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.fork button {
+  margin-top: 6px;
+  padding: 8px 20px;
+}
+.more {
+  gap: 12px 25px;
+  font-size: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.more a:hover {
+  color: var(--mint);
+}
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+  .diagram {
+    grid-area: auto;
+  }
+}
+@media (max-width: 560px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 5px;
+  }
+  .tabs button {
+    font-size: clamp(11px, 3.2vw, 12px);
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 2px;
+  }
+  .diagram {
+    padding: 20px 6px;
+    min-height: 270px;
+  }
+  .diagram code {
+    font-size: 12px;
+  }
+  .fork small {
+    font-size: 10px;
+  }
+  .fork strong {
+    font-size: 14px;
+  }
+  .more span {
+    width: 100%;
+  }
+  .more {
+    gap: 10px 13px;
+    font-size: 13px;
+  }
+}

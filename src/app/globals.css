@@ -89,9 +89,14 @@ button {
   padding: 2px 6px;
   letter-spacing: 0.07em;
 }
-.bar nav,
+.bar nav {
+  gap: clamp(14px, 1.7vw, 24px);
+}
 .foot {
   gap: 32px;
+}
+.bar nav,
+.foot {
   color: #c8cddd;
   font-size: 14px;
   font-weight: 500;
@@ -524,7 +529,7 @@ button {
     inset: -8% -4%;
   }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1210px) {
   .bar {
     min-height: 68px;
   }
@@ -538,6 +543,8 @@ button {
     display: none;
   }
   .bar nav.expanded {
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
     display: flex;
     position: absolute;
     top: 100%;

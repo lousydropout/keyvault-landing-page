@@ -49,6 +49,7 @@ export default function Header() {
         >
           {Object.entries({
             "how-it-works": "How it works",
+            "home#design": "Math & design",
             docs: "Guide",
             preview: "0.5.0 preview",
             security: "Security",

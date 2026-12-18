@@ -36,7 +36,7 @@ strong {color:var(--ink)}
 .tools a {font-size:14px;gap:8px;font-weight:600;text-decoration:none}
 .tools .pdf {background:var(--iris);color:#131221;padding:11px 16px;border-radius:10px}
 .tools .pdf:hover {background:#d4caff}
-aside {position:sticky;top:120px;display:grid;gap:12px;padding-left:24px;border-left:1px solid var(--line);font-size:14px;line-height:1.45}
+aside {max-height:calc(100vh - 138px);overflow-y:auto;position:sticky;top:120px;display:grid;gap:12px;padding-left:24px;border-left:1px solid var(--line);font-size:14px;line-height:1.45}
 aside strong {color:var(--mint);margin:0 0 5px}
 aside a {text-decoration:none;color:var(--muted)}
 aside .more {margin-top:16px}
@@ -53,10 +53,14 @@ th {background:#22243a;color:var(--ink)}
 td {border-top:1px solid var(--line)}
 footer {border-top:1px solid var(--line);color:var(--muted)}
 footer span {margin-right:auto}
+.contents {display:none}
 @media(max-width:860px){
+ .contents {display:block;margin-bottom:24px;border-block:1px solid var(--line);padding:14px 0}
+ .contents summary {cursor:pointer;color:var(--mint);font-weight:600}
+ .contents a {display:block;padding:6px 0}
  main {display:flex;flex-direction:column;gap:36px;padding:40px 0}
  article,aside {width:100%}
- aside {position:static}
+ aside {position:static;max-height:none}
  aside a:not(.related),aside strong:first-child {display:none}
  aside .more {margin:0}
 }
@@ -103,6 +107,19 @@ footer span {margin-right:auto}
 <a href="https://github.com/lousydropout/keyvault/blob/main/docs/papers/technical-paper.md">Markdown ↗</a>
 <a href="technical-paper.html" download="keyvault-technical-paper.html">Save HTML</a>
 </nav>
+<details class="contents"><summary>On this page</summary><a href="#abstract-and-scope">Abstract and scope</a>
+<a href="#component-boundaries">Component boundaries</a>
+<a href="#local-persistence">Local persistence</a>
+<a href="#profile-lifecycle-and-key-rotation">Profile lifecycle and key rotation</a>
+<a href="#repository-setup-and-migration">Repository setup and migration</a>
+<a href="#github-replication">GitHub replication</a>
+<a href="#concurrent-edits-and-lost-replies">Concurrent edits and lost replies</a>
+<a href="#snapshot-size-and-work-per-edit">Snapshot size and work per edit</a>
+<a href="#blockchain-publication">Blockchain publication</a>
+<a href="#revision-ancestry-and-cache-signatures">Revision ancestry and cache signatures</a>
+<a href="#from-publication-intent-to-finality">From publication intent to finality</a>
+<a href="#authentication-and-other-clients">Authentication and other clients</a>
+<a href="#verification">Verification</a></details>
 <h2 id="abstract-and-scope">Abstract and scope</h2>
 <p>Keyvault has two replication paths with different units of consistency. GitHub stores a signed snapshot of a revision log. Blockchain mode publishes batches of encrypted entries and can use an independent server to exchange edits before publication. A single “saved” flag cannot describe both paths. This paper identifies the verification point for each operation and what survives interruption.</p>
 <p>The baseline is the <a href="https://github.com/lousydropout/keyvault/tree/v0.5.0/browser-extension">v0.5.0 extension</a>. Relative source links track the current repository. The wallet page is deployed separately. Mobile and agent previews on the main branch are separate clients, outside the Chrome package.</p>
@@ -149,6 +166,48 @@ footer span {margin-right:auto}
 <p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/localVault.ts">local storage adapter</a> seals selected fields under a profile key, including credential data, the portable key, GitHub configuration and sync journals. A sealed box contains a version marker, IV and ciphertext. The field name is authenticated. Settings outside the protected list can remain readable.</p>
 <p>The profile header records the unlock policy. Passphrase profiles can unwrap the same key through either of two slots. <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/rememberedKey.ts">Remembered access</a> stores session or persistent key material according to policy. A timed interval runs from unlock. Policy changes can re-encrypt local data without rotating the portable secret.</p>
 <p>The adapter serializes mutations under a browser lock and checks the session when committing work. Logout clears the profile’s local state. A restored profile must independently establish access to the provider and import the portable key. A new passphrase alone cannot do that.</p>
+<h2 id="profile-lifecycle-and-key-rotation">Profile lifecycle and key rotation</h2>
+<p>Consider two windows that share an unlocked profile. Window A starts reading a repository. Window B changes the unlock policy. A successful HTTP response tells A nothing about whether its original key is still authorized to update this browser. The extension must check the local session again before committing the result.</p>
+<h3 id="recover-a-session">Recover a session</h3>
+<p>A passphrase header (version 1) contains two wrapped copies of the same random local key. A device header (version 2) relies on a non-extractable key in IndexedDB. For current headers, the client authenticates a proof containing the header identity, using the policy in the field name. This catches a key from a different profile or policy before trusting it with the stored fields.</p>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Unlock choice</th>
+<th>Evidence checked on return</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Short idle lock</td>
+<td>The panel requires a new unlock after the session ends.</td>
+</tr>
+<tr class="even">
+<td>Fixed duration</td>
+<td>The remembered grant and local marker must agree on header identity and start time. The start must be in the allowed interval.</td>
+</tr>
+<tr class="odd">
+<td>Browser session</td>
+<td>Remembered access depends on session storage. Screen-lock mode additionally checks permission and lock state.</td>
+</tr>
+<tr class="even">
+<td>Device access</td>
+<td>The stored key must still be available and pass the profile checks. Losing it can require a restore.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An hourly grant opened at 09:10 expires at 10:10. Reading a password at 10:09 buys no additional time. These checks depend on the computer clock. A missing remembered grant in a passphrase profile leads back to unlock. A missing device key cannot be fixed by inventing another key for the existing ciphertext.</p>
+<h3 id="change-the-protection-boundary">Change the protection boundary</h3>
+<p>After verifying a passphrase profile, switching its prompt interval can retain the local key. The client changes the header identity, replaces the proof and retires the old grant. Moving into or out of device mode generates a new local key and re-encrypts protected fields. The transient edit buffer is discarded. This operation leaves the portable vault key unchanged. A previously exported key file still opens the corresponding remote history.</p>
+<h2 id="repository-setup-and-migration">Repository setup and migration</h2>
+<p>A repository name is a locator. The numeric ID identifies the storage target even when a name is reused. During setup the client checks the authenticated account and repository metadata. It expects a personal private repository owned by that user and rejects forks, archives and disabled repositories. The linked configuration includes the ID and default branch. Rechecking them limits accidental writes to a replacement target. The signature binds the numeric ID. The branch check is a separate client rule.</p>
+<h3 id="choose-the-direction-before-transferring">Choose the direction before transferring</h3>
+<p><strong>Restore</strong> starts with an empty destination. Keyvault refuses to silently replace local vault data. It checks repository access, opens the downloaded file with the supplied backup key, validates the log and establishes the first checkpoint. A wrong key and a corrupted file both stop the import. The access token stays in the local encrypted configuration.</p>
+<p><strong>Move</strong> starts with an existing vault. The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/storage.ts">storage coordinator</a> checks that automatic cache sync is off, gathers the source history and accounts for pending changes. Complete revision identities prevent a pending entry that already appears in the source from being imported twice. An ID alone would collapse a series of password changes into one row.</p>
+<h3 id="close-the-gap-between-two-stores">Close the gap between two stores</h3>
+<p>The first upload omits a prior SHA. If GitHub reports a creation conflict, the client can accept an existing file only after verifying it and comparing its history with the intended rows. This covers a first upload whose success response never arrived. A different vault at the path requires intervention.</p>
+<p>There is no atomic transaction across GitHub and a browser. While the upload runs, the user may edit a login. Under the local queue lock, the coordinator compares the source again before installing the new provider, rows and checkpoint. If the source changed, the remote file may already exist while the browser still uses its previous provider. Preserve both copies and compare the histories before proceeding. A provider change leaves earlier blockchain publications intact.</p>
 <h2 id="github-replication">GitHub replication</h2>
 <p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">API adapter</a> checks the account and private repository, including its numeric identity and default branch. The normal flow uses a fine-grained token with Contents read/write on one repository. The extension reads and writes <code>keyvault-v1.json</code>. The signed snapshot contains four fields.</p>
 <div class="comparison" tabindex="0"><table>
@@ -188,8 +247,32 @@ footer span {margin-right:auto}
 <li>Preserve both histories. For each explicit resolution, append the selected value with a timestamp later than both alternatives. Write against the observed SHA. A concurrent update can invalidate that write.</li>
 <li>Read the result back and match both SHA and exact contents before accepting the upload checkpoint. A read with no local additions can adopt the verified remote log without writing.</li>
 </ol>
-<p><strong>Example.</strong> Both browsers start at <code>[A]</code>. One edits A to B while the other edits A to C. If B arrives first, the other browser compares B and C. Selecting C yields <code>[A,B,C,C']</code> where C' records that decision. If C had instead been a new login, no resolution row would be necessary.</p>
-<p>The client processes the whole file. Transfer and history validation grow with the serialized log, even for a single edit. The adapter limits file size to 6 MiB. A new profile lacks the previously trusted checkpoint. A valid older snapshot can therefore pass initial verification. Independent exports and a second profile help detect loss.</p>
+<h2 id="concurrent-edits-and-lost-replies">Concurrent edits and lost replies</h2>
+<p>The <a href="https://www.blockchainkeyvault.com/home#design">interactive example</a> compresses a race into four rows. Let A be the last agreed revision of login 7. Both clients remember a count of one and the digest of the serialized list containing A. The laptop publishes B at time 110. The desktop saves C offline at time 120. Times below are illustrative milliseconds.</p>
+<pre class="text"><code>verified prefix       [A]
+GitHub                [A, B]          blob s1
+desktop               [A, C]          digest d1
+decision              keep B          bound to s1/d1
+proposed history      [A, B, C, B&#39;]   B&#39; time = max(now, 111, 121)</code></pre>
+<p>At local time 115, B' gets time 121. This makes the selected value newer than both candidates even when the clock runs behind. It leaves the rejected change in the log. A deletion competes with a password edit under the same item key. If C belongs to login 8 instead, the item keys differ and the merged list ends at C.</p>
+<h3 id="three-points-where-the-answer-can-change">Three points where the answer can change</h3>
+<ol type="1">
+<li><strong>Before the user chooses.</strong> A new desktop edit changes the local digest. A new GitHub blob changes the SHA. Either change invalidates the decision for this pair of histories. Recompute the differences before applying a choice.</li>
+<li><strong>After choosing, before writing.</strong> Another client can win the update. The expected SHA makes the write conditional. A failed condition requires a fresh read. Retrying with a newer SHA and the old body could discard the other writer’s work.</li>
+<li><strong>After writing, before acknowledgment.</strong> Suppose GitHub stored all four rows but the reply was lost. The desktop still has A and C. On retry, C is already in the verified remote suffix. With no new local work, the client adopts all four rows without appending another C.</li>
+</ol>
+<p>One more check protects edits made during the network round trip. The coordinator takes the local queue lock and rechecks its input before saving the result. A browser lock can serialize local writers. Only the provider sees writers on other machines.</p>
+<h2 id="snapshot-size-and-work-per-edit">Snapshot size and work per edit</h2>
+<p>The GitHub path authenticates a complete log. The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/github/api.ts">file reader</a> checks the requested path, size and blob identity. It can fetch a separate blob if the contents response omits inline data. The client checks encoding and uses strict UTF-8 decoding before parsing the envelope. Its 6 MiB ceiling applies to the file, including textual encodings and signature.</p>
+<h3 id="count-the-bytes">Count the bytes</h3>
+<p>The <a href="https://www.blockchainkeyvault.com/papers/mathematics#7-a-complete-signed-snapshot">empty example</a> has 40 Base64 characters for the encrypted payload and 214 other ASCII bytes. Keep the same compact serializer, 12-byte IV and hex signature. With a MessagePack plaintext of P bytes, the file size in bytes is</p>
+<div class="equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>214</mn><mo>+</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mrow><mi>P</mi><mo>+</mo><mn>16</mn></mrow><mn>3</mn></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F(P)=214+4\left\lceil\frac{P+16}{3}\right\rceil .
+</annotation></semantics></math></div>
+<p>For a 1,024-byte plaintext, 1,040 bytes enter Base64. The result takes 1,388 characters. The file is 1,602 bytes. At the ceiling of 6,291,456 bytes, at most 1,572,810 complete groups of four characters fit after the fixed fields. Multiplying by three and deducting the tag leaves 4,718,414 plaintext bytes. This is a format bound. JSON escaping, variable field sizes and retained revisions make a fixed login count misleading.</p>
+<h3 id="count-repeated-transfers">Count repeated transfers</h3>
+<p>Suppose every edit adds exactly 600 plaintext bytes and triggers its own upload. Ignoring the initial log, the first 100 uploads process 600 times the sum of 1 through 100, or 3,030,000 added plaintext bytes. One upload after all 100 changes would process 60,000. Both end with the same growth in history. Batching delays visibility on other clients.</p>
+<p>This model counts snapshot bytes before transport encoding. It excludes reads, verification downloads, request overhead and retries. The client also holds decoded histories, serialized text and comparison sets during a merge. Measure memory separately. A small last edit can still encounter the file limit. Removing a login adds a deletion revision and cannot reclaim all its earlier bytes.</p>
 <h2 id="blockchain-publication">Blockchain publication</h2>
 <p>The <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/src/lib/wire.ts">wire codec</a> accepts legacy IV-plus-ciphertext strings and versioned records. In a versioned record, <code>binding</code> is itself compact JSON text.</p>
 <pre class="text"><code>binding = JSON.stringify([&quot;keyvault-sync&quot;, 1, vault, epoch, item, id, parents])
@@ -198,6 +281,60 @@ wire    = JSON.stringify([binding, iv, ciphertext])</code></pre>
 <p><strong>Optional server.</strong> The <a href="https://github.com/lousydropout/keyvault/blob/main/shared/signing.ts">signing module</a> uses distinct labels for policy, request and record signatures. Request proofs cover the policy revision, timestamp, nonce, action and its arguments. The service can use local SQLite or a hosted database. The extension talks to a sync endpoint. Database credentials belong on the server. Disabling this path stops new automatic transfers from that profile.</p>
 <p><strong>Manual publication.</strong> The extension sends encrypted entries to the configured wallet page. The <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/src/machines/batchSubmission.machine.ts">submission machine</a> checks the expected wallet and chain before submitting. The <a href="https://github.com/lousydropout/keyvault/blob/main/contract/contracts/Keyvault.sol">contract</a> accepts at most 20 entries per batch under the sender. It does not validate the off-chain credential schema or guarantee that an account keeps its history. Resetting the count permits later writes to reuse slots. Historical transaction input remains public.</p>
 <p>The <a href="https://github.com/lousydropout/keyvault/blob/main/frontend/src/machines/publication.ts">publication verifier</a> checks receipt identity, sender, destination, exact calldata and canonical block. It checks finality outside the local development chain and compares the stored range against the submitted entries. The extension also tracks <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/sync/browserPublication.ts">publication state</a>. If broadcast status is unknown, check wallet activity and reconnect the transaction hash before sending again. Retrying blindly can duplicate writes and fees.</p>
+<h2 id="revision-ancestry-and-cache-signatures">Revision ancestry and cache signatures</h2>
+<p>In blockchain mode a revision names its item and parents. For one item, start with the set of all accepted revision IDs and remove every ID mentioned as a parent. The remainder is the set of tips. This calculation depends on checking that each parent is already known and belongs to the same item. An arbitrary reference to a different login must never retire its current value.</p>
+<pre class="text"><code>accepted in order     parents         tips after insertion
+A                     []              A
+B                     [A]             B
+C                     [A]             B, C
+D                     [B, C]          D</code></pre>
+<p>B and C are concurrent. An edit prepared against B alone misses C once both have arrived. The local writer must check its proposed parents against the current tips. A resolution names both. Timestamps cannot substitute for that ancestry check.</p>
+<h3 id="what-each-signature-covers">What each signature covers</h3>
+<p>The identity tuple contains tenant, vault, epoch and public key. In this shorthand I expands to those four consecutive values. Each preimage is UTF-8 compact JSON of an ordered array. Quotes around the domain labels are significant.</p>
+<pre class="text"><code>[&quot;keyvault-policy&quot;,2,I,revision,publicRead]
+[&quot;keyvault-cache-record&quot;,1,I,key,wire]
+[&quot;keyvault-cache-request&quot;,1,I,revision,key,time,nonce,action,argument]</code></pre>
+<p>The policy is checked against a trusted identity and revision. A record authenticates the wire string. A request binds the read cursor or write batch to one action. Verification rejects timestamps more than 60 seconds away from the verifier’s clock. A clock window bounds age. It cannot by itself prove a request has never been presented before.</p>
+<h3 id="advance-only-after-validation">Advance only after validation</h3>
+<p>The client verifies a page before accepting the new cursor. It detects cursor loops and allows a terminal empty result to stay at the same position. A bad last record must leave the previous cursor usable for retry. A server that withholds a whole branch can still return individually valid records. Checking every signature establishes authenticity of what arrived, with no guarantee that all concurrent tips arrived.</p>
+<h2 id="from-publication-intent-to-finality">From publication intent to finality</h2>
+<p>A browser can close during a wallet prompt, after broadcast or after inclusion. Each interruption leaves different evidence. The extension keeps a journal so an unresolved submission can outlive a panel session.</p>
+<h3 id="reserve-an-exact-batch">Reserve an exact batch</h3>
+<p>Before sending, identify the chain, contract, wallet and ordered revision IDs. A batch reserves one to twenty distinct revisions. Check parent order, exclude already reserved entries and resolve competing tips before publication. Two valid children can each descend from the same parent while still needing a choice. A topological order alone cannot settle that choice.</p>
+<div class="comparison" tabindex="0"><table>
+
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Safe next action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rejection known to precede broadcast</td>
+<td>Release the unsent reservation.</td>
+</tr>
+<tr class="even">
+<td>Submission outcome unknown</td>
+<td>Keep the intent. Look up the wallet transaction and reconnect its hash.</td>
+</tr>
+<tr class="odd">
+<td>Hash available</td>
+<td>Verify sender, contract and exact encoded call. A matching account alone is insufficient.</td>
+</tr>
+<tr class="even">
+<td>Matching transaction reverted</td>
+<td>Wait for evidence of a finalized revert before making a fresh attempt.</td>
+</tr>
+<tr class="odd">
+<td>Matching transaction succeeded</td>
+<td>Check canonical inclusion, finality and stored entries before retiring pending work.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="read-a-consistent-range">Read a consistent range</h3>
+<p>The <a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/sync/finality.ts">chain reader</a> selects a finalized block on production networks. Local chain 31337 uses the latest block for development. If the observed count exceeds the local range available for comparison, the reader cannot certify that range from the current copy. It needs the missing entries. For a comparable range, the reader checks batches of at most twenty and confirms the block hash again after the reads.</p>
+<p>A transaction receipt alone would miss a later reset of the contract’s logical count. A count alone would miss different strings at the same indices. A block number alone could refer to a replacement block after a reorganization. The verifier needs the values and their context. If the supporting evidence changes, re-evaluate publication before using an earlier success to authorize more work.</p>
 <h2 id="authentication-and-other-clients">Authentication and other clients</h2>
 <ul>
 <li><a href="https://github.com/lousydropout/keyvault/blob/main/browser-extension/src/utils/otp.ts">One-time codes</a> use a time step or an unsigned 64-bit counter stored as decimal text. Generating HOTP advances state. Concurrent offline generators can reuse a counter. Use one device at a time.</li>
@@ -205,6 +342,10 @@ wire    = JSON.stringify([binding, iv, ciphertext])</code></pre>
 <li><a href="https://github.com/lousydropout/keyvault/blob/main/mobile/docs/user-guide.md">Mobile</a> exchanges encrypted snapshots manually. It retains OTP and passkey fields for transfer. Its device unlock and backup recovery code are separate from browser protection.</li>
 <li><a href="https://github.com/lousydropout/keyvault/blob/main/agent-cli/USER_GUIDE.md">Agent host</a> uses dedicated provider tokens and a scoped local socket. Isolate the owner environment. A socket label cannot authenticate an agent with access to that socket.</li>
 </ul>
+<h3 id="a-credential-has-more-than-one-kind-of-state">A credential has more than one kind of state</h3>
+<p>Consider two restored browsers holding the same HOTP seed and counter 41. If both display a code offline, they compute the same value and can both save counter 42. A later merge sees no evidence that two displays occurred. A successful merge cannot reserve counters at the relying party. If that service has advanced farther, a recovered backup may be behind even when its vault signature verifies. A single active generator reduces this risk.</p>
+<p>A passkey assertion has a different dependency. The relying party supplies a fresh challenge. The browser supplies an origin. Keyvault must constrain the request to the active site and eligible credential before signing. The relying party must independently validate the challenge, origin, relying-party hash, flags and signature. A valid signature for an earlier challenge is insufficient for a new session.</p>
+<p>Restoring the same software key on a second device creates another place capable of making valid assertions. Disconnecting that browser from GitHub ends one storage path. To retire a compromised sign-in credential, remove its registration at the relying party and enroll a replacement.</p>
 <h2 id="verification">Verification</h2>
 <p>Use a disposable checkout with Node.js 24 and Bun. Run from the repository root. Browser scripts rebuild the extension. Never point a personal vault at a test build.</p>
 <div class="comparison" tabindex="0"><table>
@@ -239,6 +380,14 @@ wire    = JSON.stringify([binding, iv, ciphertext])</code></pre>
 </tbody>
 </table></div>
 <p>These checks cannot establish production provider availability, behavior on every relying party, device integrity or absence of vulnerabilities. For release-specific packaging and permission checks see the <a href="https://github.com/lousydropout/keyvault/blob/main/docs/releases/chrome-0.5.0.md">Chrome release notes</a>.</p>
+<h3 id="reproduce-failures-deliberately">Reproduce failures deliberately</h3>
+<ol type="1">
+<li>Run <code>bun test browser-extension/src/github/paper.test.ts</code>. The fixed public fixture opens on repository 174. Change only the repository ID to 175 and signature verification must fail. The second test unwraps the browser slot and compares all 32 recovered bytes.</li>
+<li>In a mock repository, accept an upload but drop the response. Repeat sync from the unchanged profile. Count the occurrences of the pending revision and check the stored digest against the verified remote list. Expect one occurrence.</li>
+<li>Give a previously synced browser a signed snapshot shorter than its checkpoint. Repeat in a clean test profile with the same portable key. Only the former has independent evidence of truncation.</li>
+<li>On a local chain, interrupt after broadcast. Preserve the intent and recover using the matching hash. Compare the stored range with the encoded call. A second payment should be unnecessary.</li>
+</ol>
+<p>The last three are experiments for a controlled environment. A passing fixture checks a particular serialization and cryptographic path. It says nothing about how many revisions a remote service might be hiding.</p>
 
 </article>
 <aside aria-label="Paper navigation">
@@ -246,8 +395,14 @@ wire    = JSON.stringify([binding, iv, ciphertext])</code></pre>
 <a href="#abstract-and-scope">Abstract and scope</a>
 <a href="#component-boundaries">Component boundaries</a>
 <a href="#local-persistence">Local persistence</a>
+<a href="#profile-lifecycle-and-key-rotation">Profile lifecycle and key rotation</a>
+<a href="#repository-setup-and-migration">Repository setup and migration</a>
 <a href="#github-replication">GitHub replication</a>
+<a href="#concurrent-edits-and-lost-replies">Concurrent edits and lost replies</a>
+<a href="#snapshot-size-and-work-per-edit">Snapshot size and work per edit</a>
 <a href="#blockchain-publication">Blockchain publication</a>
+<a href="#revision-ancestry-and-cache-signatures">Revision ancestry and cache signatures</a>
+<a href="#from-publication-intent-to-finality">From publication intent to finality</a>
 <a href="#authentication-and-other-clients">Authentication and other clients</a>
 <a href="#verification">Verification</a>
 <strong class="more">Related papers</strong>

@@ -6,6 +6,26 @@ export default function FAQ() {
     <article className="reading">
       <p className="eyebrow">Help</p>
       <h1>Frequently asked questions</h1>
+      <details open>
+        <summary>Do I need a wallet? Where is GitHub sync?</summary>
+        <p>
+          The <Link href="/docs">Chrome Web Store version (0.2.0)</Link> uses a
+          wallet address. In the{" "}
+          <Link href="/preview#github">0.5.0 preview</Link>, choose{" "}
+          <strong>Use GitHub</strong> to sync with a private repository without
+          a wallet.
+        </p>
+      </details>
+      <details>
+        <summary>Can I use a recovery code after logging out?</summary>
+        <p>
+          In 0.5.0, a recovery code only resets a forgotten passphrase while the
+          local vault exists. Logging out clears the local copy, including
+          unsynced edits. To{" "}
+          <Link href="/preview#restore">restore from GitHub</Link>, keep your
+          private vault key file and independent access to the repository.
+        </p>
+      </details>
       <details>
         <summary>Can AI or a quantum computer read my passwords?</summary>
         <p>
@@ -15,7 +35,7 @@ export default function FAQ() {
           <Link href="/security">Read the security review and sources</Link>.
         </p>
       </details>
-      <details open>
+      <details>
         <summary>Can I recover passwords with my wallet?</summary>
         <p>
           You need the original encryption key as well. If you still have a
@@ -38,7 +58,9 @@ export default function FAQ() {
       <details>
         <summary>When will my edits appear in another browser?</summary>
         <p>
-          Edits stay in the browser where you made them until you publish them.{" "}
+          With a primary GitHub vault in the preview, Keyvault syncs after edits
+          and checks every minute while the panel is open and unlocked. In
+          0.2.0, edits stay in your browser until you publish them.{" "}
           <Link href="/docs#sync">Push your changes</Link> and wait for
           confirmation. Check that the other browser uses the same wallet
           address, encryption key and network. Refresh the credentials there
@@ -57,8 +79,8 @@ export default function FAQ() {
       <details>
         <summary>What does a backup cost?</summary>
         <p>
-          Keyvault charges no subscription fee. Publishing a backup costs a{" "}
-          <Link href="/pricing">network fee</Link>. Your wallet shows an
+          Keyvault charges no subscription fee. Publishing a blockchain backup
+          costs a <Link href="/pricing">network fee</Link>. Your wallet shows an
           estimate before you approve.
         </p>
       </details>

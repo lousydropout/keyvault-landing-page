@@ -7,9 +7,9 @@ import Footer from "@/components/footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Keyvault | Browser password manager",
+  title: "Keyvault | Open-source password manager for Chrome",
   description:
-    "Manage passwords in Chrome or Brave and back up encrypted updates on Astar or Base with your wallet.",
+    "Set up Keyvault 0.2.0 in Chrome or Brave. Preview 0.5.0 with private GitHub sync, passkeys, one-time codes and optional passphrase protection.",
 };
 
 export const viewport: Viewport = {

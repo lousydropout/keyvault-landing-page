@@ -74,7 +74,6 @@ button {
 }
 .brand span,
 .eyebrow,
-.stepicon span,
 .rail span,
 .example-title small {
   font:
@@ -126,7 +125,7 @@ button {
   grid-template-columns: 1.13fr 1fr;
   align-items: center;
   gap: 4%;
-  padding: 86px 0 90px;
+  padding: 66px 0 72px;
 }
 .eyebrow {
   color: var(--mint);
@@ -191,6 +190,14 @@ button {
   font-size: 13px;
   color: var(--muted);
 }
+.fine a {
+  color: var(--iris);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fine a:hover {
+  color: var(--mint);
+}
 .stage {
   position: relative;
   isolation: isolate;
@@ -215,7 +222,7 @@ button {
 }
 .panel {
   margin: auto;
-  max-width: 395px;
+  max-width: 406px;
   background: linear-gradient(130deg, #22243a, #131521 65%);
   border: 1px solid #55526f;
   border-radius: 20px;
@@ -225,16 +232,16 @@ button {
   overflow: hidden;
 }
 .rail {
-  gap: 6px;
+  gap: 9px;
+  font-weight: 630;
+  letter-spacing: -0.025em;
   padding: 16px 22px;
   border-bottom: 1px solid #ffffff15;
-  color: #c5c4dd;
+  color: var(--ink);
 }
-.rail i {
-  background: #686985;
-  border-radius: 50%;
-  height: 8px;
-  width: 8px;
+.rail svg,
+.rail span {
+  color: var(--iris);
 }
 .rail span {
   margin-left: auto;
@@ -263,7 +270,7 @@ button {
   color: #e2dbff;
 }
 .example {
-  margin: 20px 24px 6px;
+  margin: 20px 24px 10px;
   min-height: 232px;
 }
 .example-title {
@@ -280,7 +287,7 @@ button {
 }
 .entry {
   gap: 12px;
-  min-height: 64px;
+  min-height: 66px;
   font-size: 14px;
   font-weight: 530;
 }
@@ -290,32 +297,40 @@ button {
 .entry span {
   display: grid;
   place-items: center;
-  width: 36px;
+  flex: 0 0 36px;
   height: 36px;
   border-radius: 10px;
   color: #c8bdff;
   background: #393155;
 }
 .entry:nth-child(3) span {
+  background: #292945;
+  color: #b4c8ff;
+}
+.entry:nth-child(4) span {
   background: #183b40;
   color: var(--mint);
 }
-.entry:nth-child(4) span {
-  background: #432f36;
-  color: #ffbc94;
+.entry.sample-code span {
+  position: relative;
+  background: transparent;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sample-code svg {
+  position: absolute;
+  inset: 0;
+}
+.sample-code strong {
+  color: var(--mint);
+  letter-spacing: 0.09em;
+  font: 600 21px/1.2 ui-monospace, monospace;
 }
 .entry small {
   display: block;
   font-weight: 400;
   font-size: 12px;
   color: var(--muted);
-}
-.entry b {
-  margin-left: auto;
-  color: #c1bedb;
-  letter-spacing: 0.06em;
-  font-size: 12px;
-  font-weight: 500;
 }
 .note {
   background: #ffffff04;
@@ -357,10 +372,6 @@ button {
 .stepicon {
   gap: 14px;
   color: var(--iris);
-}
-.stepicon span {
-  color: var(--muted);
-  font-size: 13px;
 }
 .columns h3,
 .callout h2 {
@@ -462,6 +473,12 @@ button {
   margin-top: 24px;
   border-radius: 0 10px 10px 0;
 }
+.reading .guide-shot {
+  width: 100%;
+  height: auto;
+  margin-block: 24px;
+  border-radius: 15px;
+}
 .reading nav {
   display: flex;
   gap: 10px 22px;
@@ -507,6 +524,36 @@ button {
     inset: -8% -4%;
   }
 }
+@media (max-width: 920px) {
+  .bar {
+    min-height: 68px;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+  .bar nav {
+    display: none;
+  }
+  .bar nav.expanded {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 12px 5% 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .bar nav a {
+    padding-block: 13px;
+  }
+}
 @media (max-width: 820px) {
   .hero {
     grid-template-columns: 1fr;
@@ -544,34 +591,6 @@ button {
     flex-direction: column;
     padding: 24px;
   }
-  .bar {
-    min-height: 68px;
-  }
-  .toggle {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-  }
-  .bar nav {
-    display: none;
-  }
-  .bar nav.expanded {
-    display: flex;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    padding: 12px 5% 25px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-  .bar nav a {
-    padding-block: 13px;
-  }
   .foot {
     gap: 16px;
     margin-top: 44px;
@@ -603,6 +622,10 @@ button {
   .textlink {
     margin: auto;
   }
+  .fine a {
+    display: block;
+    margin-top: 4px;
+  }
   .fine {
     text-align: center;
     font-size: 12px;
@@ -620,9 +643,12 @@ button {
   .entry {
     gap: 8px;
   }
-  .entry b {
-    letter-spacing: 0;
-    font-size: 11px;
+  .example-title {
+    font-size: 16px;
+  }
+  .note {
+    min-height: 60px;
+    text-align: center;
   }
   .eyebrow {
     font-size: 10px;

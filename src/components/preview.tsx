@@ -1,50 +1,95 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  CheckCircle2,
+  Fingerprint,
+  GitBranch,
+  Github,
   KeyRound,
-  RefreshCw,
-  Settings,
-  Mail,
-  Cloud,
-  Layers,
   LockKeyhole,
-  Check,
-  FileKey2,
-  FileLock2,
+  ShieldCheck,
+  UserRound,
+  Globe,
+  RefreshCw,
+  Mail,
 } from "lucide-react";
 
 const tabs = [
-  ["Creds", KeyRound],
-  ["Sync", RefreshCw],
-  ["Settings", Settings],
+  ["Login", KeyRound],
+  ["Passkey", Fingerprint],
+  ["GitHub", Github],
 ] as const;
 const examples = [
   {
-    title: "Credentials",
+    title: "studio.example",
     rows: [
-      [Mail, "Mail", "alex@mail.example", "••••••••"],
-      [Cloud, "Cloud drive", "alex@drive.example", "••••••••"],
-      [Layers, "Workspace", "alex@work.example", "••••••••"],
+      [UserRound, "Username", "alex@studio.example"],
+      [LockKeyhole, "Password", "••••••••••••"],
     ],
-    note: "Passwords stay masked in this demo",
+    note: "Encrypted in your browser",
   },
   {
-    title: "Network status",
+    title: "Sign in with a passkey",
     rows: [
-      [Check, "Astar", "Last update confirmed", "Synced"],
-      [RefreshCw, "Base", "One change to back up", "Pending"],
+      [Globe, "Website", "https://studio.example"],
+      [Mail, "Account", "alex@studio.example"],
+      [Fingerprint, "Sign-in method", "Saved passkey"],
     ],
-    note: "Your wallet approves each transaction",
+    note: "Review the site and account before signing in",
   },
   {
-    title: "Backups",
+    title: "Verified on GitHub",
     rows: [
-      [FileKey2, "Encryption key", "Keep this file private", "JSON"],
-      [FileLock2, "Password export", "Encrypted with your key", "JSON"],
+      [Github, "Private repository", "alex/keyvault"],
+      [GitBranch, "Branch", "main"],
+      [RefreshCw, "Last sync", "All changes synced"],
     ],
-    note: "Store the two files separately",
+    note: "Keep your backup key outside the repository",
   },
 ] as const;
+
+function SampleCode() {
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setElapsed((t) => (t + 1) % 90), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const remaining = 30 - (elapsed % 30);
+  return (
+    <div className="entry sample-code">
+      <span aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="36" height="36">
+          <circle
+            cx="18"
+            cy="18"
+            r="16"
+            fill="none"
+            stroke="#25494d"
+            strokeWidth="2.5"
+          />
+          <circle
+            cx="18"
+            cy="18"
+            r="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            pathLength="30"
+            strokeDasharray={remaining + " 30"}
+            transform="rotate(-90 18 18)"
+          />
+        </svg>
+        {remaining}
+      </span>
+      <div>
+        <small>One-time code</small>
+        <strong>
+          {["482 106", "261 895", "704 312"][Math.floor(elapsed / 30)]}
+        </strong>
+      </div>
+    </div>
+  );
+}
 
 export default function Preview() {
   const [index, select] = useState(0);
@@ -52,14 +97,12 @@ export default function Preview() {
   return (
     <section
       className="stage"
-      aria-label="Interactive example with fictional data"
+      aria-label="Interactive preview with fictional data"
     >
       <div className="panel">
         <div className="rail">
-          <i />
-          <i />
-          <i />
-          <span>Keyvault preview</span>
+          <ShieldCheck size={21} /> Keyvault
+          <span>0.5.0 preview</span>
         </div>
         <div className="switcher" role="group" aria-label="Preview section">
           {tabs.map(([label, Icon], i) => (
@@ -68,31 +111,30 @@ export default function Preview() {
               aria-pressed={index === i}
               onClick={() => select(i)}
             >
-              <Icon size={16} />
-              {label}
+              <Icon size={16} /> {label}
             </button>
           ))}
         </div>
-        <div className="example" aria-live="polite">
-          <div className="example-title">
+        <div className="example">
+          <div className="example-title" aria-live="polite">
             {example.title}
-            <small>Sample data</small>
+            <small>Demo</small>
           </div>
-          {example.rows.map(([Icon, name, detail, value]) => (
+          {example.rows.map(([Icon, name, value]) => (
             <div className="entry" key={name}>
               <span>
-                <Icon size={19} />
+                <Icon size={18} />
               </span>
               <div>
-                {name}
-                <small>{detail}</small>
+                <small>{name}</small>
+                {value}
               </div>
-              <b>{value}</b>
             </div>
           ))}
+          {index === 0 && <SampleCode />}
         </div>
         <div className="note">
-          <LockKeyhole size={14} />
+          {index === 2 ? <CheckCircle2 size={15} /> : <LockKeyhole size={14} />}
           {example.note}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { repo } from "@/components/links";
+import { repo, privacy } from "@/components/links";
 
 export const metadata = {
   title: "Can AI or quantum computers break Keyvault? | Keyvault",
@@ -13,13 +13,19 @@ const extension = source + "browser-extension/src/";
 export default function Security() {
   return (
     <article className="reading risk">
-      <p className="eyebrow">Security review · 17 December 2026</p>
+      <p className="eyebrow">0.2.0 security review · 17 December 2026</p>
       <h1>Can AI or quantum computers break Keyvault?</h1>
       <p className="lead">
         The recent AI disclosures show no practical way to decrypt Keyvault’s
         AES-256-GCM password records. Wallet signatures and encrypted messages
         face a different risk. Both use public-key cryptography that a powerful
         enough quantum computer could break.
+      </p>
+      <p>
+        For the 0.5.0 preview, see{" "}
+        <Link href="/preview#protection">browser protection options</Link> and
+        the <a href={privacy}>privacy policy</a> for details about remembered
+        access and GitHub sync.
       </p>
       <aside>
         <strong>What to do today</strong>
@@ -60,7 +66,8 @@ export default function Security() {
         that deployed keys can be recovered.
       </p>
       <p>
-        On December 3, 2026, the US National Institute of Standards and Technology{" "}
+        On December 3, 2026, the US National Institute of Standards and
+        Technology{" "}
         <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">
           reaffirmed confidence in its post-quantum standards
         </a>{" "}
@@ -224,8 +231,8 @@ export default function Security() {
         <a href={extension + "side_panel/main.tsx"}>decrypted credentials</a>{" "}
         locally without a separate vault passphrase. On-chain encryption does
         not protect these local copies. The downloaded key file is unencrypted.
-        An infected device, a stolen
-        browser profile or a fake recovery page can put that key at risk.
+        An infected device, a stolen browser profile or a fake recovery page can
+        put that key at risk.
       </p>
       <ul>
         <li>

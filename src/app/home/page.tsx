@@ -3,34 +3,34 @@ import {
   ArrowRight,
   ArrowUpRight,
   Chrome,
+  Github,
   KeyRound,
-  PanelsTopLeft,
-  Wallet,
+  ShieldCheck,
 } from "lucide-react";
 import Preview from "@/components/preview";
 import { store } from "@/components/links";
 
-const steps = [
+const features = [
   [
-    KeyRound,
-    "Save your key",
-    "Enter your public wallet address in the extension. Download the encryption key and keep a private copy outside your browser.",
-    "Back up your key",
-    "encryption",
+    Github,
+    "Sync with GitHub",
+    "Keep an encrypted copy in a private repository you own. Keyvault checks for changes while the panel is open and unlocked. No wallet required.",
+    "Set up a repository",
+    "github",
   ],
   [
-    PanelsTopLeft,
-    "Save a login",
-    "Add a username and password in Keyvault. Open the extension on that site to fill the login form.",
-    "Add a credential",
+    KeyRound,
+    "Sign in from one place",
+    "Fill a password, copy a one-time code or approve a passkey on a compatible site. Review the site and account before you sign in.",
+    "Explore sign-in options",
     "logins",
   ],
   [
-    Wallet,
-    "Back up on-chain",
-    "Choose Astar or Base. Keyvault encrypts your updates in the browser. Review the network fee in your wallet before you approve.",
-    "Follow the sync guide",
-    "sync",
+    ShieldCheck,
+    "Choose when to unlock",
+    "Start with a five-minute lock. On a personal device, you can remember access for a set time or until the browser restarts or the screen locks.",
+    "Compare lock settings",
+    "protection",
   ],
 ] as const;
 
@@ -41,43 +41,46 @@ export default function Home() {
         <div>
           <p className="eyebrow">
             <span />
-            Open-source password manager
+            Keyvault 0.5.0 · Preview
           </p>
           <h1>
-            Your passwords.
+            Your logins.
             <br />
-            <em>Your key.</em>
+            <em>Your storage.</em>
           </h1>
           <p className="intro">
-            Save and fill logins in your browser. Keyvault encrypts your
-            passwords before you back them up on Astar or Base. You keep the
-            key.
+            Keep passwords, passkeys and one-time codes in Chrome’s side panel.
+            With the 0.5.0 preview, you can sync your encrypted vault to your
+            own private GitHub repository.
           </p>
           <div className="actions">
-            <a href={store} className="primary">
-              <Chrome size={20} />
-              Install for Chrome or Brave
-            </a>
-            <Link href="/docs" className="textlink">
-              Setup guide <ArrowRight size={17} />
+            <Link href="/preview" className="primary">
+              Explore 0.5.0 <ArrowRight size={19} />
             </Link>
+            <a href={store} className="textlink">
+              <Chrome size={18} /> Get 0.2.0 for Chrome{" "}
+              <ArrowUpRight size={15} />
+            </a>
           </div>
-          <p className="fine">Free on desktop · On-chain backups cost gas</p>
+          <p className="fine">
+            The Chrome Web Store version uses a wallet.{" "}
+            <Link href="/docs">Read the 0.2.0 guide</Link>
+          </p>
         </div>
         <Preview />
       </section>
       <section className="steps">
-        <p className="eyebrow">How it works</p>
-        <h2>From setup to your first backup</h2>
+        <p className="eyebrow">What’s new in the preview</p>
+        <h2>From your first login to your next device</h2>
         <div className="columns">
-          {steps.map(([Icon, title, body, label, anchor], i) => (
+          {features.map(([Icon, title, body, label, anchor]) => (
             <div key={anchor}>
               <div className="stepicon">
-                <Icon size={25} /> <span>0{i + 1}</span>
+                <Icon size={27} />
               </div>
               <h3>{title}</h3>
               <p>{body}</p>
-              <Link href={"/docs#" + anchor}>
+              <Link href={"/preview#" + anchor}>
                 {label} <ArrowRight size={16} />
               </Link>
             </div>
@@ -86,14 +89,15 @@ export default function Home() {
       </section>
       <aside className="callout">
         <div>
-          <h2>Moving to another browser?</h2>
+          <h2>Already using Keyvault with a wallet?</h2>
           <p>
-            Your wallet identifies the vault. You also need your original
-            encryption key to read it.
+            Save your encryption key and an encrypted export before upgrading.
+            <br />
+            You can keep Astar or Base, or move your vault to GitHub in 0.5.0.
           </p>
         </div>
-        <Link href="/docs#restore" className="outline-link">
-          Restore a vault <ArrowUpRight size={17} />
+        <Link href="/docs#files" className="outline-link">
+          Back up 0.2.0 <ArrowRight size={17} />
         </Link>
       </aside>
     </>

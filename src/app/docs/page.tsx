@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { store, wallet } from "@/components/links";
 
-export const metadata = { title: "Set up, sync and restore | Keyvault" };
+export const metadata = { title: "Chrome 0.2.0 setup and restore | Keyvault" };
 const videos = [
   ["wciwR8Zwf6Q", "Initial setup"],
   ["aMRcr7iVhhc", "Adding a login"],
@@ -15,12 +15,16 @@ const videos = [
 export default function Guide() {
   return (
     <article className="reading">
-      <p className="eyebrow">Desktop guide · Extension 0.2.0</p>
+      <p className="eyebrow">Chrome Web Store · 0.2.0</p>
       <h1>Set up Keyvault</h1>
       <p className="lead">
         You’ll need Chrome or Brave on a computer and a public wallet address.
         To publish a backup, you’ll also need access to that wallet and enough
         funds for the network fee.
+      </p>
+      <p>
+        Looking for GitHub sync, one-time codes or passkeys?{" "}
+        <Link href="/preview">Read the 0.5.0 preview guide</Link>.
       </p>
       <nav aria-label="Guide sections">
         <a href="#encryption">Setup</a>
@@ -149,7 +153,8 @@ export default function Guide() {
       </p>
       <h2 id="files">Import and export passwords</h2>
       <p>
-        In <strong>Settings</strong>, choose{" "}
+        First, use <strong>Settings → Download encryption key</strong>. Keep
+        that file private and separate from your exports. Then choose{" "}
         <strong>Export as Encrypted JSON</strong> to save a password file. This
         export covers password entries. To restore it, first set up Keyvault
         with the original encryption key. Then choose{" "}

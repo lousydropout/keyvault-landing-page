@@ -4,16 +4,23 @@ export default function Pricing() {
   return (
     <article className="reading">
       <p className="eyebrow">Pricing</p>
-      <h1>Free to use. Pay the network when you publish.</h1>
+      <h1>Free to use</h1>
       <p className="lead">
         Keyvault charges no subscription or storage fee. Saving, editing and
         filling passwords in your browser costs nothing.
       </p>
-      <h2>What costs money?</h2>
+      <h2>Does GitHub sync have a network fee?</h2>
       <p>
-        Publishing encrypted changes requires a blockchain transaction. You pay
-        the network in <strong>ASTR on Astar</strong> or{" "}
-        <strong>ETH on Base</strong>. Keyvault receives none of that fee.
+        The <Link href="/preview#github">0.5.0 preview</Link> can sync to a
+        private repository without blockchain transactions. Your GitHub account
+        limits apply.
+      </p>
+      <h2>What does a blockchain backup cost?</h2>
+      <p>
+        In the 0.2.0 release and in 0.5.0 blockchain mode, publishing encrypted
+        changes requires a blockchain transaction. You pay the network in{" "}
+        <strong>ASTR on Astar</strong> or <strong>ETH on Base</strong>. Keyvault
+        receives none of that fee.
       </p>
       <h2>How much will I pay?</h2>
       <p>
@@ -27,7 +34,7 @@ export default function Pricing() {
       </aside>
       <h2>Can I wait?</h2>
       <p>
-        Yes. Until you publish, pending changes are local to that browser.{" "}
+        Yes. In 0.2.0, pending changes stay in that browser until you publish.{" "}
         <Link href="/docs#files">Export an encrypted copy</Link> before
         switching browsers or removing the extension.
       </p>

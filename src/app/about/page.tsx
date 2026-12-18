@@ -22,15 +22,21 @@ export default function About() {
       </p>
       <h2>How it works</h2>
       <p>
-        The extension encrypts passwords in your browser. You decide when to
-        publish encrypted updates to Astar or Base. Your wallet approves the
-        transaction. Your encryption key lets you read the records again.
+        The Chrome Web Store release (0.2.0) encrypts passwords in your browser.
+        You decide when to publish encrypted updates to Astar or Base. Your
+        wallet approves the transaction. Your encryption key lets you read the
+        records again.
       </p>
       <p>
         That choice comes with responsibility. The blockchain keeps a public
         history of encrypted updates. I can’t recover a lost key or remove past
         transactions.{" "}
         <Link href="/docs#encryption">Learn how to protect your key</Link>.
+      </p>
+      <p>
+        The <Link href="/preview">0.5.0 preview</Link> adds a private GitHub
+        repository as a storage option. You can sync and restore without a
+        wallet. Keep the vault key file somewhere separate from the repository.
       </p>
       <h2>Where it started</h2>
       <p>

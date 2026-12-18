@@ -1,66 +1,59 @@
 import Link from "next/link";
 import { repo } from "@/components/links";
-export const metadata = { title: "About the project | Keyvault" };
+
+export const metadata = {
+  title: "About Keyvault",
+  description:
+    "How Vincent Chan’s hackathon project grew into an open-source password manager that lets you keep your vault key and choose where to store encrypted records.",
+};
 
 export default function About() {
   return (
     <article className="reading">
       <p className="eyebrow">About Keyvault</p>
-      <h1>About the project</h1>
+      <h1>How Keyvault started</h1>
       <p className="lead">
-        Keyvault is a password manager for people who want to keep their own
-        encryption key and choose where to back up their logins.
+        I’m Vincent Chan, a cloud developer and the creator of Keyvault. It’s an
+        open-source, not-for-profit password manager that lets you keep your own
+        encryption key and choose where to store your logins.
       </p>
       <p>
-        I’m Vincent Chan, also known as{" "}
-        <a href="https://github.com/lousydropout">lousydropout</a>. I’m a cloud
-        developer and a graduate of the{" "}
-        <a href="https://kodadot.xyz/ahp/gallery/56-6">
-          Polkadot Blockchain Academy at Berkeley
-        </a>
-        . Keyvault is my open-source, not-for-profit project.
-      </p>
-      <h2>How it works</h2>
-      <p>
-        Keyvault 0.2.0 encrypts passwords in your browser. You decide when to
-        publish encrypted updates to Astar or Base. Your wallet approves the
-        transaction. Your encryption key lets you read the records again.
+        I graduated from the Polkadot Blockchain Academy at Berkeley. In 2023, I
+        entered an early version of Keyvault in the Polkadot ink! Hackathon. My
+        entry didn’t place in the Astar bounty track, but Sofiya Vasylyeva at
+        Astar kept checking in and encouraging me to keep building.
       </p>
       <p>
-        That choice comes with responsibility. The blockchain keeps a public
-        history of encrypted updates. I can’t recover a lost key or remove past
-        transactions.{" "}
-        <Link href="/docs#encryption">Learn how to protect your key</Link>.
+        I continued developing Keyvault through Astar’s Unstoppable Community
+        Grant program.
+      </p>
+
+      <h2>What it means to hold your own key</h2>
+      <p>
+        Keyvault encrypts your records in your browser. You can publish
+        encrypted updates to Astar or Base by approving transactions in your
+        wallet. The{" "}
+        <Link href="/preview#github">GitHub option in the preview</Link> lets
+        you sync with a private repository instead, without a wallet.
       </p>
       <p>
-        The <Link href="/preview">0.5.0 preview</Link> adds a private GitHub
-        repository as a storage option. You can sync and restore without a
-        wallet. Keep the vault key file somewhere separate from the repository.
+        If you lose your laptop, you can restore your vault with the original
+        key file and a copy of your encrypted records. I can’t replace a lost
+        key, so keep the two files separately and{" "}
+        <Link href="/preview#restore">test a restore</Link> while your first
+        browser still works.
       </p>
+
+      <h2>Explore the project</h2>
       <p>
-        <Link href="/home#papers">
-          Read the white paper, mathematics and technical paper
-        </Link>{" "}
-        for the design, limits and verification steps.
+        Try the <Link href="/how-it-works">interactive walkthrough</Link> or{" "}
+        <Link href="/home#design">explore the math and design</Link> behind
+        encryption, sync and sign-in.
       </p>
-      <h2>Where it started</h2>
-      <p>
-        I submitted an early version to the{" "}
-        <a href="https://www.blog.encode.club/polkadot-ink-hackathon-powered-by-encode-club-prizewinners-and-summary-0ee9efac42ea#a067">
-          2023 Polkadot ink! Hackathon
-        </a>
-        . The project didn’t place in the Astar bounty track, but Sofiya
-        Vasylyeva at Astar kept checking in and encouraging me to continue.
-      </p>
-      <p>
-        I developed Keyvault as part of Astar’s Unstoppable Community Grant
-        program.
-      </p>
-      <h2>Explore the code</h2>
       <p>
         You can <a href={repo}>read the source on GitHub</a> or{" "}
-        <a href={repo + "/issues"}>report a problem</a>. Keep passwords, key
-        files and recovery phrases out of public reports.
+        <a href={repo + "/issues"}>report a problem</a>. Please keep passwords,
+        key files and recovery codes out of public reports.
       </p>
     </article>
   );

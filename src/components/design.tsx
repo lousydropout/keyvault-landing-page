@@ -200,7 +200,7 @@ export default function Design() {
         </a>
       </div>
       <div className={styles.more}>
-        <span>Read the full papers</span>
+        <a href="#key-search">Try the AES key search estimate ↓</a>
         <a href="/papers/mathematics">Mathematics</a>
         <a href="/papers/technical-paper">Technical design</a>
         <a href="/papers/white-paper">White paper</a>

@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Design from "@/components/design";
+import KeySearch from "@/components/key-search";
 import Preview from "@/components/preview";
 import { store, releaseZip, papers } from "@/components/links";
 
@@ -25,7 +26,7 @@ const publications = [
   [
     Sigma,
     "The mathematics",
-    "Reproduce a signed snapshot byte by byte, unwrap a browser key and follow the equations behind OTP codes and passkey signatures.",
+    "Reproduce a signed snapshot, follow a passkey signature and compare classical and quantum search times for an AES-256 key.",
     "mathematics",
   ],
   [
@@ -99,6 +100,7 @@ export default function Home() {
         <Preview />
       </section>
       <Design />
+      <KeySearch />
       <section className="steps">
         <Link
           className="textlink float-right text-[var(--iris)] max-md:float-none max-md:mb-6"

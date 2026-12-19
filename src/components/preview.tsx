@@ -102,7 +102,7 @@ export default function Preview() {
       <div className="panel">
         <div className="rail">
           <ShieldCheck size={21} /> Keyvault
-          <span>0.5.0 preview</span>
+          <span>0.5.0 demo</span>
         </div>
         <div className="switcher" role="group" aria-label="Preview section">
           {tabs.map(([label, Icon], i) => (

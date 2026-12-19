@@ -43,8 +43,8 @@ export default function Terms() {
       <p>
         Features depend on your installed version. Check the extension details
         in your browser and follow the guide for{" "}
-        <Link href="/docs">version 0.2.0</Link> or the{" "}
-        <Link href="/preview">0.5.0 preview</Link>. Test a restore before
+        <Link href="/docs">version 0.2.0</Link> or{" "}
+        <Link href="/preview">0.5.0</Link>. Test a restore before
         relying on a preview or removing a working installation.
       </p>
 
@@ -56,20 +56,20 @@ export default function Terms() {
       </p>
       <ul>
         <li>
-          <strong>GitHub.</strong> In the 0.5.0 preview you can sync signed,
+          <strong>GitHub.</strong> In 0.5.0 you can sync signed,
           encrypted history with a private repository you control. You need
           GitHub access and a token. This option works without a wallet. A
           manual GitHub upload from wallet mode is a one-way backup.
         </li>
         <li>
-          <strong>Blockchain.</strong> Version 0.2.0 uses wallet storage. The
-          preview also supports it. Publishing to Astar or Base requires wallet
+          <strong>Blockchain.</strong> Version 0.2.0 uses wallet storage. Version
+          0.5.0 also supports it. Publishing to Astar or Base requires wallet
           approval. Check the account, network and fee before approving. Your
           address, transaction details and encrypted records are public and may
           remain available indefinitely.
         </li>
         <li>
-          <strong>Optional sync server.</strong> In preview wallet mode you can
+          <strong>Optional sync server.</strong> In 0.5.0 wallet mode you can
           enable a server to exchange encrypted changes. Its operator can see
           sync metadata. You still approve blockchain publication separately.
         </li>
@@ -83,7 +83,7 @@ export default function Terms() {
 
       <h2 id="recovery">Protecting and recovering your vault</h2>
       <p>
-        Version 0.2.0 has no local passphrase prompt. In the preview, a
+        Version 0.2.0 has no local passphrase prompt. In 0.5.0, a
         passphrase protects this browser’s copy. A local recovery code can reset
         that passphrase only while the protected profile data remains. Anyone
         with access to the profile may open the vault during remembered access
@@ -115,7 +115,7 @@ export default function Terms() {
         each feature.
       </p>
       <p>
-        In the preview, logging out clears this browser profile’s local vault,
+        In 0.5.0, logging out clears this browser profile’s local vault,
         including unsynced edits. Other devices, downloads and remote copies
         remain. Deleting a login can leave earlier revisions in repository
         history, backups and public transactions. Changing providers or

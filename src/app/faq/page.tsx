@@ -9,10 +9,18 @@ export default function FAQ() {
       <details open>
         <summary>Do I need a wallet? Where is GitHub sync?</summary>
         <p>
-          The <Link href="/docs">0.2.0 release</Link> uses a wallet address. In
-          the <Link href="/preview#github">0.5.0 preview</Link>, choose{" "}
+          The <Link href="/docs">0.2.0 release</Link> uses a wallet address. In{" "}
+          <Link href="/preview#github">version 0.5.0</Link>, choose{" "}
           <strong>Use GitHub</strong> to sync with a private repository without
           a wallet.
+        </p>
+      </details>
+      <details>
+        <summary>Where are S3 backups and verification?</summary>
+        <p>
+          These features are in the{" "}
+          <Link href="/next-release">unreleased 0.7.0 preview</Link>. The 0.5.0
+          download supports GitHub and wallet storage.
         </p>
       </details>
       <details>
@@ -57,9 +65,9 @@ export default function FAQ() {
       <details>
         <summary>When will my edits appear in another browser?</summary>
         <p>
-          With a primary GitHub vault in the preview, Keyvault syncs after edits
-          and checks every minute while the panel is open and unlocked. In
-          0.2.0, edits stay in your browser until you publish them.{" "}
+          With a primary GitHub vault in 0.5.0, Keyvault syncs after edits and
+          checks every minute while the panel is open and unlocked. In 0.2.0,
+          edits stay in your browser until you publish them.{" "}
           <Link href="/docs#sync">Push your changes</Link> and wait for
           confirmation. Check that the other browser uses the same wallet
           address, encryption key and network. Refresh the credentials there

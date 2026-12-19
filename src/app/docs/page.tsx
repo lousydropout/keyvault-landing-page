@@ -24,7 +24,7 @@ export default function Guide() {
       </p>
       <p>
         Looking for GitHub sync, one-time codes or passkeys?{" "}
-        <Link href="/preview">Read the 0.5.0 preview guide</Link>.
+        <Link href="/preview">Read the 0.5.0 guide</Link>.
       </p>
       <nav aria-label="Guide sections">
         <a href="#encryption">Setup</a>
@@ -43,7 +43,7 @@ export default function Guide() {
       <ol>
         <li>
           Check the version of <a href={store}>Keyvault</a> in Chrome. For
-          0.5.0, use the <Link href="/preview">preview guide</Link>. For 0.2.0,
+          0.5.0, use the <Link href="/preview">0.5.0 guide</Link>. For 0.2.0,
           open it from the browser’s Extensions menu.
         </li>
         <li>

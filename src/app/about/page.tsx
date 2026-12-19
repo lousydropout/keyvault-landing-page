@@ -33,7 +33,7 @@ export default function About() {
         Keyvault encrypts your records in your browser. You can publish
         encrypted updates to Astar or Base by approving transactions in your
         wallet. The{" "}
-        <Link href="/preview#github">GitHub option in the preview</Link> lets
+        <Link href="/preview#github">GitHub option in 0.5.0</Link> lets
         you sync with a private repository instead, without a wallet.
       </p>
       <p>
@@ -50,10 +50,17 @@ export default function About() {
         <Link href="/home#design">explore the math and design</Link> behind
         encryption, sync and sign-in.
       </p>
+      <h2 id="support">Get help or report a problem</h2>
       <p>
-        You can <a href={repo}>read the source on GitHub</a> or{" "}
-        <a href={repo + "/issues"}>report a problem</a>. Please keep passwords,
-        key files and recovery codes out of public reports.
+        For general questions, <a href={repo + "/issues"}>open a GitHub issue</a>.
+        Include your browser, Keyvault version and steps to reproduce using
+        fictional data. GitHub issues are public.
+      </p>
+      <p>
+        For a suspected security issue,{" "}
+        <a href="mailto:lousydropout@gmail.com">email the developer privately</a>.
+        Leave passwords, tokens, recovery codes, key files and vault backups out
+        of all reports. Check screenshots for sensitive details before sharing.
       </p>
     </article>
   );

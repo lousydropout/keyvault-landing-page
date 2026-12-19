@@ -68,7 +68,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">
             <span />
-            Keyvault 0.5.0 · Preview
+            Chrome &amp; Brave · 0.5.0
           </p>
           <h1>
             Your logins.
@@ -77,20 +77,25 @@ export default function Home() {
           </h1>
           <p className="intro">
             Keep passwords, passkeys and one-time codes in Chrome’s side panel.
-            With the 0.5.0 preview, you can sync your encrypted vault to your
-            own private GitHub repository.
+            Sync your encrypted vault to a private GitHub repository or publish
+            updates with your wallet.
           </p>
           <div className="actions">
-            <a href={releaseZip} className="primary">
-              <Download size={18} /> Download 0.5.0 ZIP
+            <a href={store} className="primary">
+              <Chrome size={18} /> Install from Chrome Web Store{" "}
+              <ArrowUpRight size={15} />
             </a>
-            <a href={store} className="textlink">
-              <Chrome size={18} /> Chrome Web Store <ArrowUpRight size={15} />
+            <a href={releaseZip} className="textlink">
+              <Download size={18} /> Download 0.5.0 ZIP
             </a>
           </div>
           <p className="fine">
-            <Link href="/preview#install">Install the 0.5.0 preview</Link>
-            {" · "}Already on 0.2.0?{" "}
+            <Link href="/next-release">
+              0.7.0 preview (unreleased) · S3 backups and recovery
+            </Link>
+            <br />
+            <Link href="/preview#install">Set up 0.5.0</Link>
+            {" "}Already on 0.2.0?{" "}
             <Link href="/docs">Read the wallet guide</Link>
           </p>
           <a className="textlink mt-5 text-[var(--iris)]" href="#design">
@@ -108,7 +113,7 @@ export default function Home() {
         >
           Try the interactive demo <ArrowRight size={17} />
         </Link>
-        <p className="eyebrow">What’s new in the preview</p>
+        <p className="eyebrow">Inside version 0.5.0</p>
         <h2>From your first login to your next device</h2>
         <div className="columns">
           {features.map(([Icon, title, body, label, anchor]) => (
@@ -150,7 +155,7 @@ export default function Home() {
               <h3>{title}</h3>
               <p>{summary}</p>
               <div className="paper-links">
-                <a href={papers + file} aria-label={"Read " + title}>
+                <a href={papers + file} aria-label={"Read online · " + title}>
                   Read online <ArrowRight size={16} />
                 </a>
                 <a

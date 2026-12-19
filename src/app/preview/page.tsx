@@ -1,27 +1,28 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  guide,
+  releaseGuide,
   pdf,
   privacy,
   releaseZip,
+  store,
   repo,
   wallet,
 } from "@/components/links";
 
 export const metadata = {
-  title: "Keyvault 0.5.0 preview | GitHub sync, codes and passkeys",
+  title: "Keyvault 0.5.0 | GitHub sync, codes and passkeys",
   description:
-    "Set up a private GitHub vault, choose when to unlock and restore your logins in the Keyvault 0.5.0 preview.",
+    "Set up a private GitHub vault, choose when to unlock and restore your logins in Keyvault 0.5.0.",
 };
 
 export default function PreviewGuide() {
   return (
     <article className="reading">
-      <p className="eyebrow">Preview guide · 0.5.0</p>
+      <p className="eyebrow">Setup guide · 0.5.0</p>
       <h1>Set up a vault with GitHub</h1>
       <p className="lead">
-        The preview lets you keep an encrypted vault in your own private
+        Keyvault lets you keep an encrypted vault in your own private
         repository. You’ll need a GitHub account and a safe place to store your
         vault key file. You can leave wallet setup and server sync off.
       </p>
@@ -34,17 +35,23 @@ export default function PreviewGuide() {
         </Link>
         . Keep the existing installation.
       </aside>
-      <nav aria-label="Preview guide sections">
+      <nav aria-label="Guide sections">
         <a href="#install">Install</a>
         <a href="#wallet">Wallet sync</a>
         <a href="#protection">Unlock settings</a>
         <a href="#github">GitHub setup</a>
         <a href="#logins">Logins</a>
         <a href="#restore">Restore</a>
-        <a href={guide}>Full guide ↗</a>
-        <a href={pdf}>PDF ↗</a>
+        <a href={releaseGuide}>0.5.0 guide ↗</a>
+        <a href={pdf}>0.5.0 PDF ↗</a>
       </nav>
-      <h2 id="install">Install the 0.5.0 preview</h2>
+      <h2 id="install">Install Keyvault 0.5.0</h2>
+      <p>
+        Install from the <a href={store}>Chrome Web Store</a> in Chrome or
+        Brave. Open Keyvault from Extensions and check the version beside the
+        logo. The <Link href="/next-release">0.7.0 preview</Link> is unreleased.
+      </p>
+      <h3>Optional manual installation from the ZIP</h3>
       <ol>
         <li>
           <a href={releaseZip}>Download the Chrome 0.5.0 ZIP</a> from the
@@ -223,7 +230,7 @@ export default function PreviewGuide() {
       </ol>
       <p>
         For legacy backups, conflicts and wallet sync, see the{" "}
-        <a href={guide}>illustrated user guide</a>.
+        <a href={releaseGuide}>illustrated user guide</a>.
       </p>
       <h2 id="wallet">Publish updates with a wallet</h2>
       <p>
@@ -261,8 +268,7 @@ export default function PreviewGuide() {
         <a href={repo + "/blob/main/mobile/docs/user-guide.md"}>
           mobile preview guide
         </a>
-        . For read-only GitHub checks and Vercel status, see the{" "}
-        <a href={repo + "/blob/main/agent-cli/USER_GUIDE.md"}>agent guide</a>.
+        .
       </p>
     </article>
   );

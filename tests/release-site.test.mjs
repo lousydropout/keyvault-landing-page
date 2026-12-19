@@ -1,0 +1,51 @@
+// Run with node --test tests/release-site.test.mjs after STATIC_SITE=1 bun run build.
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import test from "node:test";
+
+const root = new URL("../out/", import.meta.url);
+const pages = new Map(
+  readdirSync(root, { recursive: true })
+    .filter((file) => file.endsWith(".html") && file !== "404.html")
+    .map((file) => [
+      "/" + file.slice(0, -5),
+      readFileSync(new URL(file, root), "utf8"),
+    ]),
+);
+
+test("store install and manual download are separated from the preview", () => {
+  const home = pages.get("/home");
+  assert.match(
+    home,
+    /href="https:\/\/chromewebstore.google.com\/detail\/[^"]+" class="primary"/,
+  );
+  assert.match(
+    home,
+    /releases\/download\/v0\.5\.0\/keyvault-chrome-0\.5\.0\.zip/,
+  );
+  assert.match(home, /0\.7\.0 preview \(unreleased\)/i);
+  assert.match(pages.get("/preview"), /blob\/v0\.5\.0\/docs\/guide/);
+  assert.match(pages.get("/next-release"), /Restore from\s+connections file/);
+  assert.match(pages.get("/reliability"), /No independent audit/i);
+});
+
+test("static pages have a single title heading and reachable internal links", () => {
+  for (const [page, html] of pages) {
+    assert.equal(html.match(/<h1\b/g)?.length, 1, page);
+    for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([/#][^"]*)"/g)) {
+      const { pathname, hash } = new URL(href, "https://example.org" + page);
+      const target = pathname === "/" ? "/home" : pathname;
+      const context = page + " → " + href;
+      if (!pages.has(target)) {
+        assert.ok(existsSync(new URL("." + target, root)), context);
+      } else if (hash) {
+        assert.ok(
+          pages
+            .get(target)
+            .includes('id="' + decodeURIComponent(hash.slice(1)) + '"'),
+          context,
+        );
+      }
+    }
+  }
+});

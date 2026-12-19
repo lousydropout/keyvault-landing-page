@@ -22,7 +22,7 @@ export default function Security() {
         enough quantum computer could break.
       </p>
       <p>
-        For the 0.5.0 preview, see{" "}
+        For 0.5.0, see{" "}
         <Link href="/preview#protection">browser protection options</Link> and
         the <a href={privacy}>privacy policy</a> for details about remembered
         access and GitHub sync. The updated white paper follows{" "}

@@ -7,7 +7,8 @@ export default function Footer() {
       <a href={store}>Chrome Web Store</a>
       <a href={repo}>GitHub</a>
       <Link href="/home#papers">Papers</Link>
-      <Link href="/security">Security</Link>
+      <Link href="/reliability">Security &amp; Reliability</Link>
+      <Link href="/about#support">Support</Link>
       <a href={privacy}>Privacy policy</a>
       <Link href="/terms">Terms &amp; Conditions</Link>
     </footer>

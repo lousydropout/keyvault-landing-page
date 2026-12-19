@@ -1,19 +1,23 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { wallet } from "./links";
 
 export default function Header() {
   const path = usePathname();
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
     <header className="mast">
       <div
         className="wrap bar"
         onKeyDown={(e) => {
-          if (e.key === "Escape") setOpen(false);
+          if (open && e.key === "Escape") {
+            setOpen(false);
+            toggle.current?.focus();
+          }
         }}
       >
         <Link className="brand" href="/home" onClick={() => setOpen(false)}>
@@ -34,6 +38,7 @@ export default function Header() {
           Keyvault <span>Beta</span>
         </Link>
         <button
+          ref={toggle}
           className="toggle"
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -50,9 +55,9 @@ export default function Header() {
           {Object.entries({
             "how-it-works": "How it works",
             "home#design": "Math & design",
-            docs: "Guide",
-            preview: "0.5.0 preview",
-            security: "Security",
+            preview: "0.5.0 guide",
+            "next-release": "0.7.0 preview",
+            reliability: "Security",
             pricing: "Pricing",
             about: "About",
             faq: "FAQ",

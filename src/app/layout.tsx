@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
   title: "Keyvault | Open-source password manager for Chrome",
   description:
-    "Set up Keyvault 0.2.0 in Chrome or Brave. Preview 0.5.0 with private GitHub sync, passkeys, one-time codes and optional passphrase protection.",
+    "Manage passwords, passkeys and one-time codes in Chrome or Brave with Keyvault 0.5.0. Explore S3 backups in the unreleased 0.7.0 preview.",
 };
 
 export const viewport: Viewport = {

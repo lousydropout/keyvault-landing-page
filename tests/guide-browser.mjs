@@ -30,7 +30,7 @@ async function open(width, javaScriptEnabled = true, fragment = "") {
   return page;
 }
 async function checkRoadmap(p) {
-  for (const task of ["H01", "H04"]) {
+  for (const task of ["H01", "H04", "G05"]) {
     await p.goto("http://localhost/roadmap");
     await p.locator('a[href="/guide#preview-' + task + '"]').click();
     await p.locator("a[aria-current=step]#preview-" + task).waitFor();
@@ -42,6 +42,53 @@ async function checkRoadmap(p) {
     await p.locator("#messages [role=status]").innerText(),
     /already be saved/,
   );
+  const demo = p.locator("#contracts aside");
+  const step = (name) =>
+    demo.getByRole("button", { name, exact: true }).click();
+  const fields = demo.locator("dd");
+  for (const network of ["Astar", "Base"]) {
+    await demo.getByLabel("Network").selectOption(network);
+    for (const mode of ["own", "shared"]) {
+      await demo.getByLabel("Destination").selectOption(mode);
+      assert.match(await fields.nth(1).innerText(), /No batch/);
+      for (const action of [
+        "Decline",
+        "Confirm and verify",
+        "Simulate failure",
+        ...(mode === "own" ? ["Try a wrong address"] : []),
+      ]) {
+        await step("Simulate Push");
+        assert.match(
+          await fields.nth(1).innerText(),
+          mode === "own" ? /Your copy/ : /Shared/,
+        );
+        assert.match(await fields.nth(2).innerText(), /No public transaction/);
+        const broadcast = ["Confirm and verify", "Simulate failure"].includes(
+          action,
+        );
+        if (broadcast) {
+          await step("Simulate approval");
+          assert.match(await fields.nth(2).innerText(), /Awaiting inclusion/);
+        }
+        await step(action);
+        assert.equal(
+          await fields.last().innerText(),
+          action === "Confirm and verify" ? "8 → 9 entries" : "8 entries",
+        );
+        assert.match(
+          await fields.nth(2).innerText(),
+          broadcast
+            ? network === "Astar"
+              ? /ASTR/
+              : /ETH/
+            : /No public transaction/,
+        );
+        for (const text of (await fields.allInnerTexts()).slice(1))
+          assert.doesNotMatch(text, /garden.example|alex|violet-sample/);
+        await step("Restart example");
+      }
+    }
+  }
   const total = p.getByLabel("Total shares");
   const required = p.getByLabel("Shares required");
   assert.equal(await total.inputValue(), "3");

@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Mail, KeyRound } from "lucide-react";
+import ContractDemo from "./contract-demo";
+import { Mail, KeyRound, Blocks } from "lucide-react";
 import { Draft, Shares } from "./examples";
 
 export const metadata = {
   title: "Roadmap | Keyvault",
   description:
-    "Explore private messages in the Keyvault extension and proposed customizable recovery for a lost vault key.",
+    "Explore private messages in the Keyvault extension and customizable key recovery and the proposal to choose your own smart contract.",
 };
 export default function Roadmap() {
   return (
@@ -14,7 +15,8 @@ export default function Roadmap() {
       <h1>What’s next for Keyvault?</h1>
       <p className="lead">
         Send a private message through the inbox you already use. Recover a lost
-        vault key without trusting any one person with a complete copy.
+        vault key without trusting any one person with a complete copy. Choose
+        where your wallet publishes encrypted updates.
       </p>
       <p>
         These are development priorities. Release dates are open. Check the{" "}
@@ -23,6 +25,7 @@ export default function Roadmap() {
       <nav aria-label="Roadmap topics">
         <a href="#messages">Private messages</a>
         <a href="#recovery">Shared recovery</a>
+        <a href="#contracts">Your own contract</a>
       </nav>
       <section id="messages">
         <h2>
@@ -187,6 +190,153 @@ export default function Roadmap() {
           </p>
           <Link href="/guide#recovery">Check your recovery options →</Link>
         </aside>
+      </section>
+      <section id="contracts">
+        <h2>
+          <Blocks
+            aria-hidden="true"
+            className="inline text-[var(--iris)] mr-2"
+          />
+          Choose your own smart contract
+        </h2>
+        <p className="eyebrow">Proposed · Advanced wallet option</p>
+        <p>
+          A smart contract is a program at an address on a blockchain. Today,
+          Keyvault picks a configured address for each supported network. We
+          want you to be able to deploy a compatible copy yourself and tell
+          Keyvault which address to use.
+        </p>
+        <p>
+          Think of the network as the ledger, the contract as the program that
+          stores entries, and your wallet as the account that authorizes writes.
+          Your vault key has a different job. It opens the encrypted records.
+        </p>
+        <p>
+          <strong>Who would benefit?</strong> If you want to review and deploy a
+          specific version of the code, you could keep using it even if Keyvault
+          changes the default. Most people can use the shared contract and avoid
+          a deployment fee. It already separates writes by wallet.
+        </p>
+        <p>
+          We would prioritize documenting how to read and restore an existing
+          deployment independently. For a self-managed setup, we would also
+          explore running your own signing page so publication could continue if
+          our site went offline.
+        </p>
+        <ContractDemo />
+        <h3 className="mt-7 font-semibold text-white">
+          What can a stranger learn?
+        </h3>
+        <ul>
+          <li>
+            <strong>Public transactions.</strong> An observer can link a sending
+            wallet to a contract and see the method, transaction hash, block
+            time, fees, batch size and encrypted input. Repeated activity can
+            reveal patterns. A dedicated contract may make one wallet easier to
+            follow.
+          </li>
+          <li>
+            <strong>Public history.</strong> Anyone can ask the reference
+            contract for a wallet’s entry count and read the encrypted strings.
+            A login can have many revisions. Counting entries does not tell
+            someone how many accounts you have.
+          </li>
+          <li>
+            <strong>Links between edits.</strong> Older entries contain an
+            initialization vector and ciphertext. Versioned entries also expose
+            random identifiers for the vault, item and revision, the key epoch
+            and links to earlier revisions. Those identifiers can connect edits
+            without naming the site. Publishing a public certificate separately
+            can reveal identity details in it.
+          </li>
+          <li>
+            <strong>Encrypted contents.</strong> Keyvault encrypts sites,
+            usernames, passwords and login notes in the extension. The contract
+            receives encrypted entries. Anyone who later obtains the matching
+            vault key may read old copies too.
+          </li>
+        </ul>
+        <details>
+          <summary>How do writing, reading and deleting work?</summary>
+          <p>
+            The reference contract’s <code>storeEntries</code> accepts up to 20
+            strings per call and writes under the sending wallet’s address. The
+            contract does not check whether a string is encrypted. The extension
+            must do that before sharing it.
+          </p>
+          <p>
+            Another browser can read <code>numEntries</code> and{" "}
+            <code>getEntries</code> for that address, then use the original
+            vault key to reconstruct the logins locally. The read needs no
+            wallet signature. A network provider may still see which address you
+            queried.
+          </p>
+          <p>
+            Deleting a login publishes another encrypted change on the next
+            push. The contract also has a separate reset function that sets the
+            sender’s count to zero. Neither operation erases old transaction
+            inputs.
+          </p>
+          <p>
+            <a href="https://github.com/lousydropout/keyvault/blob/main/contract/contracts/Keyvault.sol">
+              Read the reference contract
+            </a>{" "}
+            ·{" "}
+            <a href="https://ethereum.org/developers/docs/transactions/">
+              Explore transaction fields
+            </a>
+          </p>
+        </details>
+        <details>
+          <summary>What would I control with my own address?</summary>
+          <p>
+            You could choose the deployment and review its code. Deploying the
+            reference contract gives you no administrator powers. Other wallets
+            can still write under their own addresses. Network rules, public
+            visibility and transaction fees still apply.
+          </p>
+          <p>
+            We would start by evaluating Astar and Base. Support would depend on
+            compatible contract methods, wallet support and reliable reads of
+            finalized blocks. A custom address alone cannot add a new network.
+          </p>
+        </details>
+        <details>
+          <summary>How would I connect an existing deployment?</summary>
+          <ol>
+            <li>
+              Back up your key and encrypted history. Select the chain and
+              wallet, then enter the full contract address from your deployment
+              record. A matching address on another chain can point to different
+              code.
+            </li>
+            <li>
+              Keyvault would check deployed code, supported methods and existing
+              history before enabling writes. A failed read should stop setup.
+              It cannot establish that a contract is empty.
+            </li>
+            <li>
+              Review the network, wallet and contract in both the extension and
+              signing page. The page currently looks up the address by network.
+              We would update both ends to agree on the exact destination and
+              block a mismatch before requesting a signature.
+            </li>
+            <li>
+              Publish a test entry and verify it from another profile. Keep the
+              network, contract address and wallet with your recovery
+              instructions. Changing destinations would require a separate
+              migration and would leave previously published entries on the old
+              contract.
+            </li>
+          </ol>
+        </details>
+        <p className="mt-6">
+          For the current workflow, see{" "}
+          <Link href="/guide#preview-G05">
+            publishing updates and checking a missing transaction
+          </Link>
+          .
+        </p>
       </section>
     </article>
   );

@@ -69,3 +69,9 @@ The local static build passed with the existing Browserslist data warning. Four 
 - [x] Default to 2 of 3. Link each holder to one graph point and explain the example’s mathematical limits.
 - [x] Exercise all 1,284 combinations of share count, threshold and available subset per width at 360 and 1440 pixels. Verify the number of curves, their intersections with visible points, reset and control synchronization. These are illustration checks only.
 - [x] Rebuild and run four static checks. Verify both cross-version messaging links by following them. Check all 17 pages at five widths and run automated accessibility checks at 360 and 1440. No horizontal document overflow or automated accessibility violations found.
+
+## Custom contract proposal
+
+- [x] Compare the reference Solidity contract, browser message format, network address lookup and publication receipt checks. Distinguish current behavior from proposed features.
+- [x] Demonstrate visible metadata, entry count, encrypted data, deletion limits and exposure of reverted input with synthetic values.
+- [x] Verify both networks, both destinations and 14 publication paths per browser width at 360 and 1440 pixels. Check the direct guide link and the public view for unintended sample plaintext. Static build and four static tests passed. The roadmap had no automated axe findings at either width. Checked the failed transaction layout at five widths. No wallet connection, live transaction or contract deployment.

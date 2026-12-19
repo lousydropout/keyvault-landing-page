@@ -1,0 +1,76 @@
+.demo h3,
+.demo h4 {
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+.demo h4 {
+  margin-top: 24px;
+  color: var(--mint);
+}
+.setup {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px;
+}
+.setup label {
+  min-width: 0;
+  font-size: 15px;
+}
+.setup select,
+.actions button {
+  display: block;
+  padding: 9px 12px;
+  border: 1px solid #8888a7;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 44px;
+}
+.setup select {
+  width: 100%;
+}
+.demo dl {
+  border-radius: 14px;
+  background: #0c0d17;
+  padding: 0 18px 16px;
+  overflow-wrap: anywhere;
+}
+.demo dt {
+  padding-top: 14px;
+  font-size: 14px;
+  color: var(--iris);
+  font-weight: 600;
+}
+.demo dd {
+  margin: 0;
+  font-size: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.actions button {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions button:first-child {
+  background: var(--iris);
+  color: #101121;
+}
+.actions button:hover {
+  border-color: var(--mint);
+}
+@media (max-width: 580px) {
+  .setup {
+    grid-template-columns: 1fr;
+  }
+  .actions button {
+    width: 100%;
+  }
+}

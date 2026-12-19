@@ -7,6 +7,12 @@ import Footer from "@/components/footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+  },
   title: "Keyvault | Open-source password manager for Chrome",
   description:
     "Set up Keyvault 0.2.0 in Chrome or Brave. Preview 0.5.0 with private GitHub sync, passkeys, one-time codes and optional passphrase protection.",

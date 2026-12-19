@@ -1,0 +1,15 @@
+# Decisions for review · December 19, 2026
+
+| Choice | Alternatives considered | Judgment |
+| --- | --- | --- |
+| Make the guide goal-first within an explicit version. | One long manual, or default to the newest source build. | The store has 0.5.0. Sending users to controls they cannot see undermines confidence. Keep the earlier guides reachable and label preview-only instructions. |
+| Keep the extension flow IDs in the content data and show plain-language task names. | Display engineering IDs or one page per test case. | Several test cases exercise the same user goal. Group related variants and check the complete inventory automatically. B06 is explicitly deferred. |
+| Keep progress in the page and link to tasks by fragment. | Persist answers in storage or put recovery answers in a URL. | Sharing a task is useful. Sharing someone’s available recovery material or retaining it on a shared computer is unnecessary. |
+| Use a local simulation and checkboxes. | Upload real files to check them or connect to providers. | Readers can learn what they need without granting the site access to their vault. Only the extension verifies real files. |
+| Commit locally. | Push a preview branch or update production. | The site handoff excludes external publication and deployment. Validate a local production export. |
+| Offer a storage chooser before the task list. | Automatically pick a provider or show a long feature comparison. | Someone who wants another copy could accidentally move the primary. Explain the result and costs before sending them to the right task. |
+| Warn about the first GitHub sync before upgrade or restore instructions. | Mention migration only in developer notes. | A successful sync changes the format for other browsers. Practice on disposable storage and prepare all clients first. |
+| Show five small batches, a missing group, a missing original and an older signed copy. | Show live provider data or only an architecture diagram. | A repeatable simulation shows why the group is optional, the originals matter and a receipt serves another purpose. One edit per batch is an example. |
+| Generate native expandable instructions in the static export and enhance them with React. | Require scripts for every task or maintain a separate print guide. | The same steps remain readable when scripts are unavailable. The exercises require scripting. |
+| Reuse the original 0.2.0 wallet guide with six direct shortcuts. | Duplicate retired controls in a new interface. | Existing anchors already name each step. Keep readers on the version they have. |
+| Keep the browser harness separate from production dependencies. | Add a testing framework and browser binaries to site installs. | The tests run against the static export with Playwright Core available to Node. No provider login or private data is required. |

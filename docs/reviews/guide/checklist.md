@@ -43,3 +43,21 @@ The last command needs Playwright Core and its matching Chromium. For this run t
 - All 16 HTML pages including the error page had one primary heading, no horizontal document overflow and working local links at 320, 360, 768, 1280 and 1440 pixels. The same 122 external HTTP destinations as the earlier review returned 200 after redirects. This does not verify private account actions or external fragments.
 - axe-core 4.14.1 reported no automated WCAG 2.0/2.1 A or AA violations on initial views at 360 and 1440 or the sampled recovery and history states. Section screenshots exclude the sticky header. Physical devices, screen readers and a deployed preview remain separate checks.
 - A local HTTP preview loaded the new guide from the homepage, scrolled to encrypted history and opened a direct S3 restore link. No production deployment, remote vault changes or provider sign-in.
+
+## Follow-up review
+
+- [x] Make filtered, repeated task links work with keyboard and touch.
+- [x] Distinguish missing records, lost access, unreachable destinations and surviving backups.
+- [x] Put upgrade, logout, trust and import warnings before consequential steps.
+- [x] Explain storage exposure, competing edits and export contents interactively.
+- [x] Exercise recovery and learning scenarios and verify mobile, desktop, accessibility and static fallbacks.
+
+### Verification of 7b38deb
+
+The local static build passed with the existing Browserslist data warning. Four static tests passed. All 98 active IDs in the extension inventory at 0c6ee72 have guide entries. This counts mapped directions. The tests below exercise the website, without real vaults or provider sign-ins.
+
+- Chromium at 360 and 1440 pixels followed all 61 versioned task links, six older wallet targets and four storage suggestions. Checked the static fallback, repeated filtered link, focus, reset, keyboard and warning text.
+- Each width exercised 400 recovery combinations for safety properties plus named cases with expected destinations. These include unavailable backups, missing primary history, missing credentials and a surviving S3 copy.
+- Tested key exposure, changed passwords, deletion, timestamps, tie order, rejected writes, seven export selections and nine switches from the store guide to preview instructions.
+- Reviewed 16 exported pages at 320, 360, 768, 1280 and 1440 pixels. No document overflow or missing primary heading. A link scan flagged B10 and F03 because the preview list mounts on demand. Followed both with simulated touch from the store guide at every width and confirmed the intended title was visible and the instructions focused. Both also exist in static HTML.
+- axe-core reported no WCAG 2.0/2.1 A or AA violations in the tested initial pages at 360 and 1440 or the sampled expanded examples. Reviewed desktop and mobile screenshots. No remaining issue identified in those checks. Physical devices, assistive technology and deployed behavior remain unverified. No external destinations changed.

@@ -13,3 +13,14 @@
 | Generate native expandable instructions in the static export and enhance them with React. | Require scripts for every task or maintain a separate print guide. | The same steps remain readable when scripts are unavailable. The exercises require scripting. |
 | Reuse the original 0.2.0 wallet guide with six direct shortcuts. | Duplicate retired controls in a new interface. | Existing anchors already name each step. Keep readers on the version they have. |
 | Keep the browser harness separate from production dependencies. | Add a testing framework and browser binaries to site installs. | The tests run against the static export with Playwright Core available to Node. No provider login or private data is required. |
+
+## Follow-up review
+
+| Decision | Alternative | Reason |
+| --- | --- | --- |
+| Repeat the upgrade notice on individual preview tasks, including static HTML. | Show it only on the release page. | Someone opening a shared restore link could otherwise start an irreversible format upgrade before updating other browsers. |
+| Ask separately about the primary, every listed backup and independent access to a surviving S3 copy. | Recommend the connections file whenever available. | A file carries access and checkpoints. The primary supplies records and all destinations need to verify. A direct restore changes which copy is primary for that profile. |
+| Show the immediate import warning before selecting JSON, and keep the phone and browser directions distinct. | Give both imports a single review step. | Only the phone offers that review step in this transfer. |
+| Use three expandable, fictional scenarios with fixed choices and live results. | Ask for a real file, or extend the main guide with static explanations. | Readers can safely compare consequences without sharing recovery details. The examples teach behavior and cannot check a live vault. |
+| Keep direct links to other versions and focus the selected steps even on a repeated fragment. | Render all versions at once or force a page reload. | Search stays usable, scenario inputs survive navigation and the links still open static tasks with scripts disabled. |
+| Verify cross-version links by following them from the default version in Chromium. | Require all inactive task IDs to remain mounted or ignore missing fragments. | A snapshot cannot tell whether selecting the link mounts its intended task. Check the selected version, task, focus and visible title. |

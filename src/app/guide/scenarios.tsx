@@ -103,18 +103,18 @@ function Exposure() {
         <label className={styles.choice}>
           <input
             type="checkbox"
-            checked={key}
-            onChange={(e) => setKey(e.target.checked)}
-          />
-          Downloaded vault key
-        </label>
-        <label className={styles.choice}>
-          <input
-            type="checkbox"
             checked={file}
             onChange={(e) => setFile(e.target.checked)}
           />
           Encrypted connections file
+        </label>
+        <label className={styles.choice}>
+          <input
+            type="checkbox"
+            checked={key}
+            onChange={(e) => setKey(e.target.checked)}
+          />
+          Downloaded vault key
         </label>
         <label className={styles.choice}>
           <input

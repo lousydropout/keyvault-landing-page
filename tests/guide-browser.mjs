@@ -444,6 +444,16 @@ try {
     const [exposure, changes, files] = await scenarios.locator("details").all();
     for (const panel of [exposure, changes, files])
       await panel.locator("summary").click();
+    assert.deepEqual(await exposure.locator("label").allInnerTexts(), [
+      "Stored encrypted records",
+      "Encrypted connections file",
+      "Downloaded vault key",
+      "Unlocked Keyvault session",
+    ]);
+    const connections = exposure.getByLabel("Encrypted connections file");
+    await connections.check();
+    assert.match(await exposure.locator("h3").innerText(), /remain encrypted/);
+    await connections.uncheck();
     await exposure.getByLabel("Downloaded vault key").check();
     assert.match(await exposure.locator("h3").innerText(), /exposed/);
     await exposure.getByLabel("Stored encrypted records").uncheck();

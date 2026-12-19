@@ -57,6 +57,7 @@ export default function Header() {
             "home#design": "Math & design",
             guide: "User guide",
             "next-release": "0.7.0 preview",
+            roadmap: "Roadmap",
             reliability: "Security",
             pricing: "Pricing",
             about: "About",

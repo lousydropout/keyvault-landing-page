@@ -61,3 +61,11 @@ The local static build passed with the existing Browserslist data warning. Four 
 - Tested key exposure, changed passwords, deletion, timestamps, tie order, rejected writes, seven export selections and nine switches from the store guide to preview instructions.
 - Reviewed 16 exported pages at 320, 360, 768, 1280 and 1440 pixels. No document overflow or missing primary heading. A link scan flagged B10 and F03 because the preview list mounts on demand. Followed both with simulated touch from the store guide at every width and confirmed the intended title was visible and the instructions focused. Both also exist in static HTML.
 - axe-core reported no WCAG 2.0/2.1 A or AA violations in the tested initial pages at 360 and 1440 or the sampled expanded examples. Reviewed desktop and mobile screenshots. No remaining issue identified in those checks. Physical devices, assistive technology and deployed behavior remain unverified. No external destinations changed.
+
+## Roadmap review
+
+- [x] Explain message composition, public key verification, consent and visible email metadata. Show both draft choices.
+- [x] Separate the 0.7.0 messaging preview from proposed configurable recovery. Cover setup, rehearsal, restoration and old shares.
+- [x] Default to 2 of 3. Link each holder to one graph point and explain the example’s mathematical limits.
+- [x] Exercise all 1,284 combinations of share count, threshold and available subset per width at 360 and 1440 pixels. Verify the number of curves, their intersections with visible points, reset and control synchronization. These are illustration checks only.
+- [x] Rebuild and run four static checks. Verify both cross-version messaging links by following them. Check all 17 pages at five widths and run automated accessibility checks at 360 and 1440. No horizontal document overflow or automated accessibility violations found.

@@ -153,6 +153,7 @@ export default function NextRelease() {
       </p>
       <p>
         <Link href="/reliability">Review the release checks</Link> ·{" "}
+        <Link href="/roadmap">Explore the roadmap</Link> ·{" "}
         <a href={guide}>Read the full development guide</a> ·{" "}
         <Link href="/about#support">Get help</Link>
       </p>

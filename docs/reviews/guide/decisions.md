@@ -24,3 +24,12 @@
 | Use three expandable, fictional scenarios with fixed choices and live results. | Ask for a real file, or extend the main guide with static explanations. | Readers can safely compare consequences without sharing recovery details. The examples teach behavior and cannot check a live vault. |
 | Keep direct links to other versions and focus the selected steps even on a repeated fragment. | Render all versions at once or force a page reload. | Search stays usable, scenario inputs survive navigation and the links still open static tasks with scripts disabled. |
 | Verify cross-version links by following them from the default version in Chromium. | Require all inactive task IDs to remain mounted or ignore missing fragments. | A snapshot cannot tell whether selecting the link mounts its intended task. Check the selected version, task, focus and visible title. |
+
+## Roadmap
+
+| Decision | Alternative | Reason |
+| --- | --- | --- |
+| Separate the development build’s OpenPGP tools from planned inbox improvements. | Promise an encrypted Gmail account or automatic integration. | Only text written privately and encrypted before transfer stays out of the mail composer. Headers, ordinary drafts and separate attachments remain visible. |
+| Default to 2 of 3, with both numbers editable. | Fix recovery at 2 of 3 or allow one share to recover. | Two holders can recover after losing one share. A higher threshold can reduce reliance on any particular pair, while requiring every holder leaves no tolerance for loss. The example range of two through seven is a page design choice, not an extension limit. |
+| Illustrate interpolation with smooth curves and simulated points. | Generate actual key material or plot finite-field values alone. | Seeing several possible intercepts collapse to one makes the threshold visible without collecting any secrets. The example explains the difference from actual finite-field sharing and links to the original paper. |
+| Show replacement limits alongside setup and rehearsal. | Present a new set as revoking the old set. | Enough existing shares still work together. A recovery exercise must also account for where encrypted records and independent access will come from. |

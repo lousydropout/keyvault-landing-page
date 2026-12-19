@@ -29,6 +29,82 @@ async function open(width, javaScriptEnabled = true, fragment = "") {
   await page.goto("http://localhost/guide" + fragment);
   return page;
 }
+async function checkRoadmap(p) {
+  for (const task of ["H01", "H04"]) {
+    await p.goto("http://localhost/roadmap");
+    await p.locator('a[href="/guide#preview-' + task + '"]').click();
+    await p.locator("a[aria-current=step]#preview-" + task).waitFor();
+    assert.equal(await p.getByLabel("My version").inputValue(), "preview");
+  }
+  await p.goto("http://localhost/roadmap");
+  await p.getByLabel("In a Gmail draft first").check();
+  assert.match(
+    await p.locator("#messages [role=status]").innerText(),
+    /already be saved/,
+  );
+  const total = p.getByLabel("Total shares");
+  const required = p.getByLabel("Shares required");
+  assert.equal(await total.inputValue(), "3");
+  assert.equal(await required.inputValue(), "2");
+  const example = p.locator("#recovery aside").first();
+  const dots = example
+    .getByRole("group", { name: "Available points" })
+    .getByRole("button");
+  const holders = example.getByRole("checkbox");
+  await dots.first().click();
+  assert.equal(await holders.first().isChecked(), false);
+  await holders.first().check();
+  assert.equal(await dots.first().getAttribute("aria-pressed"), "true");
+  for (let n = 2; n <= 7; n++) {
+    await total.selectOption(String(n));
+    for (let k = 2; k <= n; k++) {
+      await required.selectOption(String(k));
+      await example.evaluate(
+        (el, { n, k }) => {
+          const boxes = Array.from(el.querySelectorAll("input"));
+          for (let mask = 0; mask < 2 ** n; mask++) {
+            boxes.forEach((box, i) => {
+              if (box.checked !== Boolean(mask & (1 << i))) box.click();
+            });
+            const count = boxes.filter((b) => b.checked).length;
+            const paths = el.querySelectorAll("svg g[clip-path] path");
+            const points = el.querySelectorAll('svg circle[fill="#fff"]');
+            if (
+              paths.length !== (count >= k ? 1 : 3) ||
+              points.length !== count
+            )
+              throw Error("Incorrect threshold");
+            for (const path of paths) {
+              const samples = path
+                .getAttribute("d")
+                .slice(1)
+                .split("L")
+                .map((pair) => pair.split(" ").map(Number));
+              for (const dot of points) {
+                const x = +dot.getAttribute("cx"),
+                  y = +dot.getAttribute("cy");
+                if (
+                  !samples.some(
+                    ([a, b]) =>
+                      Math.abs(a - x) < 0.01 && Math.abs(b - y) < 0.01,
+                  )
+                )
+                  throw Error("Curve missed share");
+              }
+            }
+          }
+        },
+        { n, k },
+      );
+    }
+  }
+  await total.selectOption("3");
+  assert.equal(await required.inputValue(), "3");
+  await p.getByText("Reset to 2 of 3").click();
+  assert.equal(await required.inputValue(), "2");
+  assert.equal(await example.locator("input:checked").count(), 3);
+}
+
 try {
   const basic = await open(360, false, "#preview-C13");
   await basic.locator("#preview-C13 summary").click();
@@ -342,10 +418,11 @@ try {
     await p.goto("http://localhost/guide#history");
     await history.locator("select").first().selectOption("5");
     assert.equal(await history.locator("select").count(), 2);
+    await checkRoadmap(p);
     console.log(
       width,
       count,
-      "task links, 6 wallet anchors, 4 storage choices, 400 recovery combinations, exposure, conflicts, exports, history, keyboard, deep link and reset passed",
+      "task links, 6 wallet anchors, 4 storage choices, 400 recovery combinations, exposure, conflicts, exports, history, roadmap, keyboard, deep link and reset passed",
     );
     await p.close();
   }

@@ -1,6 +1,6 @@
 .guide {
   max-width: 1020px;
-  margin: 58px auto;
+  margin: var(--page-space) auto 0;
   color: #c9cddd;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -162,9 +162,15 @@
 }
 .lab,
 .manuals {
-  margin-top: 54px;
+  margin-top: var(--section-space);
   border-top: 1px solid var(--line);
-  padding-top: 36px;
+  padding-top: var(--group-space);
+}
+.lab > h2:first-child,
+.manuals > h2:first-child,
+.steps > h2:first-child,
+.steps h3:first-child {
+  margin-top: 0;
 }
 .lab .picker {
   padding-top: 8px;
@@ -185,14 +191,12 @@
   margin-top: 18px;
 }
 .lab summary {
-  margin: 26px 0 10px;
+  margin: 16px 0 8px;
+  padding-block: 8px;
   color: var(--mint);
   cursor: pointer;
 }
 @media (max-width: 760px) {
-  .guide {
-    margin: 34px auto;
-  }
   .workspace {
     display: block;
   }
@@ -207,7 +211,7 @@
     padding-top: 16px;
   }
   .lab .workspace {
-    padding-top: 16px;
+    padding-top: 0;
   }
   .steps li label {
     gap: 10px;
@@ -253,6 +257,9 @@
 }
 .lab .steps p + b {
   margin-top: 18px;
+}
+.lab > details > .workspace {
+  margin-top: 12px;
 }
 .lab > details p {
   margin-top: 12px;

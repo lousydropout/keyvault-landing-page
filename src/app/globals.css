@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  --page-space: 72px;
+  --section-space: 60px;
+  --group-space: 32px;
+  --content-space: 16px;
   --paper: #0a0c13;
   --line: #292b3c;
   --muted: #acb3c9;
@@ -130,7 +134,7 @@ button {
   grid-template-columns: 1.13fr 1fr;
   align-items: center;
   gap: 4%;
-  padding: 66px 0 72px;
+  padding: var(--page-space) 0;
 }
 .eyebrow {
   color: var(--mint);
@@ -192,8 +196,15 @@ button {
   background: #d4c9ff;
 }
 .fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
   font-size: 13px;
   color: var(--muted);
+}
+.fine > a:first-child {
+  flex-basis: 100%;
 }
 .fine a {
   color: var(--iris);
@@ -348,12 +359,12 @@ button {
 }
 .steps {
   border-top: 1px solid var(--line);
-  padding: 60px 0;
+  padding: var(--section-space) 0;
 }
 .steps h2 {
   font-size: clamp(32px, 4vw, 44px);
   line-height: 1.15;
-  margin: 14px 0 40px;
+  margin: 14px 0 var(--group-space);
   letter-spacing: -0.05em;
 }
 .columns {
@@ -410,7 +421,7 @@ button {
 .foot {
   border-top: 1px solid var(--line);
   padding: 32px 0;
-  margin-top: 72px;
+  margin-top: var(--page-space);
   flex-wrap: wrap;
   font-size: 13px;
   color: var(--muted);
@@ -420,7 +431,7 @@ button {
 }
 .reading {
   max-width: 760px;
-  margin: 70px auto 0;
+  margin: var(--page-space) auto 0;
   color: #c9cddd;
   font-size: 17px;
   line-height: 1.75;
@@ -440,13 +451,34 @@ button {
   color: white;
   letter-spacing: -0.04em;
   font-weight: 630;
-  margin: 40px 0 14px;
-  padding-top: 32px;
+  margin: 40px 0 var(--content-space);
+  padding-top: var(--group-space);
   border-top: 1px solid var(--line);
 }
 .reading p,
 .reading li {
-  margin-bottom: 14px;
+  margin-bottom: var(--content-space);
+}
+.reading > h3,
+.reading > section > h3 {
+  margin: 28px 0 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.reading :is(nav, aside, details) + p {
+  margin-top: 24px;
+}
+.reading aside > strong:first-child + p {
+  margin-top: 8px;
+}
+.reading > p:last-child,
+.reading > section:last-child > p:last-child,
+.reading aside > p:last-child,
+.reading aside [role="status"] > p:last-child {
+  margin-bottom: 0;
+}
+.reading details > img:last-child {
+  margin-bottom: 20px;
 }
 .reading ol,
 .reading ul {
@@ -489,7 +521,7 @@ button {
   gap: 10px 22px;
   flex-wrap: wrap;
   font-size: 15px;
-  margin: 26px 0 0;
+  margin: 24px 0 0;
 }
 .reading summary {
   cursor: pointer;
@@ -562,10 +594,17 @@ button {
   }
 }
 @media (max-width: 820px) {
+  :root {
+    --page-space: 44px;
+    --section-space: 44px;
+    --group-space: 24px;
+  }
+  .reading h2 {
+    margin-top: 32px;
+  }
   .hero {
     grid-template-columns: 1fr;
     gap: 36px;
-    padding: 56px 0;
     max-width: 570px;
     margin: auto;
   }
@@ -600,19 +639,12 @@ button {
   }
   .foot {
     gap: 16px;
-    margin-top: 44px;
   }
   .foot span {
     width: 100%;
   }
-  .reading {
-    margin-top: 44px;
-  }
 }
 @media (max-width: 480px) {
-  .hero {
-    padding-top: 40px;
-  }
   .actions .textlink {
     min-height: 38px;
   }
@@ -626,14 +658,15 @@ button {
   .primary {
     width: 100%;
   }
-  .textlink {
-    margin: auto;
-  }
-  .fine a {
-    display: block;
-    margin-top: 4px;
+  .actions .textlink,
+  .fine + .textlink {
+    justify-content: center;
+    margin-inline: auto;
   }
   .fine {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     text-align: center;
     font-size: 12px;
   }
@@ -662,9 +695,6 @@ button {
   }
   .note {
     font-size: 11px;
-  }
-  .steps {
-    padding: 42px 0;
   }
   .foot {
     gap: 14px;
@@ -738,6 +768,16 @@ button {
 .steps.papers {
   border-top: 0;
   padding-bottom: 0;
+}
+.papers h2 {
+  margin-bottom: var(--content-space);
+}
+.papers > .textlink {
+  width: fit-content;
+  margin-bottom: var(--group-space);
+}
+.papers > .textlink svg {
+  flex-shrink: 0;
 }
 .paper-links {
   display: flex;

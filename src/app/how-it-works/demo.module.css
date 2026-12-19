@@ -1,6 +1,9 @@
 .tour {
   max-width: 1000px;
-  margin: 66px auto 0;
+  margin: var(--page-space) auto 0;
+}
+.tour > section {
+  margin-top: var(--group-space);
 }
 .tour h1 {
   font-size: clamp(38px, 4.6vw, 62px);
@@ -20,7 +23,7 @@
   max-width: 760px;
 }
 .demo {
-  margin-top: 38px;
+  margin-top: var(--group-space);
   border: 1px solid #44445e;
   background:
     radial-gradient(ellipse at 80% 60%, #31285369, transparent 63%), #121420;
@@ -231,14 +234,10 @@
 }
 @media (max-width: 780px) {
   .tour {
-    margin: 36px auto 0;
     max-width: 560px;
   }
   .lead {
     font-size: 16px;
-  }
-  .demo {
-    margin-top: 22px;
   }
   .grid {
     display: flex;

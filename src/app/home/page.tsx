@@ -93,10 +93,10 @@ export default function Home() {
             <Link href="/next-release">
               0.7.0 preview (unreleased) · S3 backups and recovery
             </Link>
-            <br />
             <Link href="/guide">Find step-by-step instructions</Link>
-            {" · "}Already on 0.2.0?{" "}
-            <Link href="/docs">Read the wallet guide</Link>
+            <span>
+              Already on 0.2.0? <Link href="/docs">Read the wallet guide</Link>
+            </span>
           </p>
           <a className="textlink mt-5 text-[var(--iris)]" href="#design">
             Explore the math and design <ArrowRight size={16} />

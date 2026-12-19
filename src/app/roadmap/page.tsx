@@ -57,9 +57,7 @@ export default function Roadmap() {
           Gmail remain outside this protection. Anyone with access to either
           unlocked device may see the message.
         </p>
-        <h3 className="text-white font-semibold mt-7">
-          How a conversation would work
-        </h3>
+        <h3>How a conversation would work</h3>
         <ol>
           <li>
             <strong>Exchange public keys.</strong> Share a public key directly
@@ -118,9 +116,7 @@ export default function Roadmap() {
           together still cannot recover your key.
         </p>
         <Shares />
-        <h3 className="text-white font-semibold mt-7">
-          From setup to a new computer
-        </h3>
+        <h3>From setup to a new computer</h3>
         <ol>
           <li>
             <strong>Choose independent holders.</strong> Use physical copies,
@@ -224,9 +220,7 @@ export default function Roadmap() {
           our site went offline.
         </p>
         <ContractDemo />
-        <h3 className="mt-7 font-semibold text-white">
-          What can a stranger learn?
-        </h3>
+        <h3>What can a stranger learn?</h3>
         <ul>
           <li>
             <strong>Public transactions.</strong> An observer can link a sending
@@ -256,7 +250,7 @@ export default function Roadmap() {
             vault key may read old copies too.
           </li>
         </ul>
-        <h3 id="wallet-security" className="mt-7 font-semibold text-white">
+        <h3 id="wallet-security">
           Would a breakthrough in wallet signatures expose my passwords?
         </h3>
         <p>
@@ -264,14 +258,15 @@ export default function Roadmap() {
             Forging a wallet signature alone would not unlock your vault.
           </strong>{" "}
           Keyvault protects your credentials using AES-256-GCM, one of the
-          strongest and most widely trusted encryption standards available today.
-          Your credentials are encrypted locally using a randomly generated
-          256-bit key, independently of your wallet and storage provider.
+          strongest and most widely trusted encryption standards available
+          today. Your credentials are encrypted locally using a randomly
+          generated 256-bit key, independently of your wallet and storage
+          provider.
         </p>
         <p>
           Your wallet signs the transaction that carries the encrypted entries.
-          Neither the signing page nor the contract needs the vault key.
-          Recent AI research into public-key cryptography has prompted{" "}
+          Neither the signing page nor the contract needs the vault key. Recent
+          AI research into public-key cryptography has prompted{" "}
           <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">
             updated guidance from NIST
           </a>

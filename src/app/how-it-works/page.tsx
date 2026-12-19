@@ -25,17 +25,15 @@ export default function HowItWorks() {
         required.
       </p>
       <VaultDemo />
-      <div className="reading">
-        <Link href="/guide#recovery">
-          Try losing a key, a browser or access to storage →
-        </Link>
-        <p>
+      <section className="reading">
+        <nav aria-label="Try more examples">
+          <Link href="/guide#recovery">
+            Try losing a key, a browser or access to storage →
+          </Link>
           <Link href="/guide#scenarios">
             Explore storage risks, conflicting edits and exports →
           </Link>
-        </p>
-      </div>
-      <section className="reading">
+        </nav>
         <h2>What would I need on a new computer?</h2>
         <p>
           Keep the original <strong>vault key file</strong> and access to a

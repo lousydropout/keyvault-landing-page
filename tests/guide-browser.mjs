@@ -30,6 +30,24 @@ async function open(width, javaScriptEnabled = true, fragment = "") {
   await page.goto("http://localhost/guide" + fragment);
   return page;
 }
+async function checkSpacing(p, width) {
+  const pageGap = width <= 820 ? 44 : 72;
+  const groupGap = width <= 820 ? 24 : 32;
+  const gap = async (a, b) => {
+    const first = await p.locator(a).boundingBox();
+    const second = await p.locator(b).boundingBox();
+    return Math.round(second.y - first.y - first.height);
+  };
+  assert.equal(await gap("header", "article > .eyebrow"), pageGap);
+  assert.equal(await gap("article > section:last-child", "footer"), pageGap);
+  await p.goto("http://localhost/home");
+  await p.evaluate(() => document.fonts.ready);
+  assert.equal(await gap("#papers h2", "#papers > .textlink"), 16);
+  assert.equal(await gap("#papers > .textlink", "#papers .columns"), groupGap);
+  await p.goto("http://localhost/next-release");
+  assert.equal(await gap("article nav", "article nav + p"), 24);
+  assert.equal(await gap("article details", "article details + p"), 24);
+}
 async function checkNavigation(p, mobile) {
   const nav = p.locator("#navigation");
   const toggle = p.getByLabel("Toggle menu");
@@ -188,6 +206,13 @@ async function checkRoadmap(p) {
 }
 
 try {
+  for (const width of [320, 360, 768, 820, 821, 1280, 1440]) {
+    const page = await open(width);
+    await page.getByLabel("My version").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await checkSpacing(page, width);
+    await page.close();
+  }
   const basic = await open(360, false, "#preview-C13");
   await basic.locator("#preview-C13 summary").click();
   assert.equal(await basic.locator("#preview-C13 li:visible").count(), 3);

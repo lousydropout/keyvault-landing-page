@@ -10,6 +10,7 @@ const problems = [];
 async function open(width, javaScriptEnabled = true, fragment = "") {
   const page = await browser.newPage({
     viewport: { width, height: 850 },
+    hasTouch: width <= 360,
     javaScriptEnabled,
   });
   page.setDefaultTimeout(3500);
@@ -28,6 +29,40 @@ async function open(width, javaScriptEnabled = true, fragment = "") {
   });
   await page.goto("http://localhost/guide" + fragment);
   return page;
+}
+async function checkNavigation(p, mobile) {
+  const nav = p.locator("#navigation");
+  const toggle = p.getByLabel("Toggle menu");
+  const design = nav.locator("summary", { hasText: "Under the hood" });
+  const resources = nav.locator("summary", { hasText: "Resources" });
+  const activate = (locator) => (mobile ? locator.tap() : locator.click());
+  if (mobile) await activate(toggle);
+  await activate(design);
+  assert.equal(await nav.locator("details[open] a").count(), 6);
+  await activate(resources);
+  await nav.locator('a[href="/guide"]').waitFor();
+  assert.equal(await nav.locator("details[open] a").count(), 5);
+  await resources.press("Tab");
+  assert.equal(
+    await p.evaluate(() => document.activeElement.getAttribute("href")),
+    "/guide",
+  );
+  await p.keyboard.press("Escape");
+  assert.equal(await nav.locator("details[open]").count(), 0);
+  assert.equal(
+    await resources.evaluate((el) => el === document.activeElement),
+    true,
+  );
+  if (mobile) {
+    await p.keyboard.press("Escape");
+    assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+    await toggle.tap();
+  }
+  await design.press("Enter");
+  await nav.locator('a[href="/how-it-works"]').waitFor();
+  await p.mouse.click(2, 825);
+  assert.equal(await nav.locator("details[open]").count(), 0);
+  if (mobile) assert.equal(await toggle.getAttribute("aria-expanded"), "false");
 }
 async function checkRoadmap(p) {
   for (const task of ["H01", "H04", "G05"]) {
@@ -167,6 +202,7 @@ try {
     const p = await open(width);
     const v = p.getByLabel("My version");
     await v.waitFor();
+    await checkNavigation(p, width === 360);
     const title = p.locator("article div[tabindex] h2");
     const box = p.locator("ol input");
     const links = p.locator('nav[aria-label="Tasks"] a');

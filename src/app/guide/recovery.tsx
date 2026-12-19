@@ -83,7 +83,7 @@ function plan(a: Answer, source: string) {
     s3 ? "Try restoring from S3" : "Try restoring from GitHub",
     "Test in a fresh browser profile while keeping your originals. " +
       (newer
-        ? "A checkpoint helps detect a rollback to before that revision. It cannot prove there were no later edits."
+        ? "A checkpoint warns you if storage returns a copy older than the one you verified. It cannot tell you whether later edits are missing."
         : "Compare recent entries with your last known changes.") +
       " Check the newest records before relying on the copy.",
     s3 ? "preview-C13" : newer ? "preview-C12" : "store-S05",
@@ -96,7 +96,7 @@ export default function Recovery() {
   return (
     <div className={styles.workspace}>
       <fieldset className={styles.picker}>
-        <legend>What survived?</legend>
+        <legend>What do you still have?</legend>
         <select
           aria-label="Example storage"
           value={source}
@@ -153,6 +153,20 @@ export default function Recovery() {
           <p>{why}</p>
           {link && <a href={"#" + link}>Open the matching walkthrough ↑</a>}
         </div>
+        <details>
+          <summary>What do these files do?</summary>
+          <p>
+            The vault key opens your encrypted logins. A recovery code only
+            resets a passphrase in a browser that still has its local vault.
+          </p>
+          {source !== "github" && (
+            <p>
+              The primary is where devices exchange changes. A connections file
+              saves access details. A checkpoint records the last version you
+              verified. Neither contains your logins.
+            </p>
+          )}
+        </details>
         <details>
           <summary>Why keep the files separate?</summary>
           <p>

@@ -146,6 +146,11 @@ async function checkRoadmap(p) {
   assert.equal(await total.inputValue(), "3");
   assert.equal(await required.inputValue(), "2");
   const example = p.locator("#recovery aside").first();
+  const left = await required.boundingBox();
+  const right = await total.boundingBox();
+  const of = await example.getByText("of", { exact: true }).boundingBox();
+  assert.ok(left.x + left.width <= of.x && of.x + of.width <= right.x);
+  assert.equal(left.y, right.y);
   const dots = example
     .getByRole("group", { name: "Available points" })
     .getByRole("button");
@@ -292,6 +297,7 @@ try {
     const search = p.getByLabel("Find a task");
     await search.fill("nonsense-query");
     assert.equal(await links.count(), 0);
+    assert.match(await title.innerText(), /No matching instructions/);
     await search.fill("alias");
     await search.press("Tab");
     await p.keyboard.press("Tab");
@@ -300,13 +306,13 @@ try {
     await v.selectOption("legacy");
     assert.equal(
       await p
-        .getByRole("navigation", { name: "Wallet guide" })
+        .getByRole("navigation", { name: "Extension 0.2.0 guide" })
         .locator("a")
         .count(),
       6,
     );
     for (const href of await p
-      .getByRole("navigation", { name: "Wallet guide" })
+      .getByRole("navigation", { name: "Extension 0.2.0 guide" })
       .locator("a")
       .evaluateAll((items) => items.map((item) => item.getAttribute("href")))) {
       const [page, anchor] = href.split("#");
@@ -463,7 +469,31 @@ try {
     await exposure.getByLabel("Unlocked").check();
     assert.match(await exposure.locator("h3").innerText(), /open vault/);
     const outcome = changes.locator("h3");
-    assert.match(await outcome.innerText(), /Review both/);
+    assert.match(await outcome.innerText(), /choose which version/);
+    const decision = changes.getByRole("status");
+    for (const first of ["B", "A"]) {
+      await changes.getByLabel("First to sync").selectOption(first);
+      for (const deletion of [false, true]) {
+        await changes.getByLabel("Browser A").selectOption(String(deletion));
+        assert.match(await decision.innerText(), /try both/);
+        for (const local of [true, false]) {
+          await changes
+            .getByLabel(local ? "Keep this device" : "Keep GitHub version")
+            .check();
+          const keepA = (first === "B") === local;
+          assert.match(
+            await decision.innerText(),
+            deletion
+              ? keepA
+                ? /login is deleted/
+                : /login survives/
+              : keepA
+                ? /new password survives/
+                : /old password/,
+          );
+        }
+      }
+    }
     async function openFromStore(panel, id) {
       await v.selectOption("store");
       await panel.locator("a").click();
@@ -539,7 +569,7 @@ try {
     console.log(
       width,
       count,
-      "task links, 6 wallet anchors, 4 storage choices, 400 recovery combinations, exposure, conflicts, exports, history, roadmap, keyboard, deep link and reset passed",
+      "task links, 6 legacy extension anchors, 4 storage choices, 400 recovery combinations, exposure, conflicts, exports, history, roadmap, keyboard, deep link and reset passed",
     );
     await p.close();
   }

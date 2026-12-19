@@ -19,7 +19,7 @@ export const metadata = {
 export default function PreviewGuide() {
   return (
     <article className="reading">
-      <p className="eyebrow">Setup guide · 0.5.0</p>
+      <p className="eyebrow">Chromium extension · 0.5.0</p>
       <h1>Set up a vault with GitHub</h1>
       <p className="lead">
         Keyvault lets you keep an encrypted vault in your own private
@@ -29,7 +29,7 @@ export default function PreviewGuide() {
       <aside>
         <strong>Already have Keyvault?</strong> Check the version beside the
         logo. If it says 0.2.0, start with the{" "}
-        <Link href="/docs">wallet guide</Link>. Before upgrading,{" "}
+        <Link href="/docs">0.2.0 extension guide</Link>. Before upgrading,{" "}
         <Link href="/docs#files">
           save your encryption key and an encrypted export
         </Link>

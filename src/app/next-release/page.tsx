@@ -11,7 +11,7 @@ export const metadata = {
 export default function NextRelease() {
   return (
     <article className="reading">
-      <p className="eyebrow">0.7.0 preview · Unreleased</p>
+      <p className="eyebrow">Chromium extension · 0.7.0 preview · Unreleased</p>
       <h1>How will you recover your vault?</h1>
       <p className="lead">
         Keep GitHub as your primary vault and add S3 backups, or choose
@@ -20,19 +20,19 @@ export default function NextRelease() {
       </p>
       <aside>
         Check the version beside the Keyvault logo. For earlier builds, use the{" "}
-        <Link href="/preview">0.5.0 GitHub guide</Link> or the{" "}
-        <Link href="/docs">0.2.0 wallet guide</Link>. The 0.5.0 ZIP does not
-        include these new recovery options.
+        <Link href="/preview">0.5.0 guide</Link> or the{" "}
+        <Link href="/docs">0.2.0 guide</Link>. The 0.5.0 ZIP does not include
+        these new recovery options.
       </aside>
       <aside>
         <strong>Before trying 0.7.0 with GitHub</strong>
         <p>
           The first connected sync can upgrade the repository automatically,
-          even without edits or after restore. Keyvault 0.5.0 cannot use the upgraded history. Practise with
-          a disposable repository. Before upgrading a real vault, sync all
-          devices and save the vault key and encrypted login JSON separately.
-          Keep provider access outside the vault. Update every browser using
-          that repository before unlocking.
+          even without edits or after restore. Keyvault 0.5.0 cannot use the
+          upgraded history. Practise with a disposable repository. Before
+          upgrading a real vault, sync all devices and save the vault key and
+          encrypted login JSON separately. Keep provider access outside the
+          vault. Update every browser using that repository before unlocking.
         </p>
         <Link href="/guide#history">Explore the new file layout</Link>
       </aside>
@@ -111,11 +111,11 @@ export default function NextRelease() {
       <p>
         Keep your original profile intact. A recovery code resets a passphrase
         only while the original profile still holds its local vault. It cannot
-        restore a fresh profile. Complete local protection in the new
-        profile, then choose the route that fits the files you have. Before
-        syncing an existing GitHub vault, update every browser and save separate
-        key and encrypted login backups. Even after restore, the first sync
-        upgrades history beyond what 0.5.0 can read.
+        restore a fresh profile. Complete local protection in the new profile,
+        then choose the route that fits the files you have. Before syncing an
+        existing GitHub vault, update every browser and save separate key and
+        encrypted login backups. Even after restore, the first sync upgrades
+        history beyond what 0.5.0 can read.
       </p>
       <ul>
         <li>

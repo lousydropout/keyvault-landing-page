@@ -49,3 +49,18 @@ test("walkthroughs are readable in the static export and each link has a single 
   }
   assert.doesNotMatch(html, /Google Drive|native helper|\bCLI\b/i);
 });
+
+test("the three Chromium extension versions are grouped separately from mobile", () => {
+  const html = read("out/guide.html");
+  const manuals = html.match(
+    /<nav aria-label="Chromium extension guides">([\s\S]*?)<\/nav>/,
+  )?.[1];
+  assert.ok(manuals);
+  assert.match(manuals, /href="\/preview">Version 0\.5\.0/);
+  assert.match(manuals, /href="\/docs">Version 0\.2\.0/);
+  assert.match(
+    manuals,
+    /href="\/next-release">Version 0\.7\.0 · Unreleased preview/,
+  );
+  assert.doesNotMatch(manuals, /mobile|desktop|wallet/i);
+});

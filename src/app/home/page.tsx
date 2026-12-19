@@ -95,7 +95,8 @@ export default function Home() {
             </Link>
             <Link href="/guide">Find step-by-step instructions</Link>
             <span>
-              Already on 0.2.0? <Link href="/docs">Read the wallet guide</Link>
+              Already on 0.2.0?{" "}
+              <Link href="/docs">Read the extension guide</Link>
             </span>
           </p>
           <a className="textlink mt-5 text-[var(--iris)]" href="#design">

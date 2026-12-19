@@ -75,7 +75,22 @@ export function Shares() {
           Start with 2 of 3 or change both numbers. This simulator uses up to
           seven fictional holders and creates no real shares.
         </p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 sm:gap-4">
+          <label>
+            Shares required
+            <select
+              className="block w-full rounded-lg bg-[var(--paper)] p-2 border border-[#8888a7]"
+              value={required}
+              onChange={(e) => setRequired(Number(e.target.value))}
+            >
+              {holders.slice(1, total).map((_, i) => (
+                <option key={i} value={i + 2}>
+                  {i + 2}
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="pb-2">of</span>
           <label>
             Total shares
             <select
@@ -89,20 +104,6 @@ export function Shares() {
               }}
             >
               {holders.slice(1).map((_, i) => (
-                <option key={i} value={i + 2}>
-                  {i + 2}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Shares required
-            <select
-              className="block w-full rounded-lg bg-[var(--paper)] p-2 border border-[#8888a7]"
-              value={required}
-              onChange={(e) => setRequired(Number(e.target.value))}
-            >
-              {holders.slice(1, total).map((_, i) => (
                 <option key={i} value={i + 2}>
                   {i + 2}
                 </option>

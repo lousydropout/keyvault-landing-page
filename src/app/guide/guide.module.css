@@ -125,6 +125,7 @@
   margin-bottom: 6px;
   font-size: 14px;
 }
+.guide input[type="radio"],
 .guide input[type="checkbox"] {
   margin-top: 3px;
   accent-color: var(--mint);
@@ -141,6 +142,16 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 14px;
+}
+.manuals nav {
+  justify-content: flex-start;
+  gap: 12px 28px;
+  margin-top: 16px;
+}
+.manuals nav + nav {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
 }
 .progress {
   margin: 18px 0;
@@ -175,6 +186,10 @@
 .lab .picker {
   padding-top: 8px;
   margin-top: 20px;
+}
+.lab .steps fieldset {
+  margin-top: var(--content-space);
+  min-width: 0;
 }
 .lab legend {
   color: var(--mint);

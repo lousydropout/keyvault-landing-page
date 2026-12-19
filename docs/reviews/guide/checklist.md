@@ -85,3 +85,12 @@ The local static build passed with the existing Browserslist data warning. Four 
 - [x] Compare the reference Solidity contract, browser message format, network address lookup and publication receipt checks. Distinguish current behavior from proposed features.
 - [x] Demonstrate visible metadata, entry count, encrypted data, deletion limits and exposure of reverted input with synthetic values.
 - [x] Verify both networks, both destinations and 14 publication paths per browser width at 360 and 1440 pixels. Check the direct guide link and the public view for unintended sample plaintext. Static build and four static tests passed. The roadmap had no automated axe findings at either width. Checked the failed transaction layout at five widths. No wallet connection, live transaction or contract deployment.
+
+## First-time reader review
+
+- [x] Group extension guides by version and separate the mobile app. [Narrow layout](manuals-new-360.png)
+- [x] Start the preview with installation, explain the main storage location and checkpoint, and hide unrelated instructions when search returns nothing.
+- [x] Give visitors a concrete recovery exercise. Explain why an older copy may show a deleted login and which files they need to keep.
+- [x] Order exposure choices from encrypted records to an unlocked session. Show the difference between an encrypted connections file and a downloaded key.
+- [x] Let readers try both GitHub conflict decisions for either sync order and compare password edits with deletions. Keep timestamp controls specific to the wallet example. [Interactive example](conflict-new-1440.png)
+- [x] Show required shares first and align the selectors with “of” on one row. [320 px](shares-320.png) · [1440 px](shares-1440.png)

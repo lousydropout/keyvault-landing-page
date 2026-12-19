@@ -15,7 +15,7 @@ const videos = [
 export default function Guide() {
   return (
     <article className="reading">
-      <p className="eyebrow">Wallet guide · 0.2.0</p>
+      <p className="eyebrow">Chromium extension · 0.2.0</p>
       <h1>Set up Keyvault</h1>
       <p className="lead">
         You’ll need Chrome or Brave on a computer and a public wallet address.

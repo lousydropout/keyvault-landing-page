@@ -7,14 +7,14 @@ import styles from "./guide.module.css";
 import { guide, releaseGuide, repo } from "@/components/links";
 
 const versions = {
-  store: { name: "0.5.0 · Chrome & Brave", manual: releaseGuide, first: "A01" },
-  preview: { name: "0.7.0 · Unreleased preview", manual: guide, first: "B05" },
+  store: { name: "Extension · 0.5.0", manual: releaseGuide, first: "A01" },
+  preview: { name: "Extension · 0.7.0 preview", manual: guide, first: "A01" },
   mobile: {
-    name: "Mobile · Preview",
+    name: "Mobile app · Preview",
     manual: repo + "/blob/main/mobile/docs/user-guide.md",
     first: "M01",
   },
-  legacy: { name: "0.2.0 · Wallet", manual: "/docs", first: "install" },
+  legacy: { name: "Extension · 0.2.0", manual: "/docs", first: "install" },
 };
 type Version = keyof typeof versions;
 type Task = (typeof tasks)[number];
@@ -48,10 +48,10 @@ function UpgradeNotice({ task, version }: { task: Task; version: Version }) {
   return (
     <p>
       <strong>Using an existing GitHub vault?</strong> The first 0.7.0 sync can
-      upgrade its history automatically, even without edits or after restore. 0.5.0 cannot read
-      the upgraded history. Sync every browser first, save the vault key and
-      encrypted JSON separately, then update all browsers before syncing again.
-      Practice with a disposable repository.
+      upgrade its history automatically, even without edits or after restore.
+      0.5.0 cannot read the upgraded history. Sync every browser first, save the
+      vault key and encrypted JSON separately, then update all browsers before
+      syncing again. Practice with a disposable repository.
     </p>
   );
 }
@@ -115,13 +115,14 @@ export default function Walkthrough() {
   const [query, setQuery] = useState("");
   const target = useRef<HTMLDivElement>(null);
   const options = available(version);
-  const task = options.find((t) => t.ids[0] === current);
+
   const words = query.trim().toLowerCase().split(/\s+/);
   const matches = options.filter((t) =>
     words.every((w) =>
       [t.title, ...t.steps].join(" ").toLowerCase().includes(w),
     ),
   );
+  const task = matches.find((t) => t.ids[0] === current) ?? matches[0];
   function showSteps() {
     requestAnimationFrame(() => {
       const node = target.current;
@@ -243,7 +244,7 @@ export default function Walkthrough() {
           </select>
         </label>
         {version === "legacy" ? (
-          <nav aria-label="Wallet guide">
+          <nav aria-label="Extension 0.2.0 guide">
             {legacy.map(([id, name, anchor]) => (
               <Link key={id} href={"/docs#" + anchor}>
                 {name} <ArrowRight size={16} />
@@ -298,19 +299,26 @@ export default function Walkthrough() {
             </nav>
             {!matches.length && (
               <p>
-                Try another term or check your version. S3 is in the unreleased
-                0.7.0 preview.
+                No matching task for this version. Try a shorter search or check
+                the version beside the Keyvault logo.
               </p>
             )}
           </>
         )}
       </div>
       <div ref={target} tabIndex={-1} className={styles.detail}>
-        {task ? (
+        {version !== "legacy" && !matches.length ? (
+          <div className={styles.steps}>
+            <h2>No matching instructions</h2>
+            <button onClick={() => setQuery("")}>
+              Show all tasks for this version
+            </button>
+          </div>
+        ) : task ? (
           <Steps task={task} version={version} key={version + task.ids[0]} />
         ) : (
           <div className={styles.steps}>
-            <h2>Using the original wallet extension?</h2>
+            <h2>Using Keyvault 0.2.0?</h2>
             <p>
               Before upgrading, keep the existing installation and save both the
               encryption key and an encrypted export. A public wallet address

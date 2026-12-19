@@ -73,7 +73,7 @@ function Exports() {
       </label>
       <div className={styles.steps} role="status" aria-atomic="true">
         <h3>{title}</h3>
-        <b>What travels</b>
+        <b>What the file contains</b>
         <p>{inside}</p>
         <b>What to watch for</b>
         <p>{limits}</p>
@@ -178,6 +178,63 @@ function Exposure() {
     </div>
   );
 }
+function ReviewChoice({ first, remove }: { first: boolean; remove: boolean }) {
+  const [keep, setKeep] = useState("");
+  const local = first ? "B" : "A";
+  const remote = first ? "A" : "B";
+  const action = (browser: string) =>
+    browser === "B"
+      ? "edited the note"
+      : remove
+        ? "deleted the login"
+        : "changed the password";
+  return (
+    <>
+      <h3>You choose which version to keep</h3>
+      <p>
+        Browser {remote} synced first. When browser {local} syncs, Keyvault asks
+        you to review the conflict. Even the newer edit can lose.
+      </p>
+      <fieldset>
+        <legend>Try a choice on browser {local}</legend>
+        {[local, remote].map((browser) => (
+          <label className={styles.choice} key={browser}>
+            <input
+              type="radio"
+              name="conflict-choice"
+              checked={keep === browser}
+              onChange={() => setKeep(browser)}
+            />
+            <span>
+              <strong>
+                {browser === local ? "Keep this device" : "Keep GitHub version"}
+              </strong>
+              {" · "}
+              {browser} {action(browser)}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <p role="status" aria-atomic="true">
+        {!keep
+          ? "Choose either version to preview the result. You can try both."
+          : keep === "B"
+            ? remove
+              ? "The login survives with B’s updated note. A’s deletion is discarded."
+              : "B’s updated note survives with the old password. A’s new password is lost from the vault."
+            : remove
+              ? "The login is deleted, including B’s updated note."
+              : "A’s new password survives with the original note. B’s note edit is lost."}
+      </p>
+      <p>
+        In Keyvault, open <strong>Needs review</strong> on browser {local}.
+        Check for lost sign-in methods before choosing{" "}
+        <strong>Resolve and sync</strong>.
+      </p>
+    </>
+  );
+}
+
 function Changes() {
   const [chain, setChain] = useState(false);
   const [remove, setRemove] = useState(true);
@@ -188,7 +245,7 @@ function Changes() {
   return (
     <div className={styles.workspace}>
       <fieldset className={styles.picker}>
-        <legend>Two offline browsers</legend>
+        <legend>Try different changes</legend>
         <label>
           Storage
           <select
@@ -209,14 +266,16 @@ function Changes() {
             <option value="false">Changes its password</option>
           </select>
         </label>
-        <label>
-          Browser B edits its note
-          <select value={time} onChange={(e) => setTime(e.target.value)}>
-            <option value="later">Later than A</option>
-            <option value="earlier">Earlier than A</option>
-            <option value="tie">Same timestamp</option>
-          </select>
-        </label>
+        {chain && (
+          <label>
+            Browser B edits its note
+            <select value={time} onChange={(e) => setTime(e.target.value)}>
+              <option value="later">Later than A</option>
+              <option value="earlier">Earlier than A</option>
+              <option value="tie">Same timestamp</option>
+            </select>
+          </label>
+        )}
         <label>
           First to sync
           <select
@@ -238,51 +297,53 @@ function Changes() {
           </label>
         )}
       </fieldset>
-      <div className={styles.steps} role="status" aria-atomic="true">
-        <h3>
-          {!chain
-            ? "Review both versions"
-            : blocked
-              ? "Second batch still pending"
-              : bWins
-                ? remove
-                  ? first
-                    ? "The login returns"
-                    : "The edit survives deletion"
-                  : "B’s version wins"
-                : remove
-                  ? "The login stays deleted"
-                  : "A’s version wins"}
-        </h3>
-        <p>
-          {first ? "A" : "B"} synced first.{" "}
-          {!chain
-            ? "On " +
-              (first ? "B" : "A") +
-              ", open Needs review. Keep this device chooses " +
-              (first ? "B" : "A") +
-              ". Keep GitHub version chooses " +
-              (first ? "A" : "B") +
-              ". " +
-              (remove
-                ? "Choosing A deletes the login. Choosing B retains it."
-                : "Choose the whole login carefully. B’s note comes with the old password.") +
-              " Select Resolve and sync, then verify unrelated changes on both browsers."
-            : blocked
-              ? "Only the first batch reached the chain. Preserve the other browser’s pending edits, including unrelated changes. Refresh, reconcile and retry before relying on them."
-              : "Both writes succeeded. The latest timestamp wins for the entire login. A tie goes to the later chain entry. " +
-                (bWins
-                  ? "B’s note and original password survive."
-                  : "B’s note is lost.") +
-                " Accepted changes to other logins still count."}
-        </p>
-        {!chain && (
-          <p>
-            Even a later edit can need review. Check whether your choice removes
-            a passkey or replaces an authenticator. For the same login and
-            unchanged HOTP settings, either version keeps the highest verified
-            next counter.
-          </p>
+      <div className={styles.steps}>
+        {!chain ? (
+          <ReviewChoice
+            key={String(first) + String(remove)}
+            first={first}
+            remove={remove}
+          />
+        ) : (
+          <div role="status" aria-atomic="true">
+            <h3>
+              {blocked
+                ? "Second batch still pending"
+                : bWins
+                  ? remove
+                    ? first
+                      ? "The login returns"
+                      : "The edit survives deletion"
+                    : "B’s version wins"
+                  : remove
+                    ? "The login stays deleted"
+                    : "A’s version wins"}
+            </h3>
+            {blocked ? (
+              <p>
+                Only browser {first ? "A" : "B"} published its changes.
+                Everything in the rejected batch is still pending, including
+                unrelated logins. Refresh from the chain, review and retry.
+              </p>
+            ) : (
+              <>
+                <p>
+                  Both updates reached the chain.{" "}
+                  {time === "tie"
+                    ? "The timestamps match, so the second entry wins."
+                    : "The newer edit wins, even if it was published first."}
+                </p>
+                <p>
+                  {bWins
+                    ? "B’s version keeps the updated note and the original password."
+                    : remove
+                      ? "A’s deletion removes the login and B’s updated note."
+                      : "A’s version keeps the new password and loses B’s note edit."}{" "}
+                  Changes to other logins in both batches still apply.
+                </p>
+              </>
+            )}
+          </div>
         )}
         <a href={chain ? "#preview-G07" : "#preview-B10"}>
           Review sync steps ↑
@@ -295,7 +356,7 @@ export default function Scenarios() {
   return (
     <section className={styles.lab} id="scenarios">
       <p className="eyebrow">0.7.0 · Unreleased preview</p>
-      <h2>What happens if…?</h2>
+      <h2>What could go wrong?</h2>
       <p>
         Change a fictional example to see the outcome. No files or account
         details required.
@@ -310,14 +371,30 @@ export default function Scenarios() {
       </noscript>
       <details>
         <summary>Someone gets a copy of my vault</summary>
+        <p>
+          Start with the encrypted records. Add the connections file, then the
+          vault key. Which one lets someone read your logins? Keep the key
+          separate from both files.
+        </p>
         <Exposure />
       </details>
       <details>
         <summary>Two browsers change the same login</summary>
+        <p>
+          You open the same login in two browsers, then go offline. Browser A
+          deletes it or changes its password. Browser B edits only the note.
+          <strong> Keyvault saves the whole login.</strong> A note edit can
+          bring back a deleted login or an old password.
+        </p>
         <Changes />
       </details>
       <details>
         <summary>Compare exports and phone transfers</summary>
+        <p>
+          Moving to a new device? Compare the vault key with encrypted login
+          JSON. The key opens the snapshot. You need both to restore from that
+          file.
+        </p>
         <Exports />
       </details>
     </section>

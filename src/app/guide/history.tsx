@@ -34,12 +34,15 @@ export default function History() {
   return (
     <section className={styles.lab} id="history">
       <p className="eyebrow">0.7.0 preview · GitHub simulation</p>
-      <h2>Why keep five files after deleting a login?</h2>
+      <h2>Why are there still files after I delete a login?</h2>
       <p>
-        Instead of uploading every login after each change, Keyvault records
-        encrypted edits in order. A blockchain can store those edits in a
-        sequence. GitHub uses numbered files and a signed index. Only wallet
-        approval publishes to a chain.
+        Deleting a login removes it from your current vault. Earlier encrypted
+        copies can remain in storage. If you want to stop someone using an old
+        password, change it on the website too.
+      </p>
+      <p>
+        Choose Next change to follow one login through five syncs. Each numbered
+        file records what changed. At the last step, try removing a file.
       </p>
       <div className={styles.workspace}>
         <div className={styles.picker}>
@@ -107,8 +110,9 @@ export default function History() {
           {n === 5 ? (
             <>
               <p>
-                The deletion hides the login in your vault. Earlier encrypted
-                versions can remain in history.
+                {fault === "older"
+                  ? "This copy ends before the deletion. Restoring it could bring the old login back."
+                  : "The fifth file records the deletion. Keep the numbered files so Keyvault can check the full history."}
               </p>
               <h3>{cases[fault][0]}</h3>
               <p>{cases[fault][1]}</p>
@@ -118,8 +122,8 @@ export default function History() {
               <h3>One current login</h3>
               <p>
                 {n === 1
-                  ? "The first batch stores the new login."
-                  : "The latest edit changes the visible login while earlier batches remain."}{" "}
+                  ? "The file 1.enc holds the new login in encrypted form."
+                  : "The newest file records the edit. The earlier files still describe the previous versions."}{" "}
                 Continue to change 5 to test a missing file or an older copy.
               </p>
             </>

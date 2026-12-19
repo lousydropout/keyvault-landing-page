@@ -48,7 +48,7 @@ function UpgradeNotice({ task, version }: { task: Task; version: Version }) {
   return (
     <p>
       <strong>Using an existing GitHub vault?</strong> The first 0.7.0 sync can
-      upgrade its history automatically, even after restore. 0.5.0 cannot read
+      upgrade its history automatically, even without edits or after restore. 0.5.0 cannot read
       the upgraded history. Sync every browser first, save the vault key and
       encrypted JSON separately, then update all browsers before syncing again.
       Practice with a disposable repository.

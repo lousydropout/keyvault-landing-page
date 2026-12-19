@@ -2,19 +2,29 @@
 
 Scope covers the local landing site and its exported HTML. The separate extension release checklist owns packaging, release approval and live device testing. See [decisions and alternatives](decisions.md).
 
-- [x] Inventory every journey in the extension’s [coverage list](https://github.com/lousydropout/keyvault/blob/ed89018df4a0be38c8d25746a718a4d5226ad122/docs/guide/flows.md). Identify deferred and conditional routes.
+- [x] Inventory every journey in the extension’s [coverage list](https://github.com/lousydropout/keyvault/blob/f9aafa5cae18207aaaa896be4dc15f7d04bc0647/docs/guide/flows.md). Identify deferred and conditional routes.
 - [x] Separate the store, older wallet, unreleased desktop and mobile instructions. Preserve existing guide links.
 - [x] Offer an interactive guide by goal, with short steps, expected outcomes, alternatives and recovery. Keep direct links and a no-script path.
 - [x] Cover setup, protection, permissions, logout and upgrades.
 - [x] Cover GitHub, S3, backup checks, lost devices, files, conflicts and reconnecting.
 - [x] Cover passwords, additional fields, site matching, notes, icons, authenticators, passkeys and imports.
-- [x] Cover wallet publication, optional sync, contacts, messages and phone handoffs.
+- [x] Cover wallet publication, optional sync, preservation of earlier records and phone handoffs.
 - [x] Explain why local protection, storage access, checkpoints and the vault key play different roles. Let readers try recovery scenarios without submitting secrets.
 - [x] Review wording, supported versions, site navigation, error pages and support paths. Repair issues found.
 - [x] Test every guide destination, shortcuts, reset, keyboard controls and alternate outcomes. Check static export, accessibility, screenshots, internal links, external guide links and narrow screens.
 - [x] Record results, limitations, decisions and commits. Leave work local.
 
-## Verification of c84c9d2
+## Integrated preview review · f9aafa5
+
+The following scope supersedes earlier counts and messaging plans recorded below. The site covers 91 journey IDs across A–G and M, plus eight store-specific IDs. The 52 unique walkthroughs yield 58 versioned links. The six 0.2.0 wallet shortcuts are separate.
+
+- [x] Exclude B06 and H01–H07. Keep the 0.2.0 messaging shortcut in the older guide only. Replace retired roadmap links and retain the G05 wallet example.
+- [x] Check automatic migration without edits, provider access, recovery code limits, login export omissions and loss of wallet-only contacts. Compare the extension guide, PDF, privacy policy and release notes.
+- [x] Keep the two 0.5.0 illustrations. Use the preview guide’s synthetic verification report at its original aspect ratio. Check it expanded at 360 and 1440 px.
+- [x] Identify the unsigned integrated build. Keep earlier live provider rehearsals separate from simulated recovery. Link to public source and CI runs. The newer local candidate report and guide revisions still need public verification after the extension repository catches up.
+- [x] Build the static site and run six static tests. Run axe and layout checks on 17 routes at both widths. Chromium passed 58 task links, six wallet shortcuts and 400 recovery combinations at each width. Live extension behavior requires separate testing.
+
+## Historical verification of c84c9d2
 
 The active inventory at ed89018 has 98 outcomes after excluding the explicitly deferred B06. The browser guide covers A–H and the phone handoff. The mobile preview covers M01–M06 and shares F05. Eight additional store tasks keep older controls separate. The [task data](../../../src/app/guide/tasks.json) contains 55 unique three-step walkthroughs. Five tasks appear on both desktop versions and one phone handoff appears in both previews. The original wallet guide keeps six topic shortcuts. This measures directions and navigation, not end-to-end validation of the extension.
 

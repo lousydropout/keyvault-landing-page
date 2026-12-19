@@ -120,14 +120,14 @@ export default function Security() {
           passwords.
         </dd>
         <dt>
-          Private messages <span>OpenPGP · P-384</span>
+          Earlier messaging builds <span>OpenPGP · P-384</span>
         </dt>
         <dd>
-          Keyvault{" "}
+          Earlier builds{" "}
           <a href={extension + "utils/openpgp.ts"}>
-            generates elliptic-curve keys
+            generated elliptic-curve keys
           </a>{" "}
-          for messaging. A future break of the recipient’s key could expose
+          for messaging. The 0.7.0 preview omits messaging. A future break of the recipient’s key could expose
           intercepted messages, even old ones. Never send a vault key or wallet
           recovery phrase through this feature.
         </dd>

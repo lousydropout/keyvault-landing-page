@@ -83,12 +83,11 @@ async function checkNavigation(p, mobile) {
   if (mobile) assert.equal(await toggle.getAttribute("aria-expanded"), "false");
 }
 async function checkRoadmap(p) {
-  for (const task of ["H01", "H04", "G05"]) {
-    await p.goto("http://localhost/roadmap");
-    await p.locator('a[href="/guide#preview-' + task + '"]').click();
-    await p.locator("a[aria-current=step]#preview-" + task).waitFor();
-    assert.equal(await p.getByLabel("My version").inputValue(), "preview");
-  }
+  await p.goto("http://localhost/roadmap");
+  assert.equal(await p.locator('a[href^="/guide#preview-H"]').count(), 0);
+  await p.locator('a[href="/guide#preview-G05"]').click();
+  await p.locator("a[aria-current=step]#preview-G05").waitFor();
+  assert.equal(await p.getByLabel("My version").inputValue(), "preview");
   await p.goto("http://localhost/roadmap");
   await p.getByLabel("In a Gmail draft first").check();
   assert.match(
@@ -269,7 +268,7 @@ try {
         )
           assert.match(content, /0.5.0 cannot read/);
         if (href === "#preview-A10")
-          assert.match(content, /Wallet contacts disappear/);
+          assert.match(content, /Wallet-only contacts disappear/);
         if (href === "#preview-F03")
           assert.match(content, /immediately on file selection/);
         if (href === "#store-B01") assert.doesNotMatch(content, /0.7.0 sync/);
@@ -284,7 +283,7 @@ try {
         count++;
       }
     }
-    assert.equal(count, 61);
+    assert.equal(count, 58);
     await box.nth(1).check();
     await box.nth(2).check();
     await p.getByText("Checklist complete").waitFor();

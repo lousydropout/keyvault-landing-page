@@ -13,7 +13,6 @@ test("all active journey IDs have directions, and the deferred provider stays ou
     E: 12,
     F: 5,
     G: 11,
-    H: 7,
     M: 6,
     S: 8,
   };

@@ -56,7 +56,7 @@
     "title": "Lock or clear this browser",
     "steps": [
       "For a break, save work and choose Lock vault on a passphrase profile. Check that other panels lock too. Retry interrupted actions only after unlocking.",
-      "Before logout, finish sync, download the key and encrypted export, and test recovery elsewhere. Pending local edits can be lost. Wallet contacts disappear on logout. Save public certificates separately and verify them again later. GitHub and S3 preserve contacts and message keys after verified sync. Login JSON omits both.",
+      "Before logout, finish sync, download the key and encrypted export, and test recovery elsewhere. Pending local edits can be lost. Wallet-only contacts disappear on logout. Keep this profile if you need them. Sync and recovery preserve earlier encrypted contact and key records in synced history. Login JSON omits both.",
       "Open Settings → Log out → Review logout. Cancel if anything is missing. Acknowledge and confirm only to clear this profile. Setup returns and remote records remain."
     ]
   },
@@ -92,7 +92,7 @@
     "title": "Use an alternate GitHub setup",
     "steps": [
       "If advanced creation is available and you already have a short-lived creation token, review the owner and name before creating. Replace that token with one limited to the new repository.",
-      "Only builds offering device sign-in can use it. Start sign-in, compare the displayed code and approve the expected account on GitHub. Reject mismatches and restart expired requests.",
+      "The packaged preview uses a repository token. Device sign-in is development-only. Start sign-in, compare the displayed code and approve the expected account on GitHub. Reject mismatches and restart expired requests.",
       "Check the account and repository in Keyvault. If neither option appears, create a private repository on GitHub first and use a repository token."
     ]
   },
@@ -162,7 +162,7 @@
     ],
     "title": "Move primary storage",
     "steps": [
-      "Save wallet contacts’ public certificates separately and verify again after moving. Local contacts do not transfer to GitHub. Finish sync, pause other writers and back up first. From a wallet, turn off automatic server sync and open Settings → Wallet and storage. For S3 from a cloud vault, use Sync → Change primary storage → Move to S3.",
+      "Keep the original profile if you need wallet-only contacts. They stay local and are lost on logout. Finish sync, pause other writers and back up first. From a wallet, turn off automatic server sync and open Settings → Wallet and storage. For S3 from a cloud vault, use Sync → Change primary storage → Move to S3.",
       "Connect the new destination and review it before confirming. To keep the current primary, cancel and use Additional backups instead.",
       "Verify sync, save a fresh checkpoint and restore other browsers from the new primary. They do not switch automatically. Old remote copies remain."
     ]
@@ -261,7 +261,7 @@
     ],
     "title": "Find or create a password",
     "steps": [
-      "Vault opens on This site. Switch to All sites to search the whole vault. Expand a site’s count to see accounts. Changing tabs resets the filter.",
+      "Vault opens on This site. Switch to All sites to search by site, username or login notes. Wait for note search to finish. If results are incomplete, try the username or site. Expand a site’s count to see accounts.",
       "For a new account choose New login. Verify the HTTPS site and enter your username. Adjust Generator options and select Generate, or replace the suggestion with your existing password.",
       "Use the same password on the site and choose Add credential in Keyvault. Check the saved account. Cancel a draft if the address is wrong."
     ]
@@ -395,7 +395,7 @@
     "title": "Control prompts and recover a passkey",
     "steps": [
       "Settings → Passkeys → Automatic can use Panel + popup or Panel only. For Manual, open Vault → This site → Use passkeys on this tab before the site requests one.",
-      "If navigation, a tab change, closing a prompt or locking ends a request, reopen the correct site and start again. Choose Use browser instead for another provider.",
+      "If navigation, a tab change, closing a prompt or locking ends a request, reopen the correct site and start again. If site access changed, verify the site, allow access and refresh before retrying. Choose Use browser instead for another provider.",
       "Restore the vault and test on the new device before removal. Keep another sign-in method. Remove the registration on the website and the saved passkey in Keyvault separately."
     ]
   },
@@ -418,7 +418,7 @@
     ],
     "title": "Export passwords or restore login JSON",
     "steps": [
-      "For a private copy choose Settings → Import and export → Export encrypted JSON. Save the matching vault key separately. This snapshot omits sync connections.",
+      "For a private copy choose Settings → Import and export → Export encrypted JSON. Save the matching vault key separately. This snapshot omits history, standalone notes, site icons, earlier messaging records and sync connections.",
       "Back up first. In the matching vault, Import encrypted JSON starts immediately on file selection, without a preview. Existing website and username pairs are skipped. Check counts, passwords and HOTP counters afterward.",
       "Only if needed, choose Export unencrypted CSV → Download CSV → Confirm download. Cancel any Save dialog directly, even after locking. Verify the transfer and remove plaintext files and trash copies."
     ]
@@ -481,43 +481,6 @@
       "Only if you have a trusted HTTPS sync service, open Sync → Automatic sync → Set up automatic sync on both devices using the same vault.",
       "Enter the same endpoint ending in /sync and choose Enable sync. Never paste a database token. Check a test edit on the second device.",
       "If offline, preserve both profiles and reconnect to the original service. Stop on a history mismatch. Disable automatic sync to stop sharing pending edits. Wallet publication still needs approval."
-    ]
-  },
-  {
-    "ids": [
-      "H01",
-      "H02",
-      "H03"
-    ],
-    "title": "Exchange keys and manage trust",
-    "steps": [
-      "Tools → Message keys lets you choose a public alias and generate a key pair. Share only the public key. In Tools → Contacts → Add contact enter a label and paste or import their public key.",
-      "Choose Review key → Save contact. Compare every fingerprint group over an independent trusted channel. Only then choose Verify fingerprint and Trust this key.",
-      "Choose Remove trust and confirm to keep the contact but block sending. Sync GitHub or S3 on every browser. Offline browsers retain the old trust decision. Verify again before trusting a replacement."
-    ]
-  },
-  {
-    "ids": [
-      "H04",
-      "H05"
-    ],
-    "title": "Send and read signed messages",
-    "steps": [
-      "Open a verified contact. Enter text, choose Sign and encrypt and send the encrypted block. To read a reply open that contact, paste the block and choose Decrypt and verify.",
-      "For a page use Tools → Page messages → Detect messages on this site. Choose Review, the intended block and verified sender. Check both fingerprints before decrypting.",
-      "Read inside Keyvault. Stop on a bad signature. Clear message after reading. Use Stop detecting on this site or remove the host under Enabled sites."
-    ]
-  },
-  {
-    "ids": [
-      "H06",
-      "H07"
-    ],
-    "title": "Exchange messages by wallet address",
-    "steps": [
-      "In a wallet vault open Tools → Message keys → Open wallet page → Send public key. The alias and public key become public. Review the transaction or cancel.",
-      "Wait for Published and verified. Verify the other address independently. In Tools → Encrypt / decrypt choose Encrypt, enter the address and message, and share the encrypted output.",
-      "To read a reply choose Decrypt, enter the sender address and paste the encrypted reply. Stop if verification fails or the key unexpectedly changes."
     ]
   },
   {

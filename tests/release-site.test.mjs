@@ -65,3 +65,16 @@ test("public chain guidance separates login confidentiality from wallet authoriz
   assert.match(page, /public metadata would remain visible/);
   assert.match(page, /href="\/security#impact"/);
 });
+
+test("preview guidance follows the integrated unsigned build", () => {
+  const preview = pages.get("/next-release").replace(/\s+/g, " ");
+  assert.match(preview, /even without edits or after restore/);
+  assert.match(preview, /cannot restore a fresh profile/);
+  const reliability = pages.get("/reliability");
+  assert.match(reliability, /commit\/f9aafa5/);
+  assert.match(reliability, /is unsigned/);
+  assert.doesNotMatch(reliability, /9d12419|f94237b|28 packaged files/);
+  assert.doesNotMatch(pages.get("/guide"), /preview-H0|Tools → Message keys/);
+  assert.match(pages.get("/roadmap"), /Planned after 0.7.0/);
+  assert.doesNotMatch(pages.get("/roadmap"), /preview-H0/);
+});

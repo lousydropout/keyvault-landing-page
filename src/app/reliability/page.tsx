@@ -31,28 +31,18 @@ export default function Reliability() {
       </aside>
       <h2>Which build was tested?</h2>
       <p>
-        The{" "}
-        <a href={repo + "/commit/9d12419268d79e2e84af6f1da8031ff6550a68b1"}>
-          candidate source
+        The integrated preview{" "}
+        <a href={repo + "/commit/f9aafa5cae18207aaaa896be4dc15f7d04bc0647"}>
+          f9aafa5
         </a>{" "}
-        produced the{" "}
-        <a href={reviews + "2026-12-19-candidate.md"}>signed package and ZIP</a>
-        . All 28 packaged files matched. That checks package contents. It cannot
-        establish that every feature is safe.
+        is unsigned. The local ZIP matched a separate clean build of the same
+        extension changes. Earlier signed packages are superseded. Signing and
+        final release checks are still pending.
       </p>
       <p>
-        The <a href={runs + "50520508298"}>seven test jobs</a> and{" "}
-        <a href={runs + "50520508313"}>automated security checks</a> passed on{" "}
-        <a href={repo + "/commit/4cb8e0b1f790f774d9a6d0ed456e3b8a5f062c4c"}>
-          4cb8e0b
-        </a>
-        , a later revision with updated tests and documentation. Compare the{" "}
-        <a href={reviews + "2026-12-18-journeys.md"}>feature coverage</a> with
-        the{" "}
-        <a href={reviews + "2026-12-19-release-followup.md"}>
-          browser test results
-        </a>
-        .
+        Inspect the <a href={runs + "50546016839"}>test run</a> and{" "}
+        <a href={runs + "50546016964"}>automated security checks</a> for this
+        revision. The browser checks below include earlier rehearsals.
       </p>
       <h2>What did the tests cover?</h2>
       <ul>
@@ -68,9 +58,10 @@ export default function Reliability() {
           removing your original profile.
         </li>
         <li>
-          <strong>Simulated storage.</strong> With a GitHub primary and two S3
-          backups, a rejected backup connection left saved settings unchanged.
-          Retry succeeded when access returned.
+          <strong>Simulated storage.</strong> Chromium exercised six primary
+          and backup combinations using synthetic data in the extracted build.
+          These tests do not establish that live providers will accept a
+          particular account or configuration.
         </li>
         <li>
           <strong>Live storage.</strong>{" "}

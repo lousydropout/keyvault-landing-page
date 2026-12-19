@@ -32,7 +32,7 @@ export default function Roadmap() {
           <Mail aria-hidden="true" className="inline text-[var(--iris)] mr-2" />
           Private messages in email and chat
         </h2>
-        <p className="eyebrow">In development · 0.7.0 preview</p>
+        <p className="eyebrow">Planned after 0.7.0</p>
         <p>
           Imagine sending a door code to a friend through Gmail. Write it inside
           Keyvault, sign and encrypt it for your friend, then paste only the
@@ -40,15 +40,10 @@ export default function Roadmap() {
           checks your signature.
         </p>
         <p>
-          The development build already supports{" "}
-          <Link href="/guide#preview-H01">
-            verifying a contact’s OpenPGP key
-          </Link>{" "}
-          and{" "}
-          <Link href="/guide#preview-H04">signing and reading messages</Link>.
-          Compare the full fingerprint over a trusted call before sending. Our
-          next goal is to make that workflow easier to follow from your inbox
-          while keeping readable text inside the extension.
+          The 0.7.0 preview has no messaging, contact management or page
+          detection for messages. It preserves earlier encrypted contacts and
+          message keys in synced history during backup and recovery. Wallet-only
+          contacts stay in the original browser profile and disappear on logout.
         </p>
         <Draft />
         <p>

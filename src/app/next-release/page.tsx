@@ -27,11 +27,12 @@ export default function NextRelease() {
       <aside>
         <strong>Before trying 0.7.0 with GitHub</strong>
         <p>
-          The first sync automatically upgrades the repository, even during
-          restore. Keyvault 0.5.0 cannot use the upgraded history. Practise with
+          The first connected sync can upgrade the repository automatically,
+          even without edits or after restore. Keyvault 0.5.0 cannot use the upgraded history. Practise with
           a disposable repository. Before upgrading a real vault, sync all
-          devices, save the key and encrypted export separately, and update
-          every browser using that repository.
+          devices and save the vault key and encrypted login JSON separately.
+          Keep provider access outside the vault. Update every browser using
+          that repository before unlocking.
         </p>
         <Link href="/guide#history">Explore the new file layout</Link>
       </aside>
@@ -94,8 +95,8 @@ export default function NextRelease() {
         <summary>View a sample report with two S3 backups</summary>
         <Image
           unoptimized
-          width={360}
-          height={1725}
+          width={368}
+          height={879}
           src="/guide-images/verification.png"
           alt="Deep verification shows All backups match for a GitHub primary and two S3 backups with identical revisions and item counts."
         />
@@ -108,7 +109,9 @@ export default function NextRelease() {
       </p>
       <h2 id="restore">Test in a fresh browser profile</h2>
       <p>
-        Keep your original profile intact. Complete local protection in the new
+        Keep your original profile intact. A recovery code resets a passphrase
+        only while the original profile still holds its local vault. It cannot
+        restore a fresh profile. Complete local protection in the new
         profile, then choose the route that fits the files you have. Before
         syncing an existing GitHub vault, update every browser and save separate
         key and encrypted login backups. Even after restore, the first sync

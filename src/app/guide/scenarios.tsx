@@ -7,7 +7,7 @@ const exportsList = [
     "Encrypted login JSON",
     "A dated login snapshot",
     "Websites, usernames, passwords, login notes, linked sites, extra fields, passkeys and authenticator secrets with counters.",
-    "Access settings, contacts and message keys stay out. Keep the matching vault key separately. Selecting JSON starts import immediately in the extension.",
+    "History, standalone notes, site icons, earlier messaging records and sync connections stay out. Keep the matching vault key separately. Selecting JSON starts import immediately in the extension.",
     "F03",
   ],
   [

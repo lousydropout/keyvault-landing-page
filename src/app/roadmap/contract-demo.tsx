@@ -5,11 +5,11 @@ import styles from "./contract-demo.module.css";
 const stages = {
   local: [
     "1 · Edit in Keyvault",
-    "You change a password. This example starts with a new entry waiting in the extension.",
+    "You change a password. The extension encrypts the change with your AES-256-GCM vault key before you push it.",
   ],
   review: [
     "2 · Review in your wallet",
-    "Push sends the encrypted batch to the signing page. Check the wallet, network, destination and fee before signing.",
+    "The signing page receives the encrypted batch. Your wallet signs the transaction without the vault key. Check the account, network, destination and fee.",
   ],
   rejected: [
     "Approval declined",
@@ -103,7 +103,7 @@ export default function ContractDemo() {
               <>
                 {network} · 0xC…18 → {destination}
                 <br />
-                storeEntries · 1 entry · 7fA…Q2
+                storeEntries · 1 entry · AES-256-GCM ciphertext 7fA…Q2
                 <br />
                 {recorded
                   ? "Block time 14:06 UTC · fee paid in " +

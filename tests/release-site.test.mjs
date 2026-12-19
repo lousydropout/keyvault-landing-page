@@ -49,3 +49,15 @@ test("static pages have a single title heading and reachable internal links", ()
     }
   }
 });
+
+test("public chain guidance separates login confidentiality from wallet authorization", () => {
+  const page = pages.get("/roadmap").replace(/\s+/g, " ");
+  assert.match(
+    page,
+    /Forging a wallet signature alone would not unlock your vault/,
+  );
+  assert.match(page, /AES-256-GCM/);
+  assert.match(page, /disrupt recovery/);
+  assert.match(page, /public metadata would remain visible/);
+  assert.match(page, /href="\/security#impact"/);
+});

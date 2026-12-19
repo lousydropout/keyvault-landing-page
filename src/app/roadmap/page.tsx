@@ -263,20 +263,20 @@ export default function Roadmap() {
           <strong>
             Forging a wallet signature alone would not unlock your vault.
           </strong>{" "}
-          The extension encrypts login contents before publication with
-          AES-256-GCM, using a random 256-bit secret key generated separately
-          from the wallet. The wallet signs the transaction that carries the
-          encrypted entries. Neither the signing page nor the contract needs the
-          vault key.
+          Keyvault protects your credentials using AES-256-GCM, one of the
+          strongest and most widely trusted encryption standards available today.
+          Your credentials are encrypted locally using a randomly generated
+          256-bit key, independently of your wallet and storage provider.
         </p>
         <p>
+          Your wallet signs the transaction that carries the encrypted entries.
+          Neither the signing page nor the contract needs the vault key.
           Recent AI research into public-key cryptography has prompted{" "}
           <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">
             updated guidance from NIST
           </a>
           . Those findings do not show a way to decrypt these AES-256-GCM
-          records. AES uses a shared secret, and the wallet signature plays no
-          part in decrypting a login.
+          records.
         </p>
         <p>
           Someone who could sign as you could still spend wallet funds or

@@ -56,7 +56,11 @@ test("public chain guidance separates login confidentiality from wallet authoriz
     page,
     /Forging a wallet signature alone would not unlock your vault/,
   );
-  assert.match(page, /AES-256-GCM/);
+  assert.match(page, /Keyvault protects your credentials using AES-256-GCM/);
+  assert.match(
+    page,
+    /encrypted locally using a randomly generated 256-bit key, independently of your wallet and storage provider/,
+  );
   assert.match(page, /disrupt recovery/);
   assert.match(page, /public metadata would remain visible/);
   assert.match(page, /href="\/security#impact"/);

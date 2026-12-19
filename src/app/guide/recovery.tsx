@@ -5,10 +5,12 @@ import styles from "./guide.module.css";
 const choices = {
   key: "I have the original vault key file",
   browser: "I can still unlock the original browser",
-  access: "I have working access to the storage location",
-  records: "The remote history is available",
-  receipt: "I saved a matching checkpoint",
-  connections: "I have an encrypted connections file with valid access",
+  access: "I have separate credentials for the primary",
+  records: "The primary history is reachable",
+  receipt: "I saved a checkpoint for the primary",
+  connections: "I have a connections file with valid credentials",
+  destinations: "Every backup in the file is reachable",
+  backup: "I can access an S3 backup with separate credentials",
 };
 type Answer = Record<keyof typeof choices, boolean>;
 const initial: Answer = {
@@ -18,6 +20,8 @@ const initial: Answer = {
   records: true,
   receipt: true,
   connections: false,
+  destinations: true,
+  backup: false,
 };
 function plan(a: Answer, source: string) {
   const newer = source !== "github";
@@ -35,6 +39,13 @@ function plan(a: Answer, source: string) {
           "Find the original key",
           "Your storage provider holds encrypted records. A token grants access to those records but cannot open them. Look for a protected key backup. Creating a new key cannot unlock the old vault.",
         ];
+  const file = newer && a.connections && a.destinations;
+  if (newer && a.backup && (!a.records || (!file && !a.access)))
+    return [
+      "Recover the surviving S3 backup",
+      "Pause sync on other devices. Restore directly in a fresh profile with the original key, backup credentials and that backup’s checkpoint if available. S3 becomes primary there. Compare recent changes before writing. A connections file requires the primary and every listed backup.",
+      "preview-C13",
+    ];
   if (!a.records)
     return [
       "Locate another copy",
@@ -44,7 +55,7 @@ function plan(a: Answer, source: string) {
           : "Keep the original key for whichever copy you recover."),
       newer ? "preview-F03" : "store-S04",
     ];
-  const file = newer && a.connections;
+
   if (!file && !a.access)
     return [
       "Restore storage access",
@@ -56,7 +67,7 @@ function plan(a: Answer, source: string) {
   if (file)
     return [
       "Review both files",
-      "The connections file contains encrypted access settings and checkpoints. Use it with the key in a fresh profile. Confirm each destination and check the latest logins after verification.",
+      "In a fresh profile, pair the original key with the same vault’s connections file. It contains credentials and checkpoints. Keyvault verifies every destination and loads logins from the primary. Check the latest edits before syncing.",
       "preview-C11",
     ];
   if (newer && !a.receipt)
@@ -101,7 +112,11 @@ export default function Recovery() {
         {(Object.keys(choices) as (keyof Answer)[])
           .filter(
             (k) =>
-              source !== "github" || !["receipt", "connections"].includes(k),
+              (source !== "github" ||
+                !["receipt", "connections", "destinations", "backup"].includes(
+                  k,
+                )) &&
+              (k !== "destinations" || answers.connections),
           )
           .map((k) => (
             <label className={styles.choice} key={k}>
@@ -127,6 +142,14 @@ export default function Recovery() {
       <div className={styles.steps}>
         <div role="status" aria-atomic="true">
           <h3>{title}</h3>
+          {source !== "github" &&
+            answers.connections &&
+            !answers.destinations && (
+              <p>
+                A backup is unavailable. Restore directly from a reachable
+                provider or reconnect every destination before using the file.
+              </p>
+            )}
           <p>{why}</p>
           {link && <a href={"#" + link}>Open the matching walkthrough ↑</a>}
         </div>

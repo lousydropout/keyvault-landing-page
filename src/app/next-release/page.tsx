@@ -109,7 +109,10 @@ export default function NextRelease() {
       <h2 id="restore">Test in a fresh browser profile</h2>
       <p>
         Keep your original profile intact. Complete local protection in the new
-        profile, then choose the route that fits the files you have.
+        profile, then choose the route that fits the files you have. Before
+        syncing an existing GitHub vault, update every browser and save separate
+        key and encrypted login backups. Even after restore, the first sync
+        upgrades history beyond what 0.5.0 can read.
       </p>
       <ul>
         <li>
@@ -130,8 +133,10 @@ export default function NextRelease() {
           Keep this encrypted file separate from the vault key. It contains
           provider credentials. On the new profile, choose Restore from
           connections file, select both files, select Review connections, check
-          every destination and choose Verify and restore. You still need
-          network access and the remote records.
+          every destination and choose Verify and restore. Every destination
+          must verify. Logins come from the primary. If a destination is
+          unavailable, use a direct restore above with separate credentials for
+          an intact copy.
         </li>
       </ul>
       <h2 id="trouble">When to stop</h2>

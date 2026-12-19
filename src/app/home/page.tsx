@@ -146,6 +146,10 @@ export default function Home() {
       <section className="steps papers" id="papers">
         <p className="eyebrow">Project papers · Security and storage</p>
         <h2>How Keyvault protects your logins</h2>
+        <Link className="textlink text-[var(--iris)]" href="/guide#scenarios">
+          Try three 0.7.0 preview scenarios about storage, edits and exports{" "}
+          <ArrowRight size={17} />
+        </Link>
         <div className="columns">
           {publications.map(([Icon, title, summary, file]) => (
             <div key={file}>

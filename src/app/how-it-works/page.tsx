@@ -29,6 +29,11 @@ export default function HowItWorks() {
         <Link href="/guide#recovery">
           Try losing a key, a browser or access to storage →
         </Link>
+        <p>
+          <Link href="/guide#scenarios">
+            Explore storage risks, conflicting edits and exports →
+          </Link>
+        </p>
       </div>
       <section className="reading">
         <h2>What would I need on a new computer?</h2>

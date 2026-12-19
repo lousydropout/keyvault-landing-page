@@ -1,3 +1,4 @@
+import Scenarios from "./scenarios";
 import Storage from "./storage";
 import History from "./history";
 import Link from "next/link";
@@ -21,6 +22,8 @@ export default function Guide() {
         extension or app. <a href="#recovery">Try recovery</a>
         {" · "}
         <a href="#history">Explore encrypted history</a>
+        {" · "}
+        <a href="#scenarios">Compare risks, edits and exports</a>
       </p>
       <noscript>
         <p>
@@ -47,6 +50,7 @@ export default function Guide() {
         <Recovery />
       </section>
       <History />
+      <Scenarios />
       <section className={styles.manuals}>
         <h2>Prefer a full guide?</h2>
         <nav aria-label="Version manuals">

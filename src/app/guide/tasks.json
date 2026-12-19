@@ -43,9 +43,9 @@
     ],
     "title": "Replace a recovery code or reset a passphrase",
     "steps": [
-      "While unlocked, choose Settings → Browser protection → Rotate recovery code. Store the new code, acknowledge it, enter your phrase and save.",
-      "If already locked out, use the recovery option on the unlock screen with the current code and set a new phrase.",
-      "Lock and unlock with the new phrase. The old code stops working here. A code cannot rebuild a deleted profile."
+      "To rotate a code while unlocked, choose Settings → Browser protection → Rotate recovery code. Save the new code separately, acknowledge it, enter your passphrase and choose Save new recovery code. Your unlock schedule stays the same.",
+      "If locked out instead, choose Use recovery code. Enter this browser’s code, type a new passphrase twice, save the replacement code and confirm. Reset passphrase restores the five-minute lock.",
+      "Wait for confirmation before discarding the old code. Test locking and unlocking. A code cannot rebuild a deleted profile or revoke old key copies."
     ]
   },
   {
@@ -56,7 +56,7 @@
     "title": "Lock or clear this browser",
     "steps": [
       "For a break, save work and choose Lock vault on a passphrase profile. Check that other panels lock too. Retry interrupted actions only after unlocking.",
-      "Before logout, finish sync, download the key and encrypted export, and test recovery elsewhere. Pending local edits can be lost.",
+      "Before logout, finish sync, download the key and encrypted export, and test recovery elsewhere. Pending local edits can be lost. Wallet contacts disappear on logout. Save public certificates separately and verify them again later. GitHub and S3 preserve contacts and message keys after verified sync. Login JSON omits both.",
       "Open Settings → Log out → Review logout. Cancel if anything is missing. Acknowledge and confirm only to clear this profile. Setup returns and remote records remain."
     ]
   },
@@ -128,7 +128,7 @@
     "title": "Resolve a conflict or unexpected history",
     "steps": [
       "Pause editing on both devices. Compare the full login on each, including password, notes and any deletion. Save independent exports before discarding a version.",
-      "If asked, select the copy to keep in conflict review, confirm and sync again. Check unrelated edits on both browsers too.",
+      "In GitHub’s Needs review, check for lost passkeys or replaced authenticators. Confirm you can still sign in. Choose Keep this device or Keep GitHub version, then Resolve and sync. Check unrelated edits on both browsers.",
       "If history is missing, replaced or incomplete, stop. Preserve the working profile and remote versions. Verify the destination and latest checkpoint before retrying."
     ]
   },
@@ -162,7 +162,7 @@
     ],
     "title": "Move primary storage",
     "steps": [
-      "Finish sync, pause other writers and back up first. From a wallet, turn off automatic server sync and open Settings → Wallet and storage. For S3 from a cloud vault, use Sync → Change primary storage → Move to S3.",
+      "Save wallet contacts’ public certificates separately and verify again after moving. Local contacts do not transfer to GitHub. Finish sync, pause other writers and back up first. From a wallet, turn off automatic server sync and open Settings → Wallet and storage. For S3 from a cloud vault, use Sync → Change primary storage → Move to S3.",
       "Connect the new destination and review it before confirming. To keep the current primary, cancel and use Additional backups instead.",
       "Verify sync, save a fresh checkpoint and restore other browsers from the new primary. They do not switch automatically. Old remote copies remain."
     ]
@@ -188,7 +188,7 @@
     "title": "Add, retry or remove a backup",
     "steps": [
       "Finish primary sync. Choose Sync → Additional backups → Add S3 backup. Enter a different bucket or prefix and access details. Choose Save and back up. Repeat for another location.",
-      "Check each revision separately. Fix access on a failed destination and choose Back up now. Confirm Up to date and download its checkpoint.",
+      "Check each revision separately. For expired access choose Manage backup → Update access → Verify and save. Choose Back up now, confirm Up to date and download that backup’s checkpoint.",
       "To stop a copy, choose Manage backup → Remove backup → Stop backing up. This browser forgets access. Remote files and the primary remain."
     ]
   },
@@ -226,7 +226,7 @@
     "steps": [
       "Protect a fresh profile. Under Choose your storage select Restore from connections file. Keep any working device intact.",
       "Select the original vault key and encrypted connections file. Choose Review connections. Verify every host and select Verify and restore while online.",
-      "Check the primary, backups and latest login. If the file is gone, restore from one provider using independent access."
+      "The file contains credentials and checkpoints. All destinations must verify. Logins come from the primary. If any destination fails, restore directly from a reachable copy using separate access. Check recent edits."
     ]
   },
   {
@@ -246,10 +246,10 @@
       "C13",
       "C14"
     ],
-    "title": "Recover from S3 when the primary is unavailable",
+    "title": "Restore an S3 primary or recover from a backup",
     "steps": [
       "Pause edits elsewhere. In a fresh profile choose Use S3 → Restore. Pick one intact primary or backup location.",
-      "Supply the original vault key, that location’s checkpoint, endpoint, region and credentials. Check the host and confirm restore.",
+      "Supply the original vault key, the latest checkpoint for that location, bucket URL, prefix, signing region and credentials. Choose Restore from S3 and allow host access. Without the checkpoint a valid but stale copy could pass.",
       "Verify recent entries and revision. This location is now primary in this profile. Test another backup in a separate profile if needed. Reconcile histories before resuming writes."
     ]
   },
@@ -419,8 +419,8 @@
     "title": "Export passwords or restore login JSON",
     "steps": [
       "For a private copy choose Settings → Import and export → Export encrypted JSON. Save the matching vault key separately. This snapshot omits sync connections.",
-      "In a vault with the matching key choose Import encrypted JSON, select the dated file and review accounts. An older export can have stale HOTP counters.",
-      "Only for a manager requiring plaintext, choose Export unencrypted CSV and confirm Download CSV. Verify the import and remove the CSV and trash copies. Never send this file to support."
+      "Back up first. In the matching vault, Import encrypted JSON starts immediately on file selection, without a preview. Existing website and username pairs are skipped. Check counts, passwords and HOTP counters afterward.",
+      "Only if needed, choose Export unencrypted CSV → Download CSV → Confirm download. Cancel any Save dialog directly, even after locking. Verify the transfer and remove plaintext files and trash copies."
     ]
   },
   {
@@ -493,7 +493,7 @@
     "steps": [
       "Tools → Message keys lets you choose a public alias and generate a key pair. Share only the public key. In Tools → Contacts → Add contact enter a label and paste or import their public key.",
       "Choose Review key → Save contact. Compare every fingerprint group over an independent trusted channel. Only then choose Verify fingerprint and Trust this key.",
-      "Choose Remove trust to keep the contact and block sending. Verify again before trusting a replacement. A familiar label alone proves nothing."
+      "Choose Remove trust and confirm to keep the contact but block sending. Sync GitHub or S3 on every browser. Offline browsers retain the old trust decision. Verify again before trusting a replacement."
     ]
   },
   {
@@ -563,8 +563,8 @@
     "title": "Move logins between phone and extension",
     "steps": [
       "To the phone, export encrypted login JSON and save the matching vault key separately. On the phone choose Settings → Backups & transfers → Import from extension. Select JSON, choose the key, authenticate and review.",
-      "To the browser, use Settings → Backups & transfers → Export for extension with the destination vault key. Transfer the resulting encrypted JSON privately. Use Import encrypted JSON in the matching extension, or Import CSV or encrypted JSON in 0.5.0.",
-      "Check imported logins. This is a manual copy. Retain the originals and remove temporary key copies from the phone. Keep your protected master copy."
+      "To the browser, use Settings → Backups & transfers → Export for extension with the destination vault key. Transfer the resulting encrypted JSON privately. Use Import encrypted JSON in the matching extension, or Import CSV or encrypted JSON in 0.5.0. Back up first. Selecting the file in the extension starts import immediately.",
+      "Check imported and skipped counts and compare changed passwords. Keep originals and remove temporary key copies. The phone does not sync with GitHub or S3. See Compare exports below for transfer limits."
     ]
   },
   {
@@ -607,7 +607,7 @@
     "title": "Export or import passwords",
     "steps": [
       "Choose Settings → Download vault backup. Keep the private key file separate from the dated file from Export encrypted JSON.",
-      "For import, open the matching vault. Choose Settings → Import CSV or encrypted JSON. Select the export and check the imported and skipped logins.",
+      "Back up first. In the matching vault choose Settings → Import CSV or encrypted JSON. File selection can save logins immediately without preview. Check imported and skipped counts afterward.",
       "Compare a recent login before syncing. A browser CSV exposes passwords in plain text. Remove temporary copies and empty the trash after checking the import."
     ]
   },

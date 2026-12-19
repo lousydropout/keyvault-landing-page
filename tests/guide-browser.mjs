@@ -34,6 +34,11 @@ try {
   await basic.locator("#preview-C13 summary").click();
   assert.equal(await basic.locator("#preview-C13 li:visible").count(), 3);
   assert.equal(await basic.locator("#recovery input:visible").count(), 0);
+  assert.match(
+    await basic.locator("#preview-C12").textContent(),
+    /0.5.0 cannot read/,
+  );
+  assert.equal(await basic.locator("#scenarios summary:visible").count(), 0);
   await basic.close();
   for (const width of [360, 1440]) {
     const p = await open(width);
@@ -68,6 +73,22 @@ try {
         const name = await link.innerText();
         await link.click();
         assert.equal(await title.innerText(), name);
+        const href = await link.getAttribute("href");
+        const content = await p.locator("article div[tabindex]").innerText();
+        if (
+          [
+            "#preview-C11",
+            "#preview-C12",
+            "#preview-B01",
+            "#preview-C08",
+          ].includes(href)
+        )
+          assert.match(content, /0.5.0 cannot read/);
+        if (href === "#preview-A10")
+          assert.match(content, /Wallet contacts disappear/);
+        if (href === "#preview-F03")
+          assert.match(content, /immediately on file selection/);
+        if (href === "#store-B01") assert.doesNotMatch(content, /0.7.0 sync/);
         assert.equal(await box.count(), 3);
         assert.equal(await p.locator("ol input:checked").count(), 0);
         assert.ok(
@@ -144,41 +165,166 @@ try {
     await lab.getByText("Reset scenario").click();
     assert.match(await result.innerText(), /GitHub/);
 
-    for (const [provider, n] of [
-      ["github", 4],
-      ["next", 6],
-      ["s3", 6],
+    // Exercise the same fragment while its anchor has been filtered out.
+    await lab.locator("a").click();
+    await p.locator('a[aria-current=step][href="#store-S05"]').waitFor();
+    await search.fill("passkey");
+    assert.equal(await p.locator("#store-S05").count(), 0);
+    await lab.locator("a").press("Enter");
+    await p.waitForFunction(() =>
+      document.activeElement?.matches("article div[tabindex]"),
+    );
+    assert.equal(await search.inputValue(), "");
+    assert.match(await title.innerText(), /Recover GitHub/);
+
+    for (const [provider, off, on, heading, href] of [
+      ["next", [], [], /GitHub/, "preview-C12"],
+      [
+        "next",
+        ["separate credentials for"],
+        ["connections file"],
+        /both files/,
+        "preview-C11",
+      ],
+      ["next", ["Every backup"], ["connections file"], /GitHub/, "preview-C12"],
+      [
+        "next",
+        ["primary history"],
+        ["connections file", "S3 backup"],
+        /surviving/,
+        "preview-C13",
+      ],
+      [
+        "next",
+        ["primary history"],
+        ["connections file"],
+        /another copy/,
+        "preview-F03",
+      ],
+      [
+        "s3",
+        ["separate credentials for", "Every backup"],
+        ["connections file"],
+        /access/,
+        "preview-B11",
+      ],
+      ["s3", ["original vault key"], ["S3 backup"], /original key/, null],
     ]) {
       await lab.locator("select").selectOption(provider);
-      const total = await lab.evaluate((container, n) => {
-        const boxes = Array.from(container.querySelectorAll("input"));
-        if (boxes.length !== n) throw Error("Unexpected options");
-        for (let mask = 0; mask < 2 ** n; mask++) {
-          boxes.forEach((box, i) => {
-            if (box.checked !== Boolean(mask & (1 << i))) box.click();
-          });
-          const [key, browser, access, records, receipt, connections] =
-            boxes.map((b) => b.checked);
-          const expected = !key
-            ? browser
-              ? "Save the key"
-              : "Find the original"
-            : !records
-              ? "Locate another"
-              : connections
-                ? "Review both"
-                : !access
-                  ? "Restore storage"
-                  : receipt === false
-                    ? "Check how recent"
-                    : "Try restoring";
-          if (!container.querySelector("h3").innerText.startsWith(expected))
-            throw Error("Recovery outcome " + mask + " " + expected);
-        }
-        return 2 ** n;
-      }, n);
-      assert.equal(total, 2 ** n);
+      for (const text of on) await lab.getByLabel(text).check();
+      for (const text of off) await lab.getByLabel(text).uncheck();
+      assert.match(await result.innerText(), heading);
+      assert.equal(
+        await lab.locator("a").evaluateAll((as) => as[0]?.hash ?? null),
+        href ? "#" + href : null,
+      );
     }
+    // Check safety properties across all reachable combinations independently of the recommendation text.
+    for (const provider of ["github", "next", "s3"]) {
+      await lab.locator("select").selectOption(provider);
+      const total = await lab.evaluate((el, legacy) => {
+        let count = 0;
+        const toggle = (i, value) => {
+          const box = el.querySelectorAll("input")[i];
+          if (box.checked !== value) box.click();
+        };
+        for (let m = 0; m < (legacy ? 16 : 256); m++) {
+          const has = (i) => Boolean(m & (1 << i));
+          if (!has(5) && has(6)) continue;
+          for (let i = 0; i < (legacy ? 4 : 6); i++) toggle(i, has(i));
+          if (!legacy) {
+            if (has(5)) toggle(6, has(6));
+            toggle(has(5) ? 7 : 6, has(7));
+          }
+          const hash = el.querySelector("a")?.hash;
+          if (!has(0) && !has(1) && hash) throw Error("Missing key");
+          if (hash === "#preview-C11" && ![0, 3, 5, 6].every(has))
+            throw Error("Incomplete destination checks");
+          if (
+            ["#preview-C12", "#store-S05"].includes(hash) &&
+            ![0, 2, 3].every(has)
+          )
+            throw Error("Inaccessible primary");
+          if (
+            hash === "#preview-C13" &&
+            !(has(0) && (has(7) || (has(2) && has(3))))
+          )
+            throw Error("Inaccessible S3");
+          count++;
+        }
+        return count;
+      }, provider === "github");
+      assert.equal(total, provider === "github" ? 16 : 192);
+    }
+
+    const scenarios = p.locator("#scenarios");
+    const [exposure, changes, files] = await scenarios.locator("details").all();
+    for (const panel of [exposure, changes, files])
+      await panel.locator("summary").click();
+    await exposure.getByLabel("Downloaded vault key").check();
+    assert.match(await exposure.locator("h3").innerText(), /exposed/);
+    await exposure.getByLabel("Stored encrypted records").uncheck();
+    assert.match(await exposure.locator("h3").innerText(), /needs protection/);
+    await exposure.getByLabel("Encrypted connections").check();
+    assert.match(await exposure.locator("h3").innerText(), /exposed/);
+    await exposure.getByLabel("Unlocked").check();
+    assert.match(await exposure.locator("h3").innerText(), /open vault/);
+    const outcome = changes.locator("h3");
+    assert.match(await outcome.innerText(), /Review both/);
+    async function openFromStore(panel, id) {
+      await v.selectOption("store");
+      await panel.locator("a").click();
+      await p
+        .locator('a[aria-current="step"][href="#preview-' + id + '"]')
+        .waitFor();
+      await p.waitForFunction(() =>
+        document.activeElement?.matches("article div[tabindex]"),
+      );
+      assert.equal(await v.inputValue(), "preview");
+      assert.equal(
+        await title.innerText(),
+        await p.locator("a[aria-current=step]").innerText(),
+      );
+      const bounds = await title.boundingBox();
+      assert.ok(bounds.y > 0 && bounds.y < 850, "Visible task title " + id);
+    }
+    await openFromStore(changes, "B10");
+    await changes.getByLabel("Storage").selectOption("chain");
+    await openFromStore(changes, "G07");
+    assert.match(await outcome.innerText(), /returns/);
+    await changes.getByLabel("Browser B").selectOption("tie");
+    assert.match(await outcome.innerText(), /returns/);
+    await changes.getByLabel("First to sync").selectOption("B");
+    assert.match(await outcome.innerText(), /stays deleted/);
+    await changes.getByLabel("Browser A").selectOption("false");
+    assert.match(await outcome.innerText(), /A’s version/);
+    await changes.getByLabel("Browser B").selectOption("later");
+    assert.match(await outcome.innerText(), /B’s version/);
+    await changes.getByLabel("Browser B").selectOption("earlier");
+    assert.match(await outcome.innerText(), /A’s version/);
+    await changes.getByLabel("Second write").check();
+    assert.match(await outcome.innerText(), /pending/);
+    for (const [i, expected] of [
+      /immediately/,
+      /No login records/,
+      /every destination/,
+      /known revision/,
+      /Anyone/,
+      /backup only/,
+      /Code generators only/,
+    ].entries()) {
+      await files.locator("select").selectOption(String(i));
+      assert.match(await files.locator("[role=status]").innerText(), expected);
+      await openFromStore(
+        files,
+        ["F03", "C01", "C11", "C01", "F03", "F05", "E06"][i],
+      );
+    }
+    assert.ok(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     const history = p.locator("#history");
     for (let i = 0; i < 4; i++) await history.getByRole("button").click();
     const state = history.locator("h3");
@@ -199,7 +345,7 @@ try {
     console.log(
       width,
       count,
-      "task links, 6 wallet anchors, 4 storage choices, 144 recovery combinations, history, keyboard, deep link and reset passed",
+      "task links, 6 wallet anchors, 4 storage choices, 400 recovery combinations, exposure, conflicts, exports, history, keyboard, deep link and reset passed",
     );
     await p.close();
   }

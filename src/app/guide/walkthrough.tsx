@@ -37,6 +37,24 @@ function available(v: Version) {
 function route(v: Version, t: Task) {
   return "#" + v + "-" + t.ids[0];
 }
+function UpgradeNotice({ task, version }: { task: Task; version: Version }) {
+  if (
+    version !== "preview" ||
+    !["B01", "B02", "B07", "B11", "B13", "C08", "C11", "C12"].includes(
+      task.ids[0],
+    )
+  )
+    return null;
+  return (
+    <p>
+      <strong>Using an existing GitHub vault?</strong> The first 0.7.0 sync can
+      upgrade its history automatically, even after restore. 0.5.0 cannot read
+      the upgraded history. Sync every browser first, save the vault key and
+      encrypted JSON separately, then update all browsers before syncing again.
+      Practice with a disposable repository.
+    </p>
+  );
+}
 function Steps({ task, version }: { task: Task; version: Version }) {
   const [done, setDone] = useState<boolean[]>([]);
   const count = done.filter(Boolean).length;
@@ -44,6 +62,7 @@ function Steps({ task, version }: { task: Task; version: Version }) {
     <div className={styles.steps}>
       <p className="eyebrow">{versions[version].name}</p>
       <h2>{task.title}</h2>
+      <UpgradeNotice task={task} version={version} />
       <div className={styles.progress}>
         <progress
           value={count}
@@ -116,7 +135,7 @@ export default function Walkthrough() {
   useEffect(() => {
     setReady(true);
     function read() {
-      if (["#history", "#recovery"].includes(location.hash)) {
+      if (["#history", "#recovery", "#scenarios"].includes(location.hash)) {
         requestAnimationFrame(() =>
           document.getElementById(location.hash.slice(1))?.scrollIntoView(),
         );
@@ -149,7 +168,32 @@ export default function Walkthrough() {
     }
     read();
     window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
+    // A repeated fragment does not emit hashchange, and filtering may hide its anchor.
+    function revisit(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const href = event.target.closest("a")?.getAttribute("href");
+      if (
+        href &&
+        href === location.hash &&
+        /^#(preview|store|mobile)-/.test(href)
+      ) {
+        event.preventDefault();
+        read();
+      }
+    }
+    document.addEventListener("click", revisit);
+    return () => {
+      document.removeEventListener("click", revisit);
+      window.removeEventListener("hashchange", read);
+    };
   }, []);
   function change(v: Version) {
     setVersion(v);
@@ -170,6 +214,7 @@ export default function Walkthrough() {
             {available(v).map((t) => (
               <details key={t.ids[0]} id={route(v, t).slice(1)}>
                 <summary>{t.title}</summary>
+                <UpgradeNotice task={t} version={v} />
                 <ol>
                   {t.steps.map((step) => (
                     <li key={step}>{step}</li>

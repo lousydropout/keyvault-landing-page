@@ -251,6 +251,9 @@
   display: block;
   margin-top: 20px;
 }
+.lab .steps p + b {
+  margin-top: 18px;
+}
 .lab > details p {
   margin-top: 12px;
 }
@@ -282,6 +285,7 @@
   height: 18px;
 }
 @media (scripting: none) {
+  .lab[id="scenarios"] > details,
   .storage,
   .lab .workspace {
     display: none;

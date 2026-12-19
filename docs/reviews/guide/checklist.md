@@ -94,3 +94,10 @@ The local static build passed with the existing Browserslist data warning. Four 
 - [x] Order exposure choices from encrypted records to an unlocked session. Show the difference between an encrypted connections file and a downloaded key.
 - [x] Let readers try both GitHub conflict decisions for either sync order and compare password edits with deletions. Keep timestamp controls specific to the wallet example. [Interactive example](conflict-new-1440.png)
 - [x] Show required shares first and align the selectors with “of” on one row. [320 px](shares-320.png) · [1440 px](shares-1440.png)
+
+## Roadmap navigation and quiz
+
+- [x] Stack three choices vertically. Show one feature at a time and provide return links at both ends. [Phone](topics-360.png) · [Wide screen](topics-1440.png)
+- [x] Check direct links, including the nested wallet security heading, and scan the overview and selected views with axe.
+- [x] Put the door-code question before the answer. Show feedback only after a choice and allow another attempt. [Question](quiz-360.png) · [Retry](quiz-retry-360.png) · [Correct answer](quiz-answer-1440.png)
+- [x] Copy a demo link, reopen 4 of 5 with two missing holders, check the clipboard fallback and confirm invalid settings default to 2 of 3. [Shared example](shared-demo-360.png)

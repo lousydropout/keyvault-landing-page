@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ContractDemo from "./contract-demo";
-import { Mail, KeyRound, Blocks } from "lucide-react";
+import styles from "./roadmap.module.css";
+import { Mail, KeyRound, Blocks, ChevronRight } from "lucide-react";
 import { Draft, Shares } from "./examples";
 
 export const metadata = {
@@ -10,42 +11,71 @@ export const metadata = {
 };
 export default function Roadmap() {
   return (
-    <article className="reading">
-      <p className="eyebrow">Product roadmap</p>
-      <h1>What’s next for Keyvault?</h1>
-      <p className="lead">
-        Send a private message through the inbox you already use. Recover a lost
-        vault key without trusting any one person with a complete copy. Choose
-        where your wallet publishes encrypted updates.
-      </p>
-      <p>
-        These are development priorities. Release dates are open. Check the{" "}
-        <Link href="/guide">version guide</Link> for features you can use today.
-      </p>
-      <nav aria-label="Roadmap topics">
-        <a href="#messages">Private messages</a>
-        <a href="#recovery">Shared recovery</a>
-        <a href="#contracts">Your own contract</a>
-      </nav>
-      <section id="messages">
+    <article className={`reading ${styles.roadmap}`}>
+      <div id="topics" className={styles.overview} tabIndex={-1}>
+        <p className="eyebrow">Product roadmap</p>
+        <h1>What’s next for Keyvault?</h1>
+        <p>
+          Choose a feature to explore the plan and try an example. These
+          features have no release dates yet.
+        </p>
+        <nav aria-label="Roadmap topics" className={styles.topics}>
+          {[
+            {
+              id: "messages",
+              icon: Mail,
+              name: "Private messages",
+              description:
+                "Encrypt a message before pasting it into email or chat.",
+            },
+            {
+              id: "recovery",
+              icon: KeyRound,
+              name: "Shared recovery",
+              description:
+                "Recover a lost vault key with help from people you trust.",
+            },
+            {
+              id: "contracts",
+              icon: Blocks,
+              name: "Your own contract",
+              description:
+                "Choose where your wallet publishes encrypted updates.",
+            },
+          ].map(({ id, icon: Icon, name, description }) => (
+            <a key={id} href={`#${id}`}>
+              <Icon aria-hidden="true" />
+              <span>
+                <strong>{name}</strong>
+                {description}
+              </span>
+              <ChevronRight aria-hidden="true" size={18} />
+            </a>
+          ))}
+        </nav>
+        <p>
+          For features you can use today, see the{" "}
+          <Link href="/guide">version guide</Link>.
+        </p>
+      </div>
+      <section id="messages" tabIndex={-1}>
+        <a href="#topics">← All roadmap features</a>
         <h2>
           <Mail aria-hidden="true" className="inline text-[var(--iris)] mr-2" />
           Private messages in email and chat
         </h2>
         <p className="eyebrow">Planned after 0.7.0</p>
         <p>
-          Imagine sending a door code to a friend through Gmail. Write it inside
-          Keyvault, sign and encrypt it for your friend, then paste only the
-          encrypted block into the email. Your friend opens it in Keyvault and
-          checks your signature.
+          Imagine you need to email a door code to a friend. You want your
+          friend to read it without putting the readable code in Gmail.
         </p>
+        <Draft />
         <p>
           The 0.7.0 preview has no messaging, contact management or page
           detection for messages. It preserves earlier encrypted contacts and
           message keys in synced history during backup and recovery. Wallet-only
           contacts stay in the original browser profile and disappear on logout.
         </p>
-        <Draft />
         <p>
           Keep the subject generic. Gmail can still see addresses, subject and
           timing. Separate attachments, quoted replies and anything typed into
@@ -89,8 +119,10 @@ export default function Roadmap() {
             text from Keyvault.
           </p>
         </details>
+        <a href="#topics">← All roadmap features</a>
       </section>
-      <section id="recovery">
+      <section id="recovery" tabIndex={-1}>
+        <a href="#topics">← All roadmap features</a>
         <h2>
           <KeyRound
             aria-hidden="true"
@@ -181,8 +213,10 @@ export default function Roadmap() {
           </p>
           <Link href="/guide#recovery">Check your recovery options →</Link>
         </aside>
+        <a href="#topics">← All roadmap features</a>
       </section>
-      <section id="contracts">
+      <section id="contracts" tabIndex={-1}>
+        <a href="#topics">← All roadmap features</a>
         <h2>
           <Blocks
             aria-hidden="true"
@@ -360,6 +394,7 @@ export default function Roadmap() {
           </Link>
           .
         </p>
+        <a href="#topics">← All roadmap features</a>
       </section>
     </article>
   );

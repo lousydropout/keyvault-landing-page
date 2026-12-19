@@ -84,16 +84,48 @@ async function checkNavigation(p, mobile) {
 }
 async function checkRoadmap(p) {
   await p.goto("http://localhost/roadmap");
+  const topics = p.getByRole("navigation", { name: "Roadmap topics" });
+  const visible = p.locator("article > section:visible");
+  await topics.waitFor();
+  assert.equal(await visible.count(), 0);
+  const rows = await topics.locator("a").all();
+  assert.equal(rows.length, 3);
+  let bottom = 0;
+  for (const row of rows) {
+    const bounds = await row.boundingBox();
+    assert.ok(bounds.y >= bottom);
+    bottom = bounds.y + bounds.height;
+  }
+  async function choose(id) {
+    await topics.locator('a[href="#' + id + '"]').click();
+    await p.locator("#" + id).waitFor();
+    assert.equal(await visible.count(), 1);
+    assert.equal(await topics.isVisible(), false);
+  }
+  await choose("contracts");
+  await p.goBack();
+  await topics.waitFor();
+  await p.goForward();
+  await p.locator("#contracts").waitFor();
   assert.equal(await p.locator('a[href^="/guide#preview-H"]').count(), 0);
   await p.locator('a[href="/guide#preview-G05"]').click();
   await p.locator("a[aria-current=step]#preview-G05").waitFor();
   assert.equal(await p.getByLabel("My version").inputValue(), "preview");
   await p.goto("http://localhost/roadmap");
-  await p.getByLabel("In a Gmail draft first").check();
-  assert.match(
-    await p.locator("#messages [role=status]").innerText(),
-    /already be saved/,
-  );
+  await choose("messages");
+  const quiz = p.getByRole("group", {
+    name: "Where should you type out the door code before encrypting?",
+  });
+  const feedback = p.locator("#messages [role=status]");
+  assert.equal(await quiz.getByRole("radio").count(), 2);
+  assert.equal(await quiz.locator("input:checked").count(), 0);
+  assert.equal(await feedback.textContent(), "");
+  await quiz.getByLabel("In a Gmail draft first").check();
+  assert.match(await feedback.innerText(), /Try again.*Gmail may have saved/);
+  await quiz.getByLabel("In Keyvault first").check();
+  assert.match(await feedback.innerText(), /Correct.*encrypted text/);
+  await visible.locator('a[href="#topics"]').first().click();
+  await choose("contracts");
   const demo = p.locator("#contracts aside");
   const step = (name) =>
     demo.getByRole("button", { name, exact: true }).click();
@@ -141,6 +173,11 @@ async function checkRoadmap(p) {
       }
     }
   }
+  await visible.locator('a[href="#topics"]').last().click();
+  await choose("recovery");
+  await p.reload();
+  await p.locator("#recovery").waitFor();
+  assert.equal(await visible.count(), 1);
   const total = p.getByLabel("Total shares");
   const required = p.getByLabel("Shares required");
   assert.equal(await total.inputValue(), "3");
@@ -207,6 +244,54 @@ async function checkRoadmap(p) {
   await p.getByText("Reset to 2 of 3").click();
   assert.equal(await required.inputValue(), "2");
   assert.equal(await example.locator("input:checked").count(), 3);
+  await total.selectOption("5");
+  await required.selectOption("4");
+  await holders.nth(1).uncheck();
+  await holders.nth(3).uncheck();
+  // Keep the real clipboard untouched during tests.
+  await p.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          window.demoLink = text;
+        },
+      },
+    });
+  });
+  const share = example.getByRole("button", { name: "Share demo" });
+  await share.click();
+  await example.getByText(/Link copied/).waitFor();
+  const link = await p.evaluate(() => window.demoLink);
+  assert.equal(
+    link,
+    "http://localhost/roadmap?required=4&available=10101#share-demo",
+  );
+  await p.goto(link);
+  await p.waitForFunction(
+    () =>
+      document.querySelectorAll("#share-demo input[type=checkbox]").length ===
+      5,
+  );
+  assert.equal(await required.inputValue(), "4");
+  assert.deepEqual(
+    await holders.evaluateAll((nodes) => nodes.map((n) => n.checked)),
+    [true, false, true, false, true],
+  );
+  assert.equal(await visible.count(), 1);
+  await p.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await share.click();
+  assert.equal(
+    await example.getByLabel("Copy this demo link").inputValue(),
+    link,
+  );
+  await holders.first().uncheck();
+  assert.equal(await example.getByLabel("Copy this demo link").count(), 0);
+  await p.goto("http://localhost/roadmap?required=7&available=11#share-demo");
+  await example.waitFor();
+  assert.equal(await total.inputValue(), "3");
+  assert.equal(await required.inputValue(), "2");
 }
 
 try {

@@ -1,0 +1,58 @@
+/* Keep fragment navigation and nested links usable without JavaScript. */
+.roadmap > section {
+  display: none;
+}
+.roadmap > section:target,
+.roadmap > section:has(:target) {
+  display: block;
+}
+.roadmap:has(> section:target, > section :target) .overview {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.roadmap:has(> section:target, > section :target) .overview > :not(h1) {
+  display: none;
+}
+.roadmap > section > h2 {
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(30px, 5vw, 44px);
+}
+.roadmap > section > a:last-child {
+  display: block;
+  margin-top: var(--group-space);
+}
+.roadmap .topics {
+  display: grid;
+  gap: 12px;
+  margin-block: var(--group-space);
+}
+.topics a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 3vw, 22px);
+  padding: clamp(16px, 3vw, 24px);
+  background: #151524;
+  border: 1px solid #393952;
+  border-radius: 14px;
+  text-decoration: none;
+}
+.topics a:hover,
+.topics a:focus-visible {
+  border-color: var(--iris);
+  background: #1a1c2b;
+}
+.topics span {
+  color: #c9cddd;
+  line-height: 1.5;
+}
+.topics strong {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 4px;
+}

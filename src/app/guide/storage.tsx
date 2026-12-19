@@ -1,0 +1,65 @@
+"use client";
+import { useState } from "react";
+import styles from "./guide.module.css";
+
+const options = [
+  [
+    "I want automatic sync without a wallet",
+    "Private GitHub repository",
+    "Available in 0.5.0. Devices share encrypted history while the panel is open and unlocked. The provider can see repository activity. Keep your key separately and plan how to renew an expired token.",
+    "store-B01",
+    "Set up GitHub",
+  ],
+  [
+    "I want to approve each publication",
+    "Wallet and blockchain",
+    "Available in 0.5.0. Keep edits local until you approve publication. You control when to pay a network fee. Wallet addresses, encrypted history and transaction times can remain public. Save your vault key independently of your wallet.",
+    "store-S08",
+    "Set up wallet storage",
+  ],
+  [
+    "I already manage a storage bucket",
+    "S3 as primary",
+    "Unreleased 0.7.0 preview. Devices sync against a bucket you manage. You handle permissions, access keys, service availability and storage charges. Test the provider’s conditional writes and keep a matching checkpoint.",
+    "preview-B05",
+    "Set up S3 as primary",
+  ],
+  [
+    "I want to keep GitHub and add a second copy",
+    "Additional S3 backup",
+    "Unreleased 0.7.0 preview. Keep GitHub as the place devices exchange changes. A configured browser copies verified edits to a separate bucket. A backup can lag behind, so compare revisions before depending on it.",
+    "preview-C02",
+    "Add a backup",
+  ],
+] as const;
+
+export default function Storage() {
+  const [which, setWhich] = useState(0);
+  const [, title, reason, task, label] = options[which];
+  return (
+    <details className={styles.storage}>
+      <summary>Help me choose where to store my vault</summary>
+      <div className={styles.workspace}>
+        <fieldset className={styles.picker}>
+          <legend>What matters most?</legend>
+          {options.map(([goal], i) => (
+            <label className={styles.choice} key={goal}>
+              <input
+                type="radio"
+                name="goal"
+                checked={i === which}
+                onChange={() => setWhich(i)}
+              />
+              {goal}
+            </label>
+          ))}
+        </fieldset>
+        <div className={styles.steps} role="status" aria-atomic="true">
+          <h2>{title}</h2>
+          <p>{reason}</p>
+          <a href={"#" + task}>{label} →</a>
+        </div>
+      </div>
+    </details>
+  );
+}

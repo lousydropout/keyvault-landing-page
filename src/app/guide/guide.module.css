@@ -1,0 +1,289 @@
+.guide {
+  max-width: 1020px;
+  margin: 58px auto;
+  color: #c9cddd;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.guide h1,
+.guide h2,
+.guide h3 {
+  color: var(--ink);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  margin: 14px 0 18px;
+}
+.guide h1 {
+  font-size: clamp(36px, 5vw, 58px);
+}
+.guide h2,
+.guide h3 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+.guide a,
+.guide button {
+  color: var(--iris);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide button:disabled {
+  color: var(--muted);
+  text-decoration: none;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(270px, 35%) minmax(0, 1fr);
+  border-radius: 18px;
+  margin: 28px 0 0;
+  border: 1px solid #393952;
+  background: #11131e;
+  align-items: start;
+}
+.picker {
+  padding: 23px;
+  min-width: 0;
+  font-size: 15px;
+}
+.picker select,
+.search {
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid #575975;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px;
+  margin: 7px 0 12px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+}
+.search input {
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+}
+.search:focus-within {
+  outline: 2px solid var(--mint);
+}
+.search input:focus {
+  outline: none;
+}
+.picker nav {
+  max-height: 380px;
+  overflow: auto;
+  margin: 10px -8px 0;
+  padding: 6px;
+  scrollbar-color: #70688f #11131e;
+}
+.picker nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  min-height: 44px;
+  text-decoration: none;
+  gap: 8px;
+  color: #d4d6e8;
+  border-radius: 9px;
+}
+.picker nav svg {
+  flex-shrink: 0;
+}
+.picker nav a:hover {
+  background: #24283b;
+}
+.picker nav a[aria-current] {
+  background: #332b51;
+  color: #e4dcff;
+}
+.detail {
+  scroll-margin-top: 20px;
+}
+.steps {
+  background: #1a1c2b;
+  padding: clamp(20px, 3.4vw, 42px);
+  border-radius: 17px;
+}
+.steps li {
+  border-top: 1px solid #393952;
+}
+.steps li label,
+.choice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 17px 0;
+}
+.steps b {
+  display: block;
+  color: var(--mint);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.guide input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--mint);
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+.row,
+.progress,
+.manuals nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.progress {
+  margin: 18px 0;
+  color: var(--mint);
+}
+.progress progress {
+  flex: 1;
+  min-width: 40px;
+  height: 7px;
+  accent-color: var(--mint);
+}
+.guide small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.steps small {
+  display: block;
+  margin-top: 15px;
+}
+.lab,
+.manuals {
+  margin-top: 54px;
+  border-top: 1px solid var(--line);
+  padding-top: 36px;
+}
+.lab .picker {
+  padding-top: 8px;
+  margin-top: 20px;
+}
+.lab legend {
+  color: var(--mint);
+  font-weight: 600;
+}
+.choice {
+  padding: 9px 0;
+}
+.lab button {
+  margin-top: 14px;
+}
+.lab .steps a {
+  display: inline-block;
+  margin-top: 18px;
+}
+.lab summary {
+  margin: 26px 0 10px;
+  color: var(--mint);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .guide {
+    margin: 34px auto;
+  }
+  .workspace {
+    display: block;
+  }
+  .picker {
+    padding: 16px;
+  }
+  .picker nav {
+    max-height: 200px;
+  }
+  .lab .picker {
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .lab .workspace {
+    padding-top: 16px;
+  }
+  .steps li label {
+    gap: 10px;
+  }
+}
+.manuals details {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.manuals summary {
+  cursor: pointer;
+  color: var(--iris);
+}
+.manuals ol {
+  padding-left: 24px;
+  list-style: decimal;
+}
+.manuals li {
+  margin-top: 10px;
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.files span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  background: #29273d;
+  color: #e4dcff;
+  font: 14px monospace;
+  padding: 10px;
+}
+.files s {
+  color: #ffb2b2;
+}
+.scenario {
+  display: block;
+  margin-top: 20px;
+}
+.lab > details p {
+  margin-top: 12px;
+}
+.storage {
+  margin: 14px 0;
+}
+.storage summary {
+  color: var(--mint);
+  padding: 6px 0;
+  cursor: pointer;
+}
+.storage .workspace {
+  margin-top: 12px;
+  padding-top: 16px;
+}
+.storage legend {
+  font-weight: 600;
+}
+.storage .steps a {
+  display: inline-block;
+  margin-top: 15px;
+}
+.storage input {
+  flex-shrink: 0;
+  align-self: start;
+  margin-top: 4px;
+  accent-color: var(--mint);
+  width: 18px;
+  height: 18px;
+}
+@media (scripting: none) {
+  .storage,
+  .lab .workspace {
+    display: none;
+  }
+}

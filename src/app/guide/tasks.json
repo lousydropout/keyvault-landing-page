@@ -1,0 +1,658 @@
+[
+  {
+    "ids": [
+      "A01",
+      "A02"
+    ],
+    "title": "Install or upgrade",
+    "steps": [
+      "Install 0.5.0 from the Chrome Web Store. The 0.7.0 preview is unreleased. For a supplied development ZIP, extract it and use Extensions → Developer mode → Load unpacked in a separate profile.",
+      "For an unpacked upgrade, sync all devices and save the key and encrypted JSON. Before the first 0.7.0 sync, update every browser sharing the GitHub vault. The upgraded history requires 0.7.0. Replace the files in the same folder and reload that extension.",
+      "Open the toolbar icon. Check the version, extension ID and login count. A different ID has separate storage. Keep the original profile."
+    ]
+  },
+  {
+    "ids": [
+      "A03",
+      "A04",
+      "A05"
+    ],
+    "title": "Protect and unlock this browser",
+    "steps": [
+      "In Protect this browser, enter a passphrase of at least 15 characters twice. Save the recovery code separately, check the box and choose Encrypt local vault.",
+      "Alternatively, acknowledge No passphrase and choose Continue without passphrase only if everyone with profile access can use your vault.",
+      "Reopen and unlock. Check your keyboard layout if the phrase fails. Use local recovery while this profile still exists."
+    ]
+  },
+  {
+    "ids": [
+      "A06",
+      "A07",
+      "A08"
+    ],
+    "title": "Change when the vault locks",
+    "steps": [
+      "Open Settings → Browser protection → Change protection. Authenticate, or use Add passphrase. Removing protection also cancels the recovery code.",
+      "Choose five minutes for an idle or panel-close lock. Hourly, Daily, Weekly and Monthly (30 days) run from unlock and can survive restarts.",
+      "For After browser restart, fully quit to test. For screen lock too, allow the idle permission. If denied, pick another policy. Save and check the setting after reopening."
+    ]
+  },
+  {
+    "ids": [
+      "A09"
+    ],
+    "title": "Replace a recovery code or reset a passphrase",
+    "steps": [
+      "While unlocked, choose Settings → Browser protection → Rotate recovery code. Store the new code, acknowledge it, enter your phrase and save.",
+      "If already locked out, use the recovery option on the unlock screen with the current code and set a new phrase.",
+      "Lock and unlock with the new phrase. The old code stops working here. A code cannot rebuild a deleted profile."
+    ]
+  },
+  {
+    "ids": [
+      "A10",
+      "A11"
+    ],
+    "title": "Lock or clear this browser",
+    "steps": [
+      "For a break, save work and choose Lock vault on a passphrase profile. Check that other panels lock too. Retry interrupted actions only after unlocking.",
+      "Before logout, finish sync, download the key and encrypted export, and test recovery elsewhere. Pending local edits can be lost.",
+      "Open Settings → Log out → Review logout. Cancel if anything is missing. Acknowledge and confirm only to clear this profile. Setup returns and remote records remain."
+    ]
+  },
+  {
+    "ids": [
+      "A12",
+      "D10"
+    ],
+    "title": "Reconnect a sign-in tab",
+    "steps": [
+      "Open the actual HTTPS sign-in page. Browser settings pages and ordinary HTTP pages cannot be filled.",
+      "Check Keyvault’s site access in the browser’s extension details. Allow the intended host and click the toolbar icon there. Save unfinished page work before Refresh page.",
+      "Return to Vault → This site. If permission was removed, grant it again only on the correct host. Check the form before filling."
+    ]
+  },
+  {
+    "ids": [
+      "B01",
+      "B03"
+    ],
+    "title": "Start a private GitHub vault",
+    "steps": [
+      "Choose Use GitHub → New vault. Enter a repository name. On GitHub choose your personal account, Private and Add README, then Create repository. You can also use a dedicated private repo. Select My private repo is ready.",
+      "Create a fine-grained token. Choose Only select repositories, select that repo and set Contents to Read and write. Leave Metadata read-only. Paste the token only in Keyvault.",
+      "Connect GitHub, check owner and repository, download the vault backup and choose Create GitHub vault. Look for Verified on GitHub. If a link fails, use Copy link."
+    ]
+  },
+  {
+    "ids": [
+      "B02",
+      "B04"
+    ],
+    "title": "Use an alternate GitHub setup",
+    "steps": [
+      "If advanced creation is available and you already have a short-lived creation token, review the owner and name before creating. Replace that token with one limited to the new repository.",
+      "Only builds offering device sign-in can use it. Start sign-in, compare the displayed code and approve the expected account on GitHub. Reject mismatches and restart expired requests.",
+      "Check the account and repository in Keyvault. If neither option appears, create a private repository on GitHub first and use a repository token."
+    ]
+  },
+  {
+    "ids": [
+      "B05"
+    ],
+    "title": "Create an S3 primary",
+    "steps": [
+      "Prepare a dedicated bucket or prefix with conditional writes. Use scoped read and write access and allow bucket listing where needed. Choose Use S3 → Create.",
+      "Download the vault key. Enter the endpoint, region, access key ID, secret and any session token in Keyvault. Check the host before allowing it. Choose Create S3 vault.",
+      "Look for Verified on S3. For 403, check the region, permissions on test objects and listing access. Retry on the same bucket after new permissions take effect."
+    ]
+  },
+  {
+    "ids": [
+      "B07",
+      "B08",
+      "B09"
+    ],
+    "title": "Sync an edit or resume offline work",
+    "steps": [
+      "Save a login. Keep the panel unlocked and online. Sync now asks for a check. If one is running, wait for it to finish.",
+      "Offline edits stay local. After restarting, unlock and reconnect. Check Sync for verified status before switching devices.",
+      "Open the other browser and let it sync. Check both entries if you edited different logins. Keep the original browser if a change is missing."
+    ]
+  },
+  {
+    "ids": [
+      "B10",
+      "B15"
+    ],
+    "title": "Resolve a conflict or unexpected history",
+    "steps": [
+      "Pause editing on both devices. Compare the full login on each, including password, notes and any deletion. Save independent exports before discarding a version.",
+      "If asked, select the copy to keep in conflict review, confirm and sync again. Check unrelated edits on both browsers too.",
+      "If history is missing, replaced or incomplete, stop. Preserve the working profile and remote versions. Verify the destination and latest checkpoint before retrying."
+    ]
+  },
+  {
+    "ids": [
+      "B11",
+      "B14"
+    ],
+    "title": "Replace expired access",
+    "steps": [
+      "Keep pending edits in this browser. For GitHub, create a replacement Contents read/write token for the same private repo.",
+      "Use Sync → Disconnect or replace token → Disconnect GitHub. Enter the replacement and choose Connect GitHub. For S3 use Disconnect or update access, then Reconnect with the original location.",
+      "Check verified status, resolve pending conflicts and repeat on other devices. Revoke obsolete credentials at the provider. Disconnecting locally leaves remote files intact."
+    ]
+  },
+  {
+    "ids": [
+      "B12"
+    ],
+    "title": "Upgrade GitHub or import older numbered files",
+    "steps": [
+      "First sync in 0.7.0 automatically upgrades the repo, even after restore. Sync every device, save the key and encrypted export separately, then update all browsers. Older versions cannot use the new layout.",
+      "For a numbered backup, choose Use GitHub → Restore and select the older backup option before Check repository. Supply the original key and choose Import and start sync.",
+      "Check recent accounts and sync status before retiring old copies. If entries are missing or history goes backwards, keep the originals and stop."
+    ]
+  },
+  {
+    "ids": [
+      "B13",
+      "G11"
+    ],
+    "title": "Move primary storage",
+    "steps": [
+      "Finish sync, pause other writers and back up first. From a wallet, turn off automatic server sync and open Settings → Wallet and storage. For S3 from a cloud vault, use Sync → Change primary storage → Move to S3.",
+      "Connect the new destination and review it before confirming. To keep the current primary, cancel and use Additional backups instead.",
+      "Verify sync, save a fresh checkpoint and restore other browsers from the new primary. They do not switch automatically. Old remote copies remain."
+    ]
+  },
+  {
+    "ids": [
+      "C01",
+      "C05"
+    ],
+    "title": "Save the key and checkpoints",
+    "steps": [
+      "Choose Settings → Vault backup → Download vault backup. Confirm with your passphrase or acknowledge the warning. Store the unencrypted key separately from your records.",
+      "After syncing at least one revision, choose Sync → Restore on another device → Download checkpoint. For each backup use Manage backup → Download backup checkpoint.",
+      "Label each receipt with its location. Replace it after important changes. A checkpoint helps detect older history and cannot decrypt anything."
+    ]
+  },
+  {
+    "ids": [
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "title": "Add, retry or remove a backup",
+    "steps": [
+      "Finish primary sync. Choose Sync → Additional backups → Add S3 backup. Enter a different bucket or prefix and access details. Choose Save and back up. Repeat for another location.",
+      "Check each revision separately. Fix access on a failed destination and choose Back up now. Confirm Up to date and download its checkpoint.",
+      "To stop a copy, choose Manage backup → Remove backup → Stop backing up. This browser forgets access. Remote files and the primary remain."
+    ]
+  },
+  {
+    "ids": [
+      "C06",
+      "C07"
+    ],
+    "title": "Verify or schedule backup checks",
+    "steps": [
+      "In Sync → Verify backups choose Quick check → Run to compare indexes. Select Deep verification → Run for a full read. Keep the panel open.",
+      "For repeat reads choose Scheduled deep verification and a frequency. A due check runs on a later sync. Choose Off to stop scheduling.",
+      "Look for All backups match. A quick check can miss a missing object. Investigate Needs attention before replacing any copy. Reads may cost money."
+    ]
+  },
+  {
+    "ids": [
+      "C08",
+      "C09",
+      "C10"
+    ],
+    "title": "Transfer connections or rehearse recovery",
+    "steps": [
+      "After syncing, choose Settings → Import and export → Sync connections → Export sync connections. Check Included connections. Keep the encrypted download separate from your vault key.",
+      "For a rehearsal choose Sync → Verify backups → Recovery rehearsal. Supply both files and run. Check all destinations. The read checks files without replacing the vault.",
+      "To reuse access on an existing profile with the same vault, choose Import sync connections under Import and export. Review the destinations before Verify and apply. Cancel on a mismatch and check Sync afterward."
+    ]
+  },
+  {
+    "ids": [
+      "C11",
+      "C16"
+    ],
+    "title": "Restore all connections after device loss",
+    "steps": [
+      "Protect a fresh profile. Under Choose your storage select Restore from connections file. Keep any working device intact.",
+      "Select the original vault key and encrypted connections file. Choose Review connections. Verify every host and select Verify and restore while online.",
+      "Check the primary, backups and latest login. If the file is gone, restore from one provider using independent access."
+    ]
+  },
+  {
+    "ids": [
+      "C12",
+      "C15"
+    ],
+    "title": "Restore GitHub after logout",
+    "steps": [
+      "Protect the new browser. Select Use GitHub → Restore. Connect a valid repository token, check the owner and enter the repository name. Choose Check repository.",
+      "Select the original key and latest checkpoint. Without a receipt, Restore without a checkpoint accepts the risk of an older valid copy.",
+      "Choose Restore from GitHub. Compare recent entries in Vault → All sites. If the key or receipt fails, check the original device and location. Reconnect before retrying. Never create a replacement key for old records."
+    ]
+  },
+  {
+    "ids": [
+      "C13",
+      "C14"
+    ],
+    "title": "Recover from S3 when the primary is unavailable",
+    "steps": [
+      "Pause edits elsewhere. In a fresh profile choose Use S3 → Restore. Pick one intact primary or backup location.",
+      "Supply the original vault key, that location’s checkpoint, endpoint, region and credentials. Check the host and confirm restore.",
+      "Verify recent entries and revision. This location is now primary in this profile. Test another backup in a separate profile if needed. Reconcile histories before resuming writes."
+    ]
+  },
+  {
+    "ids": [
+      "D01",
+      "D02",
+      "D03"
+    ],
+    "title": "Find or create a password",
+    "steps": [
+      "Vault opens on This site. Switch to All sites to search the whole vault. Expand a site’s count to see accounts. Changing tabs resets the filter.",
+      "For a new account choose New login. Verify the HTTPS site and enter your username. Adjust Generator options and select Generate, or replace the suggestion with your existing password.",
+      "Use the same password on the site and choose Add credential in Keyvault. Check the saved account. Cancel a draft if the address is wrong."
+    ]
+  },
+  {
+    "ids": [
+      "D04",
+      "D05"
+    ],
+    "title": "Edit or delete a login",
+    "steps": [
+      "Expand the site and account. Choose Edit, check Website and update the login or notes. Choose Update credential.",
+      "To remove an entry choose Delete, check the account and confirm only if intended. Cancel to keep it.",
+      "Check All sites and Sync. Deleting the saved login leaves the website account and any historical copies intact."
+    ]
+  },
+  {
+    "ids": [
+      "D06",
+      "D07"
+    ],
+    "title": "Fill a one- or two-step sign-in",
+    "steps": [
+      "Check the HTTPS address. Under Vault → This site, exact and linked matches come before broader parents. Someone else may control a subdomain.",
+      "Choose Fill for the intended account. If the site asks for email first, continue there, verify the address again and choose Fill for the password step.",
+      "Inspect the fields and submit on the site yourself. If a field is skipped, check the page and mapping before copying anything manually."
+    ]
+  },
+  {
+    "ids": [
+      "D08",
+      "D09"
+    ],
+    "title": "Use a login on another site",
+    "steps": [
+      "Open Vault → All sites → ⋯ on the saved account. Check the exact host and port. The page can read anything you fill.",
+      "Choose Fill on this site for one step, or Add this site to remember the address without filling. You can also use Edit login → Add this site → Update credential.",
+      "Check This site. To undo a link use Edit login → Additional websites → Remove → Update credential. A link cannot change a passkey’s domain."
+    ]
+  },
+  {
+    "ids": [
+      "D11",
+      "D12"
+    ],
+    "title": "Fill an account ID, alias or tenant",
+    "steps": [
+      "On the primary sign-in page open New login or Edit → Additional fields → Detect fields on this page. Select extras only. For example, pick Account ID or alias alongside the usual IAM username and password.",
+      "Use Test fields to highlight targets without filling. Correct a target with Pick on page or Match by. Choose Apply selected and enter each value, or Discard selection.",
+      "Save and inspect Fill before submitting. On another login for the same origin choose Use site mapping and supply its own values. Extra fields stay on the primary host and port."
+    ]
+  },
+  {
+    "ids": [
+      "D13"
+    ],
+    "title": "Keep a private note",
+    "steps": [
+      "In a GitHub or S3 vault choose Tools → Secure notes → New note. Enter a title and text.",
+      "Save before leaving. Search by title and open it to read, edit or delete. Check the title before confirming a deletion.",
+      "Verify sync. A login-only export omits notes, so keep a separate recovery plan for your cloud vault."
+    ]
+  },
+  {
+    "ids": [
+      "D14",
+      "D15"
+    ],
+    "title": "Choose a site icon",
+    "steps": [
+      "In a cloud vault open Settings → Site icons. Show site icons controls display. Auto-save favicons for new logins requires permission and can be skipped during creation.",
+      "In Edit login use Cache favicon or Refresh favicon. If unavailable, visit the correct site first. Under Site icon you can also upload a small PNG or choose Remove icon.",
+      "Check the preview and choose Update credential or Undo. Accounts for the same site share the icon. Verify the address even if the icon looks familiar."
+    ]
+  },
+  {
+    "ids": [
+      "E01",
+      "E02",
+      "E05"
+    ],
+    "title": "Set up an authenticator and use a timed code",
+    "steps": [
+      "Keep the site’s recovery codes separately. Choose authenticator app on the site. Edit the login → Authenticator. Paste the Base32 key or otpauth link, or choose Scan setup QR.",
+      "Select QR image, Camera or Scan tab. Share only the intended setup screen. If denied, use the manual key. Check the account and TOTP period before saving.",
+      "Enter the current code on the site to confirm. Wait for a new code near expiry. Check device time if rejected. Keep the previous method until the new one works."
+    ]
+  },
+  {
+    "ids": [
+      "E03",
+      "E04"
+    ],
+    "title": "Move Google Authenticator or Authy",
+    "steps": [
+      "In Google Authenticator choose Transfer accounts → Export accounts. In Keyvault use Settings → Import and export → Transfer authenticators → Camera. Scan every part of one export.",
+      "Choose Attach to login, Save separately or Skip, then Save. If your app has no export, as with Authy, use the original setup key or enroll again at each website.",
+      "Test each new code before retiring the old method. Treat exported QR images like passwords and remove temporary copies."
+    ]
+  },
+  {
+    "ids": [
+      "E06",
+      "E07"
+    ],
+    "title": "Manage counter codes and move secrets",
+    "steps": [
+      "For HOTP set the site’s Next counter. Generate code advances it. Copy again to reuse the displayed value. Next code consumes another. Sync before changing devices.",
+      "For a single transfer, stop screen sharing, select Show setup QR on the card, confirm and scan privately. For a batch use Settings → Import and export → Transfer authenticators → Export authenticators.",
+      "Use Restore authenticators with the same vault key and review accounts. Two offline devices may reuse a counter. If the site rejects it, use its recovery process."
+    ]
+  },
+  {
+    "ids": [
+      "E08",
+      "E09"
+    ],
+    "title": "Register or use a passkey",
+    "steps": [
+      "Open the HTTPS site’s security or login page. For an email-first page, Fill username enters the name only. Start the passkey action on the website, including after a password for MFA.",
+      "Check the requesting site, domain and account. Choose a login or New login → Save passkey for registration. For an existing passkey choose Sign in.",
+      "Wait for confirmation on the site. Deny unexpected requests. If verification requires a passphrase, add one or use the browser’s authenticator."
+    ]
+  },
+  {
+    "ids": [
+      "E10",
+      "E11",
+      "E12"
+    ],
+    "title": "Control prompts and recover a passkey",
+    "steps": [
+      "Settings → Passkeys → Automatic can use Panel + popup or Panel only. For Manual, open Vault → This site → Use passkeys on this tab before the site requests one.",
+      "If navigation, a tab change, closing a prompt or locking ends a request, reopen the correct site and start again. Choose Use browser instead for another provider.",
+      "Restore the vault and test on the new device before removal. Keep another sign-in method. Remove the registration on the website and the saved passkey in Keyvault separately."
+    ]
+  },
+  {
+    "ids": [
+      "F01",
+      "F02"
+    ],
+    "title": "Import Chrome or Brave passwords",
+    "steps": [
+      "Open Settings → Import and export → Import from Chrome or Brave. Confirm the vault, select the browser and open the settings address shown. Export its passwords privately.",
+      "Choose CSV. Review new, duplicate, conflicting and invalid rows. For conflicts skip, replace or keep both. Use Cancel import or go back if uncertain.",
+      "Choose Review changes → Confirm import. Refresh a stale preview. Check saved accounts and sync before deleting the plaintext CSV and emptying the trash. Retain the original logins until verified."
+    ]
+  },
+  {
+    "ids": [
+      "F03",
+      "F04"
+    ],
+    "title": "Export passwords or restore login JSON",
+    "steps": [
+      "For a private copy choose Settings → Import and export → Export encrypted JSON. Save the matching vault key separately. This snapshot omits sync connections.",
+      "In a vault with the matching key choose Import encrypted JSON, select the dated file and review accounts. An older export can have stale HOTP counters.",
+      "Only for a manager requiring plaintext, choose Export unencrypted CSV and confirm Download CSV. Verify the import and remove the CSV and trash copies. Never send this file to support."
+    ]
+  },
+  {
+    "ids": [
+      "G01",
+      "G02"
+    ],
+    "title": "Start or recover a wallet vault",
+    "steps": [
+      "Choose Blockchain. Enter only the public wallet address. Confirm it and continue. Never enter a wallet seed or private wallet key.",
+      "For new storage choose Generate new vault key → Download vault backup → Done with setup. For an existing vault choose Import vault backup with the original file, even if discovery failed.",
+      "Select the original network under Settings → Enabled chains. Use Vault → Refresh from chain and check All sites. Stop if records are missing."
+    ]
+  },
+  {
+    "ids": [
+      "G03",
+      "G04"
+    ],
+    "title": "Back up between wallet transactions",
+    "steps": [
+      "In wallet mode open Settings → Wallet and storage → GitHub repositories → Add repository. Use a dedicated private non-fork repository and scoped token. Save repository.",
+      "Use Sync → Manual uploads to push to GitHub. Check status. This one-way copy leaves edits pending for the chain. The manual format has a 999-file limit.",
+      "Publish later with your wallet. To stop using a destination select Remove beside the repository. Check the remaining destinations. Existing history remains."
+    ]
+  },
+  {
+    "ids": [
+      "G05",
+      "G06"
+    ],
+    "title": "Publish or check a missing transaction",
+    "steps": [
+      "In Sync → Manual uploads choose Open for Astar or Base. Connect the same account on the wallet page. Keep that tab active and choose Push once ready.",
+      "Check the network, account and fee in your wallet. Decline an unexpected request. Wait for confirmation after approval.",
+      "If the reply is lost, check wallet activity and wait for finality. Refresh from chain and compare pending changes before retrying to avoid another fee."
+    ]
+  },
+  {
+    "ids": [
+      "G07",
+      "G08"
+    ],
+    "title": "Edit a wallet login from two devices",
+    "steps": [
+      "Publish pending edits from the first browser. Wait for confirmation. On the second, choose Vault → Refresh from chain before editing.",
+      "For accepted changes the newest whole-login timestamp wins. A later chain entry breaks a tie. A newer edit can restore a deleted login. Check both clocks.",
+      "Refresh both browsers. Inspect the password and notes together and check unrelated entries individually. If a write was blocked, resolve the warning and verify publication before relying on it."
+    ]
+  },
+  {
+    "ids": [
+      "G09",
+      "G10"
+    ],
+    "title": "Share pending edits through a server",
+    "steps": [
+      "Only if you have a trusted HTTPS sync service, open Sync → Automatic sync → Set up automatic sync on both devices using the same vault.",
+      "Enter the same endpoint ending in /sync and choose Enable sync. Never paste a database token. Check a test edit on the second device.",
+      "If offline, preserve both profiles and reconnect to the original service. Stop on a history mismatch. Disable automatic sync to stop sharing pending edits. Wallet publication still needs approval."
+    ]
+  },
+  {
+    "ids": [
+      "H01",
+      "H02",
+      "H03"
+    ],
+    "title": "Exchange keys and manage trust",
+    "steps": [
+      "Tools → Message keys lets you choose a public alias and generate a key pair. Share only the public key. In Tools → Contacts → Add contact enter a label and paste or import their public key.",
+      "Choose Review key → Save contact. Compare every fingerprint group over an independent trusted channel. Only then choose Verify fingerprint and Trust this key.",
+      "Choose Remove trust to keep the contact and block sending. Verify again before trusting a replacement. A familiar label alone proves nothing."
+    ]
+  },
+  {
+    "ids": [
+      "H04",
+      "H05"
+    ],
+    "title": "Send and read signed messages",
+    "steps": [
+      "Open a verified contact. Enter text, choose Sign and encrypt and send the encrypted block. To read a reply open that contact, paste the block and choose Decrypt and verify.",
+      "For a page use Tools → Page messages → Detect messages on this site. Choose Review, the intended block and verified sender. Check both fingerprints before decrypting.",
+      "Read inside Keyvault. Stop on a bad signature. Clear message after reading. Use Stop detecting on this site or remove the host under Enabled sites."
+    ]
+  },
+  {
+    "ids": [
+      "H06",
+      "H07"
+    ],
+    "title": "Exchange messages by wallet address",
+    "steps": [
+      "In a wallet vault open Tools → Message keys → Open wallet page → Send public key. The alias and public key become public. Review the transaction or cancel.",
+      "Wait for Published and verified. Verify the other address independently. In Tools → Encrypt / decrypt choose Encrypt, enter the address and message, and share the encrypted output.",
+      "To read a reply choose Decrypt, enter the sender address and paste the encrypted reply. Stop if verification fails or the key unexpectedly changes."
+    ]
+  },
+  {
+    "ids": [
+      "M01",
+      "M02"
+    ],
+    "title": "Set up the phone and save a login",
+    "steps": [
+      "With a trusted mobile preview and device screen lock, choose Create vault and authenticate. Tap Add a login or +. Enter the site and username, then enter or generate a password.",
+      "Save before switching apps. Return, unlock with device authentication and use Search logins. Tap the entry to edit and Save changes.",
+      "Check the saved login after reopening. To remove a copy use Delete login and confirm. The app locks in the background or after inactivity."
+    ]
+  },
+  {
+    "ids": [
+      "M03",
+      "M04",
+      "M05"
+    ],
+    "title": "Use phone autofill",
+    "steps": [
+      "On Android 11+ open Keyvault Settings → Password provider → Open autofill settings and select Keyvault. For an app, edit a login → Link an Android app, check its package and save.",
+      "In Chrome on Android choose Settings → Autofill services and select the system provider. For signed iOS builds enable Keyvault under Settings → General → AutoFill & Passwords.",
+      "Tap a sign-in field in the matching app, Chrome or Safari. Unlock and choose the account. On Android 14+ verify the requesting app and account before accepting a save or update. Cancel unfamiliar prompts."
+    ]
+  },
+  {
+    "ids": [
+      "M06"
+    ],
+    "title": "Restore a phone backup",
+    "steps": [
+      "Under Settings → Backups & transfers → Create encrypted backup, record all eight code groups. Confirm the last four characters and choose Save encrypted file. Store the code separately.",
+      "On the new phone choose Restore a backup, select the file and enter its own Mobile recovery code. Choose Unlock and review and authenticate.",
+      "Review counts and tap Import logins. Reopen and verify an entry before retiring the old phone. If the code is lost, make a fresh backup on the working phone."
+    ]
+  },
+  {
+    "ids": [
+      "F05"
+    ],
+    "title": "Move logins between phone and extension",
+    "steps": [
+      "To the phone, export encrypted login JSON and save the matching vault key separately. On the phone choose Settings → Backups & transfers → Import from extension. Select JSON, choose the key, authenticate and review.",
+      "To the browser, use Settings → Backups & transfers → Export for extension with the destination vault key. Transfer the resulting encrypted JSON privately. Use Import encrypted JSON in the matching extension, or Import CSV or encrypted JSON in 0.5.0.",
+      "Check imported logins. This is a manual copy. Retain the originals and remove temporary key copies from the phone. Keep your protected master copy."
+    ]
+  },
+  {
+    "ids": [
+      "S01"
+    ],
+    "title": "Save, fill or edit a login",
+    "steps": [
+      "Open the exact HTTPS sign-in address. Choose Vault → New login. Check Website, enter the username and the existing password or generate a new one.",
+      "Save the login. Under This site select the account and choose Fill. Check the fields before submitting.",
+      "For a mismatch check the scheme, host and port. In 0.5.0 a parent domain does not cover its subdomains. Use All to find and edit a login or delete the saved copy."
+    ]
+  },
+  {
+    "ids": [
+      "S02"
+    ],
+    "title": "Set up a passkey",
+    "steps": [
+      "Unlock the panel on the HTTPS page. Choose Vault → This site → Use passkeys on this tab. Wait for Ready and leave the panel open.",
+      "Start registration or sign-in on the website. Verify the domain and account. Choose a matching login or New login, then Save passkey or Sign in.",
+      "Wait for website confirmation. To cancel, choose Stop. After switching tabs, navigating or locking, enable the tab again. Keep an alternative way to sign in."
+    ]
+  },
+  {
+    "ids": [
+      "S03"
+    ],
+    "title": "Add a one-time code",
+    "steps": [
+      "Keep the website’s recovery codes separately. In the site’s security settings start authenticator enrollment. Edit the login and paste the Base32 key or otpauth link under Authenticator.",
+      "Check the type and settings and save. Enter the displayed TOTP on the site before expiry. For HOTP start with the site’s next counter and choose Generate code.",
+      "Confirm the site accepted the code. Copying again reuses a counter code. Next code advances it. Sync before using another device."
+    ]
+  },
+  {
+    "ids": [
+      "S04"
+    ],
+    "title": "Export or import passwords",
+    "steps": [
+      "Choose Settings → Download vault backup. Keep the private key file separate from the dated file from Export encrypted JSON.",
+      "For import, open the matching vault. Choose Settings → Import CSV or encrypted JSON. Select the export and check the imported and skipped logins.",
+      "Compare a recent login before syncing. A browser CSV exposes passwords in plain text. Remove temporary copies and empty the trash after checking the import."
+    ]
+  },
+  {
+    "ids": [
+      "S05"
+    ],
+    "title": "Recover GitHub on a new browser",
+    "steps": [
+      "Leave any working browser signed in. On the new one complete Protect this browser. Choose Use GitHub → Restore and connect a token for the original private repository.",
+      "Verify the owner, enter the repository name and choose Check repository. Select the original keyvault_backup.json or encryption_key.json and choose Restore from GitHub.",
+      "Check recent entries in Vault → All and confirm sync. If access fails replace the token. A recovery code cannot replace a missing vault key."
+    ]
+  },
+  {
+    "ids": [
+      "S06"
+    ],
+    "title": "Sync or replace a token",
+    "steps": [
+      "Keep the panel open and unlocked. Wait for Verified on GitHub and check recent changes on your other device. Pause edits if you see a conflict and compare both records.",
+      "If access expired, create a new fine-grained token for the same repository with Contents read and write. In Sync → Disconnect or replace token choose Disconnect GitHub.",
+      "Connect the new token on each browser. Check sync again before clearing any profile. Disconnecting leaves pending changes here."
+    ]
+  },
+  {
+    "ids": [
+      "S07"
+    ],
+    "title": "Lock, log out or recover a passphrase",
+    "steps": [
+      "Lock vault ends remembered access. Use the recovery option while locked with the current recovery code to reset the passphrase in this browser.",
+      "Before logging out check sync, save Settings → Download vault backup and Export encrypted JSON separately, and verify recovery elsewhere.",
+      "Settings → Log out clears local access after confirmation. Cancel if unsure. After logout complete browser protection and restore with the vault key and storage access."
+    ]
+  },
+  {
+    "ids": [
+      "S08"
+    ],
+    "title": "Start or restore with a wallet",
+    "steps": [
+      "Under Blockchain enter your public wallet address. Check the address before continuing. Never share a seed phrase.",
+      "For a new vault generate a vault key, download the backup and finish setup. For recovery import the original vault backup instead.",
+      "Check the selected network and saved logins. For optional server sync use Sync → Set up automatic sync with the same trusted HTTPS /sync URL on both devices. Publication still requires wallet approval."
+    ]
+  }
+]

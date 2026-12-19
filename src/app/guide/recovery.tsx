@@ -1,0 +1,145 @@
+"use client";
+import { useState } from "react";
+import styles from "./guide.module.css";
+
+const choices = {
+  key: "I have the original vault key file",
+  browser: "I can still unlock the original browser",
+  access: "I have working access to the storage location",
+  records: "The remote history is available",
+  receipt: "I saved a matching checkpoint",
+  connections: "I have an encrypted connections file with valid access",
+};
+type Answer = Record<keyof typeof choices, boolean>;
+const initial: Answer = {
+  key: true,
+  browser: false,
+  access: true,
+  records: true,
+  receipt: true,
+  connections: false,
+};
+function plan(a: Answer, source: string) {
+  const newer = source !== "github";
+  const s3 = source === "s3";
+  if (!a.key)
+    return a.browser
+      ? [
+          "Save the key first",
+          "Use Settings → " +
+            (newer ? "Vault backup → " : "") +
+            "Download vault backup in the working browser. A recovery code resets a local passphrase only while the profile still exists.",
+          newer ? "preview-C01" : "store-S04",
+        ]
+      : [
+          "Find the original key",
+          "Your storage provider holds encrypted records. A token grants access to those records but cannot open them. Look for a protected key backup. Creating a new key cannot unlock the old vault.",
+        ];
+  if (!a.records)
+    return [
+      "Locate another copy",
+      "The key contains no logins. Check another backup or a dated encrypted export. " +
+        (a.browser
+          ? "Export encrypted JSON from the working browser before changing anything."
+          : "Keep the original key for whichever copy you recover."),
+      newer ? "preview-F03" : "store-S04",
+    ];
+  const file = newer && a.connections;
+  if (!file && !a.access)
+    return [
+      "Restore storage access",
+      "The key decrypts the records once you have them. Get fresh credentials for the original " +
+        (s3 ? "bucket and prefix." : "private repository.") +
+        " If that fails, check another copy.",
+      newer ? "preview-B11" : "store-S06",
+    ];
+  if (file)
+    return [
+      "Review both files",
+      "The connections file contains encrypted access settings and checkpoints. Use it with the key in a fresh profile. Confirm each destination and check the latest logins after verification.",
+      "preview-C11",
+    ];
+  if (newer && !a.receipt)
+    return [
+      "Check how recent the copy is",
+      "An older history can still be authentic. Look for the latest checkpoint for this location. " +
+        (a.browser
+          ? "Compare revisions and download it from the original browser."
+          : "If restoring without one, check recent changes against an independent record before writing."),
+      s3 ? "preview-C13" : "preview-C12",
+    ];
+  return [
+    s3 ? "Try restoring from S3" : "Try restoring from GitHub",
+    "Test in a fresh browser profile while keeping your originals. " +
+      (newer
+        ? "A checkpoint helps detect a rollback to before that revision. It cannot prove there were no later edits."
+        : "Compare recent entries with your last known changes.") +
+      " Check the newest records before relying on the copy.",
+    s3 ? "preview-C13" : newer ? "preview-C12" : "store-S05",
+  ];
+}
+export default function Recovery() {
+  const [source, setSource] = useState("github");
+  const [answers, setAnswers] = useState(initial);
+  const [title, why, link] = plan(answers, source);
+  return (
+    <div className={styles.workspace}>
+      <fieldset className={styles.picker}>
+        <legend>What survived?</legend>
+        <select
+          aria-label="Example storage"
+          value={source}
+          onChange={(e) => {
+            setSource(e.target.value);
+            setAnswers(initial);
+          }}
+        >
+          <option value="github">GitHub · 0.5.0</option>
+          <option value="next">GitHub · 0.7.0 preview</option>
+          <option value="s3">S3 · 0.7.0 preview</option>
+        </select>
+        {(Object.keys(choices) as (keyof Answer)[])
+          .filter(
+            (k) =>
+              source !== "github" || !["receipt", "connections"].includes(k),
+          )
+          .map((k) => (
+            <label className={styles.choice} key={k}>
+              <input
+                type="checkbox"
+                checked={answers[k]}
+                onChange={(e) =>
+                  setAnswers({ ...answers, [k]: e.target.checked })
+                }
+              />
+              {choices[k]}
+            </label>
+          ))}
+        <button
+          onClick={() => {
+            setSource("github");
+            setAnswers(initial);
+          }}
+        >
+          Reset scenario
+        </button>
+      </fieldset>
+      <div className={styles.steps}>
+        <div role="status" aria-atomic="true">
+          <h3>{title}</h3>
+          <p>{why}</p>
+          {link && <a href={"#" + link}>Open the matching walkthrough ↑</a>}
+        </div>
+        <details>
+          <summary>Why keep the files separate?</summary>
+          <p>
+            A provider can go offline or return old records. Your key lets you
+            open a copy independently. Anyone who obtains both the key and the
+            records may also read them. A local passphrase protects that
+            browser’s copy, not a downloaded key.
+          </p>
+        </details>
+      </div>
+    </div>
+  );
+}

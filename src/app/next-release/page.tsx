@@ -15,8 +15,8 @@ export default function NextRelease() {
       <h1>How will you recover your vault?</h1>
       <p className="lead">
         Keep GitHub as your primary vault and add S3 backups, or choose
-        S3-compatible storage as your primary. You can still publish wallet
-        updates manually on Astar or Base.
+        S3-compatible storage as your primary. Wallet mode is separate. Publish
+        wallet updates manually on Astar or Base.
       </p>
       <aside>
         Check the version beside the Keyvault logo. For earlier builds, use the{" "}
@@ -24,12 +24,28 @@ export default function NextRelease() {
         <Link href="/docs">0.2.0 wallet guide</Link>. The 0.5.0 ZIP does not
         include these new recovery options.
       </aside>
+      <aside>
+        <strong>Before trying 0.7.0 with GitHub</strong>
+        <p>
+          The first sync automatically upgrades the repository, even during
+          restore. Keyvault 0.5.0 cannot use the upgraded history. Practise with
+          a disposable repository. Before upgrading a real vault, sync all
+          devices, save the key and encrypted export separately, and update
+          every browser using that repository.
+        </p>
+        <Link href="/guide#history">Explore the new file layout</Link>
+      </aside>
       <nav aria-label="Recovery guide">
         <a href="#prepare">Prepare</a>
         <a href="#check">Check backups</a>
         <a href="#restore">Restore</a>
         <a href="#trouble">Troubleshoot</a>
       </nav>
+      <p>
+        <Link href="/guide#recovery">
+          Try a recovery scenario with sample choices
+        </Link>
+      </p>
       <h2 id="prepare">Prepare before switching devices</h2>
       <p>
         Keep your working browser signed in. For a new S3 vault, choose{" "}
@@ -54,15 +70,16 @@ export default function NextRelease() {
         <li>
           For a second copy, choose{" "}
           <strong>Sync → Additional backups → Add S3 backup</strong>. Enter a
-          separate storage location and select <strong>Save and back up</strong>.
-          Once it shows Up to date, open
+          separate storage location and select <strong>Save and back up</strong>
+          . Once it shows Up to date, open
           <strong> Manage backup → Download backup checkpoint</strong> for each
           backup.
         </li>
         <li>
-          Choose <strong>Sync → Verify backups → Deep verification → Run</strong>.
-          Keep the panel open until the report appears. Resolve any mismatch
-          before retiring your original browser.
+          Choose{" "}
+          <strong>Sync → Verify backups → Deep verification → Run</strong>. Keep
+          the panel open until the report appears. Resolve any mismatch before
+          retiring your original browser.
         </li>
       </ol>
       <h2 id="check">Read the verification report</h2>

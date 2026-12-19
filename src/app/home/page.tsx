@@ -94,8 +94,8 @@ export default function Home() {
               0.7.0 preview (unreleased) · S3 backups and recovery
             </Link>
             <br />
-            <Link href="/preview#install">Set up 0.5.0</Link>
-            {" "}Already on 0.2.0?{" "}
+            <Link href="/guide">Find step-by-step instructions</Link>
+            {" · "}Already on 0.2.0?{" "}
             <Link href="/docs">Read the wallet guide</Link>
           </p>
           <a className="textlink mt-5 text-[var(--iris)]" href="#design">

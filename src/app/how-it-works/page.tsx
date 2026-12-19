@@ -25,6 +25,11 @@ export default function HowItWorks() {
         required.
       </p>
       <VaultDemo />
+      <div className="reading">
+        <Link href="/guide#recovery">
+          Try losing a key, a browser or access to storage →
+        </Link>
+      </div>
       <section className="reading">
         <h2>What would I need on a new computer?</h2>
         <p>

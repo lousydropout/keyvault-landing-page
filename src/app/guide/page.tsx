@@ -68,9 +68,9 @@ export default function Guide() {
           beside the logo to a guide below.
         </p>
         <nav aria-label="Chromium extension guides">
+          <Link href="/next-release">Version 0.7.0</Link>
           <Link href="/preview">Version 0.5.0</Link>
           <Link href="/docs">Version 0.2.0</Link>
-          <Link href="/next-release">Version 0.7.0 · Unreleased preview</Link>
         </nav>
         <nav aria-label="Other resources">
           <a href={repo + "/blob/main/mobile/docs/user-guide.md"}>

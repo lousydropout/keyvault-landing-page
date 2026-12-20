@@ -203,7 +203,8 @@ button {
   font-size: 13px;
   color: var(--muted);
 }
-.fine > a:first-child {
+.fine > a:first-child,
+.fine > span {
   flex-basis: 100%;
 }
 .fine a {

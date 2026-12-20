@@ -127,7 +127,7 @@ export default function Security() {
           <a href={extension + "utils/openpgp.ts"}>
             generated elliptic-curve keys
           </a>{" "}
-          for messaging. The 0.7.0 preview omits messaging. A future break of the recipient’s key could expose
+          for messaging. Keyvault 0.7.0 omits messaging. A future break of the recipient’s key could expose
           intercepted messages, even old ones. Never send a vault key or wallet
           recovery phrase through this feature.
         </dd>

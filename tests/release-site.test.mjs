@@ -13,17 +13,20 @@ const pages = new Map(
     ]),
 );
 
-test("store install and manual download are separated from the preview", () => {
+test("homepage leads with 0.7.0 while the Store delivers 0.5.0", () => {
   const home = pages.get("/home");
   assert.match(
     home,
-    /href="https:\/\/chromewebstore.google.com\/detail\/[^"]+" class="primary"/,
+    /href="https:\/\/chromewebstore.google.com\/detail\/[^"]+"/,
   );
   assert.match(
     home,
-    /releases\/download\/v0\.5\.0\/keyvault-chrome-0\.5\.0\.zip/,
+    /releases\/download\/v0\.7\.0\/keyvault-chrome-0\.7\.0\.zip" class="primary"/,
   );
-  assert.match(home, /0\.7\.0 preview \(unreleased\)/i);
+  assert.match(home, /Chrome Web Store · 0\.5\.0/);
+  assert.match(home, /Wait for the automatic update/);
+  for (const html of pages.values())
+    assert.doesNotMatch(html, /0\.7\.0 preview|unreleased 0\.7\.0/i);
   assert.match(pages.get("/preview"), /blob\/v0\.5\.0\/docs\/guide/);
   assert.match(pages.get("/next-release"), /Restore from\s+connections file/);
   assert.match(pages.get("/reliability"), /No independent audit/i);
@@ -66,13 +69,13 @@ test("public chain guidance separates login confidentiality from wallet authoriz
   assert.match(page, /href="\/security#impact"/);
 });
 
-test("preview guidance follows the integrated unsigned build", () => {
+test("release guidance points to the signed release tag", () => {
   const preview = pages.get("/next-release").replace(/\s+/g, " ");
   assert.match(preview, /even without edits or after restore/);
   assert.match(preview, /cannot restore a fresh profile/);
   const reliability = pages.get("/reliability");
-  assert.match(reliability, /commit\/f9aafa5/);
-  assert.match(reliability, /is unsigned/);
+  assert.match(reliability, /commit\/28b4dc8/);
+  assert.match(reliability, /signed tag/);
   assert.doesNotMatch(reliability, /9d12419|f94237b|28 packaged files/);
   assert.doesNotMatch(pages.get("/guide"), /preview-H0|Tools → Message keys/);
   assert.match(pages.get("/roadmap"), /Planned after 0.7.0/);

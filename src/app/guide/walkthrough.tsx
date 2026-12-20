@@ -7,8 +7,8 @@ import styles from "./guide.module.css";
 import { guide, releaseGuide, repo } from "@/components/links";
 
 const versions = {
+  preview: { name: "Extension · 0.7.0", manual: guide, first: "A01" },
   store: { name: "Extension · 0.5.0", manual: releaseGuide, first: "A01" },
-  preview: { name: "Extension · 0.7.0 preview", manual: guide, first: "A01" },
   mobile: {
     name: "Mobile app · Preview",
     manual: repo + "/blob/main/mobile/docs/user-guide.md",
@@ -110,7 +110,7 @@ function Steps({ task, version }: { task: Task; version: Version }) {
 }
 export default function Walkthrough() {
   const [ready, setReady] = useState(false);
-  const [version, setVersion] = useState<Version>("store");
+  const [version, setVersion] = useState<Version>("preview");
   const [current, setCurrent] = useState("A01");
   const [query, setQuery] = useState("");
   const target = useRef<HTMLDivElement>(null);
@@ -136,10 +136,16 @@ export default function Walkthrough() {
   useEffect(() => {
     setReady(true);
     function read() {
-      if (["#history", "#recovery", "#scenarios"].includes(location.hash)) {
-        requestAnimationFrame(() =>
-          document.getElementById(location.hash.slice(1))?.scrollIntoView(),
-        );
+      if (
+        ["#history", "#recovery", "#scenarios", "#storage"].includes(
+          location.hash,
+        )
+      ) {
+        requestAnimationFrame(() => {
+          const node = document.getElementById(location.hash.slice(1));
+          if (node instanceof HTMLDetailsElement) node.open = true;
+          node?.scrollIntoView();
+        });
         return;
       }
       if (location.hash === "#wallet-guide") {
@@ -150,7 +156,7 @@ export default function Walkthrough() {
       }
       const [v, id] = location.hash.slice(1).split("-");
       if (!location.hash) {
-        setVersion("store");
+        setVersion("preview");
         setCurrent("A01");
         setQuery("");
         return;
@@ -209,7 +215,7 @@ export default function Walkthrough() {
   if (!ready)
     return (
       <div className={styles.manuals}>
-        {(["store", "preview", "mobile"] as const).map((v) => (
+        {(["preview", "store", "mobile"] as const).map((v) => (
           <section key={v}>
             <h2>{versions[v].name}</h2>
             {available(v).map((t) => (

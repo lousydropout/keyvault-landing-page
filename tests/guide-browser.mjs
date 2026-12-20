@@ -316,6 +316,7 @@ try {
     const p = await open(width);
     const v = p.getByLabel("My version");
     await v.waitFor();
+    assert.equal(await v.inputValue(), "preview");
     await checkNavigation(p, width === 360);
     const title = p.locator("article div[tabindex] h2");
     const box = p.locator("ol input");
@@ -324,8 +325,8 @@ try {
     const storage = p.locator("details").filter({ hasText: "Help me choose" });
     await storage.locator("summary").click();
     for (const [i, destination] of [
-      "store-B01",
-      "store-S08",
+      "preview-B01",
+      "preview-G01",
       "preview-B05",
       "preview-C02",
     ].entries()) {
@@ -439,6 +440,8 @@ try {
     await lab.getByText("Reset scenario").click();
     assert.match(await result.innerText(), /GitHub/);
 
+    assert.equal(await lab.locator("select").inputValue(), "next");
+    await lab.locator("select").selectOption("github");
     // Exercise the same fragment while its anchor has been filtered out.
     await lab.locator("a").click();
     await p.locator('a[aria-current=step][href="#store-S05"]').waitFor();

@@ -49,7 +49,7 @@ export default function PreviewGuide() {
       <p>
         Install from the <a href={store}>Chrome Web Store</a> in Chrome or
         Brave. Open Keyvault from Extensions and check the version beside the
-        logo. The <Link href="/next-release">0.7.0 preview</Link> is unreleased.
+        logo. For the latest ZIP, see the <Link href="/next-release">0.7.0 guide</Link>.
       </p>
       <h3>Optional manual installation from the ZIP</h3>
       <ol>

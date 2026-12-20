@@ -75,8 +75,8 @@ const groups = [
       [HelpCircle, "FAQ", "Get answers to common questions", "/faq"],
       [
         Sparkles,
-        "0.7.0 preview",
-        "Explore the unreleased features",
+        "Keyvault 0.7.0",
+        "Install, upgrade and verify backups",
         "/next-release",
       ],
       [Github, "GitHub", "Browse the source code", repo],

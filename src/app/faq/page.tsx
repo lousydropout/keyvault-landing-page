@@ -9,8 +9,7 @@ export default function FAQ() {
       <details open>
         <summary>Do I need a wallet? Where is GitHub sync?</summary>
         <p>
-          The <Link href="/docs">0.2.0 release</Link> uses a wallet address. In{" "}
-          <Link href="/preview#github">version 0.5.0</Link>, choose{" "}
+          No. In <Link href="/guide#preview-B01">version 0.7.0</Link>, choose{" "}
           <strong>Use GitHub</strong> to sync with a private repository without
           a wallet.
         </p>
@@ -18,19 +17,19 @@ export default function FAQ() {
       <details>
         <summary>Where are S3 backups and verification?</summary>
         <p>
-          These features are in the{" "}
-          <Link href="/next-release">unreleased 0.7.0 preview</Link>. The 0.5.0
-          download supports GitHub and wallet storage.
+          Use Sync → Additional backups or Sync → Verify backups in the{" "}
+          <Link href="/next-release">0.7.0 release</Link>. The 0.5.0 download
+          supports GitHub and wallet storage.
         </p>
       </details>
       <details>
         <summary>Can I use a recovery code after logging out?</summary>
         <p>
-          In 0.5.0, a recovery code only resets a forgotten passphrase while the
-          local vault exists. Logging out clears the local copy, including
-          unsynced edits. To{" "}
-          <Link href="/preview#restore">restore from GitHub</Link>, keep your
-          private vault key file and independent access to the repository.
+          In 0.7.0 and 0.5.0, a recovery code only resets a forgotten passphrase
+          while the local vault exists. Logging out clears the local copy,
+          including unsynced edits. To{" "}
+          <Link href="/next-release#restore">restore from GitHub</Link>, keep
+          your private vault key file and independent access to the repository.
         </p>
       </details>
       <details>
@@ -65,9 +64,9 @@ export default function FAQ() {
       <details>
         <summary>When will my edits appear in another browser?</summary>
         <p>
-          With a primary GitHub vault in 0.5.0, Keyvault syncs after edits and
-          checks every minute while the panel is open and unlocked. In 0.2.0,
-          edits stay in your browser until you publish them.{" "}
+          With a primary GitHub vault, Keyvault syncs after edits and checks
+          every minute while the panel is open and unlocked. In 0.2.0, edits
+          stay in your browser until you publish them.{" "}
           <Link href="/docs#sync">Push your changes</Link> and wait for
           confirmation. Check that the other browser uses the same wallet
           address, encryption key and network. Refresh the credentials there

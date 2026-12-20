@@ -17,7 +17,7 @@ import {
 const tabs = [
   ["Login", KeyRound],
   ["Passkey", Fingerprint],
-  ["GitHub", Github],
+  ["Backups", ShieldCheck],
 ] as const;
 const examples = [
   {
@@ -38,13 +38,13 @@ const examples = [
     note: "Review the site and account before signing in",
   },
   {
-    title: "Verified on GitHub",
+    title: "All backups match",
     rows: [
-      [Github, "Private repository", "alex/keyvault"],
-      [GitBranch, "Branch", "main"],
-      [RefreshCw, "Last sync", "All changes synced"],
+      [Github, "Primary", "GitHub"],
+      [GitBranch, "Backup", "S3"],
+      [RefreshCw, "Deep verification", "Revision 12"],
     ],
-    note: "Keep your backup key outside the repository",
+    note: "Keep the vault key separate from backups",
   },
 ] as const;
 
@@ -102,7 +102,7 @@ export default function Preview() {
       <div className="panel">
         <div className="rail">
           <ShieldCheck size={21} /> Keyvault
-          <span>0.5.0 demo</span>
+          <span>0.7.0 demo</span>
         </div>
         <div className="switcher" role="group" aria-label="Preview section">
           {tabs.map(([label, Icon], i) => (

@@ -1,9 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { guide } from "@/components/links";
+import {
+  guide,
+  latestRelease,
+  latestZip,
+  latestPdf,
+  repo,
+} from "@/components/links";
 
 export const metadata = {
-  title: "Keyvault 0.7.0 preview | Storage and recovery",
+  title: "Keyvault 0.7.0 | Installation, storage and recovery",
   description:
     "Choose a primary vault, add S3 backups and test recovery before changing devices.",
 };
@@ -11,21 +17,22 @@ export const metadata = {
 export default function NextRelease() {
   return (
     <article className="reading">
-      <p className="eyebrow">Chromium extension · 0.7.0 preview · Unreleased</p>
-      <h1>How will you recover your vault?</h1>
+      <p className="eyebrow">Chromium extension · 0.7.0</p>
+      <h1>Install or upgrade Keyvault 0.7.0</h1>
       <p className="lead">
         Keep GitHub as your primary vault and add S3 backups, or choose
         S3-compatible storage as your primary. Wallet mode is separate. Publish
         wallet updates manually on Astar or Base.
       </p>
       <aside>
-        Check the version beside the Keyvault logo. For earlier builds, use the{" "}
+        <strong>Installed from the Chrome Web Store?</strong> Wait for the
+        automatic update. A separate unpacked installation starts with its own
+        local vault. Check the version beside the logo and follow the{" "}
         <Link href="/preview">0.5.0 guide</Link> or the{" "}
-        <Link href="/docs">0.2.0 guide</Link>. The 0.5.0 ZIP does not include
-        these new recovery options.
+        <Link href="/docs">0.2.0 guide</Link> until your browser updates.
       </aside>
       <aside>
-        <strong>Before trying 0.7.0 with GitHub</strong>
+        <strong>Before upgrading a GitHub vault</strong>
         <p>
           The first connected sync can upgrade the repository automatically,
           even without edits or after restore. Keyvault 0.5.0 cannot use the
@@ -36,6 +43,33 @@ export default function NextRelease() {
         </p>
         <Link href="/guide#history">Explore the new file layout</Link>
       </aside>
+      <h2 id="install">Manual installation</h2>
+      <p>
+        <a href={latestZip}>Download the 0.7.0 ZIP</a> and compare its checksum
+        with the <a href={latestRelease}>GitHub release</a>. Extract the ZIP
+        before loading it.
+      </p>
+      <ul>
+        <li>
+          <strong>New installation.</strong> Open the Extensions page in Chrome
+          or Brave, enable Developer mode, choose Load unpacked and select the
+          extracted folder. Open Keyvault and check for 0.7.0.
+        </li>
+        <li>
+          <strong>Already using an unpacked version?</strong> Keep the same
+          browser profile, folder path and extension ID. Follow the{" "}
+          <a
+            href={repo + "/blob/main/README.md#upgrading-an-unpacked-extension"}
+          >
+            upgrade instructions
+          </a>{" "}
+          before replacing files.
+        </li>
+      </ul>
+      <p>
+        <Link href="/guide">Open the interactive guide</Link> ·{" "}
+        <a href={guide}>Full 0.7.0 guide</a> · <a href={latestPdf}>PDF</a>
+      </p>
       <nav aria-label="Recovery guide">
         <a href="#prepare">Prepare</a>
         <a href="#check">Check backups</a>
@@ -157,7 +191,7 @@ export default function NextRelease() {
       <p>
         <Link href="/reliability">Review the release checks</Link> ·{" "}
         <Link href="/roadmap">Explore the roadmap</Link> ·{" "}
-        <a href={guide}>Read the full development guide</a> ·{" "}
+        <a href={guide}>Read the 0.7.0 guide</a> ·{" "}
         <Link href="/about#support">Get help</Link>
       </p>
     </article>

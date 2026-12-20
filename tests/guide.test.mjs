@@ -58,9 +58,6 @@ test("the three Chromium extension versions are grouped separately from mobile",
   assert.ok(manuals);
   assert.match(manuals, /href="\/preview">Version 0\.5\.0/);
   assert.match(manuals, /href="\/docs">Version 0\.2\.0/);
-  assert.match(
-    manuals,
-    /href="\/next-release">Version 0\.7\.0 · Unreleased preview/,
-  );
+  assert.match(manuals, /href="\/next-release">Version 0\.7\.0/);
   assert.doesNotMatch(manuals, /mobile|desktop|wallet/i);
 });

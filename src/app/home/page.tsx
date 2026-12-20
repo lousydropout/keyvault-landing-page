@@ -1,9 +1,8 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Chrome,
-  Github,
+  Database,
   Download,
   BookOpen,
   Sigma,
@@ -14,7 +13,7 @@ import {
 import Design from "@/components/design";
 import KeySearch from "@/components/key-search";
 import Preview from "@/components/preview";
-import { store, releaseZip, papers } from "@/components/links";
+import { store, latestZip, latestRelease, papers } from "@/components/links";
 
 const publications = [
   [
@@ -39,25 +38,25 @@ const publications = [
 
 const features = [
   [
-    Github,
-    "Sync with GitHub",
-    "Keep an encrypted copy in a private repository you own. Keyvault checks for changes while the panel is open and unlocked. No wallet required.",
-    "Set up a repository",
-    "github",
-  ],
-  [
-    KeyRound,
-    "Sign in from one place",
-    "Fill a password, copy a one-time code or approve a passkey on a compatible site. Review the site and account before you sign in.",
-    "Explore sign-in options",
-    "logins",
+    Database,
+    "Choose your storage",
+    "Sync to a private GitHub repository or an S3-compatible bucket. Prefer a wallet? Publish encrypted updates to Astar or Base when you choose.",
+    "Compare storage options",
+    "/guide#storage",
   ],
   [
     ShieldCheck,
-    "Choose when to unlock",
-    "Start with a five-minute lock. On a personal device, you can remember access for a set time or until the browser restarts or the screen locks.",
-    "Compare lock settings",
-    "protection",
+    "Check your backups",
+    "Keep GitHub as your main vault and add an S3 backup. Run a deep check to see whether both copies contain the same history.",
+    "Read a sample report",
+    "/next-release#check",
+  ],
+  [
+    KeyRound,
+    "Practice recovery",
+    "Imagine losing your laptop. See what you could recover with your vault key, saved files and access to storage.",
+    "Try a recovery scenario",
+    "/guide#recovery",
   ],
 ] as const;
 
@@ -68,7 +67,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">
             <span />
-            Chrome &amp; Brave · 0.5.0
+            Keyvault 0.7.0 · Chrome &amp; Brave
           </p>
           <h1>
             Your logins.
@@ -76,28 +75,28 @@ export default function Home() {
             <em>Your storage.</em>
           </h1>
           <p className="intro">
-            Keep passwords, passkeys and one-time codes in Chrome’s side panel.
-            Sync your encrypted vault to a private GitHub repository or publish
-            updates with your wallet.
+            Manage passwords, passkeys and one-time codes in your browser. Sync
+            with GitHub or S3, keep an encrypted backup and check that it
+            matches your vault.
           </p>
           <div className="actions">
-            <a href={store} className="primary">
-              <Chrome size={18} /> Install from Chrome Web Store{" "}
-              <ArrowUpRight size={15} />
+            <a href={latestZip} className="primary">
+              <Download size={18} /> Download 0.7.0 ZIP
             </a>
-            <a href={releaseZip} className="textlink">
-              <Download size={18} /> Download 0.5.0 ZIP
-            </a>
+            <Link href="/next-release" className="textlink">
+              Install or upgrade <ArrowRight size={16} />
+            </Link>
           </div>
           <p className="fine">
-            <Link href="/next-release">
-              0.7.0 preview (unreleased) · S3 backups and recovery
-            </Link>
-            <Link href="/guide">Find step-by-step instructions</Link>
+            <a href={store}>
+              <Chrome size={16} aria-hidden="true" className="inline mr-1" />
+              Chrome Web Store · 0.5.0
+            </a>
             <span>
-              Already on 0.2.0?{" "}
-              <Link href="/docs">Read the extension guide</Link>
+              Already installed from the Store? Wait for the automatic update.
             </span>
+            <a href={latestRelease}>Release notes and checksum</a>
+            <Link href="/guide">User guide</Link>
           </p>
           <a className="textlink mt-5 text-[var(--iris)]" href="#design">
             Explore the math and design <ArrowRight size={16} />
@@ -105,8 +104,6 @@ export default function Home() {
         </div>
         <Preview />
       </section>
-      <Design />
-      <KeySearch />
       <section className="steps">
         <Link
           className="textlink float-right text-[var(--iris)] max-md:float-none max-md:mb-6"
@@ -114,7 +111,7 @@ export default function Home() {
         >
           Try the interactive demo <ArrowRight size={17} />
         </Link>
-        <p className="eyebrow">Inside version 0.5.0</p>
+        <p className="eyebrow">Inside Keyvault 0.7.0</p>
         <h2>From your first login to your next device</h2>
         <div className="columns">
           {features.map(([Icon, title, body, label, anchor]) => (
@@ -124,20 +121,22 @@ export default function Home() {
               </div>
               <h3>{title}</h3>
               <p>{body}</p>
-              <Link href={"/preview#" + anchor}>
+              <Link href={anchor}>
                 {label} <ArrowRight size={16} />
               </Link>
             </div>
           ))}
         </div>
       </section>
+      <Design />
+      <KeySearch />
       <aside className="callout">
         <div>
-          <h2>Already using Keyvault with a wallet?</h2>
+          <h2>Upgrading from Keyvault 0.2.0?</h2>
           <p>
             Save your encryption key and an encrypted export before upgrading.
             <br />
-            You can keep Astar or Base, or move your vault to GitHub in 0.5.0.
+            Keep Astar or Base, or move to GitHub or S3 in 0.7.0.
           </p>
         </div>
         <Link href="/docs#files" className="outline-link">
@@ -148,7 +147,7 @@ export default function Home() {
         <p className="eyebrow">Project papers · Security and storage</p>
         <h2>How Keyvault protects your logins</h2>
         <Link className="textlink text-[var(--iris)]" href="/guide#scenarios">
-          Try three 0.7.0 preview scenarios about storage, edits and exports{" "}
+          Try three 0.7.0 scenarios about storage, edits and exports{" "}
           <ArrowRight size={17} />
         </Link>
         <div className="columns">

@@ -355,7 +355,7 @@ function Changes() {
 export default function Scenarios() {
   return (
     <section className={styles.lab} id="scenarios">
-      <p className="eyebrow">0.7.0 · Unreleased preview</p>
+      <p className="eyebrow">Keyvault 0.7.0</p>
       <h2>What could go wrong?</h2>
       <p>
         Change a fictional example to see the outcome. No files or account

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { repo } from "@/components/links";
+import { repo, latestRelease } from "@/components/links";
 
 export const metadata = {
   title: "Security & Reliability | Keyvault 0.7.0",
@@ -14,7 +14,7 @@ const runs = repo + "/actions/runs/";
 export default function Reliability() {
   return (
     <article className="reading">
-      <p className="eyebrow">0.7.0 unreleased preview · 19 December 2026</p>
+      <p className="eyebrow">Keyvault 0.7.0 · 19 December 2026</p>
       <h1>Security &amp; Reliability</h1>
       <p className="lead">
         What happens when a site loses access, a backup falls behind or a
@@ -22,27 +22,23 @@ export default function Reliability() {
         the evidence ends.
       </p>
       <aside>
-        <strong>Release checks are still open.</strong> These results come from
-        internal testing. No independent audit is claimed. See the{" "}
-        <a href={repo + "/blob/main/docs/releases/chrome-0.7.0.md"}>
-          current checklist
-        </a>
-        .
+        These results come from internal testing. No independent audit is
+        claimed.
       </aside>
       <h2>Which build was tested?</h2>
       <p>
-        The integrated preview{" "}
-        <a href={repo + "/commit/f9aafa5cae18207aaaa896be4dc15f7d04bc0647"}>
-          f9aafa5
-        </a>{" "}
-        is unsigned. The local ZIP matched a separate clean build of the same
-        extension changes. Earlier signed packages are superseded. Signing and
-        final release checks are still pending.
+        The <a href={latestRelease}>0.7.0 release</a> points to{" "}
+        <a href={repo + "/commit/28b4dc8547f2cb7ec0f3dd39b68b7366ffbad477"}>
+          28b4dc8
+        </a>
+        . To check a manual download, compare the SHA-256 of the extension ZIP
+        with the published checksum. The release includes a signed tag and
+        verification instructions.
       </p>
       <p>
-        Inspect the <a href={runs + "50546016839"}>test run</a> and{" "}
-        <a href={runs + "50546016964"}>automated security checks</a> for this
-        revision. The browser checks below include earlier rehearsals.
+        Inspect the <a href={runs + "50569853299"}>test run</a> and{" "}
+        <a href={runs + "50569853254"}>automated security checks</a>. The
+        browser checks below include earlier rehearsals.
       </p>
       <h2>What did the tests cover?</h2>
       <ul>
@@ -58,10 +54,10 @@ export default function Reliability() {
           removing your original profile.
         </li>
         <li>
-          <strong>Simulated storage.</strong> Chromium exercised six primary
-          and backup combinations using synthetic data in the extracted build.
-          These tests do not establish that live providers will accept a
-          particular account or configuration.
+          <strong>Simulated storage.</strong> Chromium exercised six primary and
+          backup combinations using synthetic data in the extracted build. These
+          tests do not establish that live providers will accept a particular
+          account or configuration.
         </li>
         <li>
           <strong>Live storage.</strong>{" "}
@@ -69,8 +65,8 @@ export default function Reliability() {
             Earlier builds
           </a>{" "}
           exercised a private GitHub repository through a test bridge and
-          temporary S3 storage. Direct GitHub token setup and remaining live
-          combinations still need checks on the replacement candidate.
+          temporary S3 storage. Those rehearsals do not cover every live
+          provider configuration.
         </li>
         <li>
           <strong>Wallet sync.</strong> Local Hardhat tests covered edits and

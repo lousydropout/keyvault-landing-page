@@ -71,7 +71,7 @@ export default function Roadmap() {
         </p>
         <Draft />
         <p>
-          The 0.7.0 preview has no messaging, contact management or page
+          Keyvault 0.7.0 has no messaging, contact management or page
           detection for messages. It preserves earlier encrypted contacts and
           message keys in synced history during backup and recovery. Wallet-only
           contacts stay in the original browser profile and disappear on logout.

@@ -90,7 +90,7 @@ function plan(a: Answer, source: string) {
   ];
 }
 export default function Recovery() {
-  const [source, setSource] = useState("github");
+  const [source, setSource] = useState("next");
   const [answers, setAnswers] = useState(initial);
   const [title, why, link] = plan(answers, source);
   return (
@@ -105,9 +105,9 @@ export default function Recovery() {
             setAnswers(initial);
           }}
         >
+          <option value="next">GitHub · 0.7.0</option>
+          <option value="s3">S3 · 0.7.0</option>
           <option value="github">GitHub · 0.5.0</option>
-          <option value="next">GitHub · 0.7.0 preview</option>
-          <option value="s3">S3 · 0.7.0 preview</option>
         </select>
         {(Object.keys(choices) as (keyof Answer)[])
           .filter(
@@ -132,7 +132,7 @@ export default function Recovery() {
           ))}
         <button
           onClick={() => {
-            setSource("github");
+            setSource("next");
             setAnswers(initial);
           }}
         >

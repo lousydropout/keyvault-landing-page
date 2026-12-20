@@ -11,22 +11,21 @@ export default function Pricing() {
       </p>
       <h2>Does GitHub sync have a network fee?</h2>
       <p>
-        <Link href="/preview#github">Version 0.5.0</Link> can sync to a private
-        repository without blockchain transactions. Your GitHub account limits
-        apply.
+        <Link href="/guide#preview-B01">Version 0.7.0</Link> can sync to a
+        private repository without blockchain transactions. Your GitHub account
+        limits apply.
       </p>
       <h2>What will S3 backups cost?</h2>
       <p>
-        In the <Link href="/next-release">unreleased 0.7.0 preview</Link>, your
-        storage provider may charge for requests, retained versions and
-        downloads during verification or recovery.
+        In the <Link href="/next-release">0.7.0 release</Link>, your storage
+        provider may charge for requests, retained versions and downloads during
+        verification or recovery.
       </p>
       <h2>What does a blockchain backup cost?</h2>
       <p>
-        In the 0.2.0 release and in 0.5.0 blockchain mode, publishing encrypted
-        changes requires a blockchain transaction. You pay the network in{" "}
-        <strong>ASTR on Astar</strong> or <strong>ETH on Base</strong>. Keyvault
-        receives none of that fee.
+        In blockchain mode, publishing encrypted changes requires a blockchain
+        transaction. You pay the network in <strong>ASTR on Astar</strong> or{" "}
+        <strong>ETH on Base</strong>. Keyvault receives none of that fee.
       </p>
       <h2>How much will I pay?</h2>
       <p>

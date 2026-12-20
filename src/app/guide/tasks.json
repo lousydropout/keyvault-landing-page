@@ -6,7 +6,7 @@
     ],
     "title": "Install or upgrade",
     "steps": [
-      "Install 0.5.0 from the Chrome Web Store. The 0.7.0 preview is unreleased. For a supplied development ZIP, extract it and use Extensions → Developer mode → Load unpacked in a separate profile.",
+      "For a Store installation, wait for the automatic update. For a new manual install, extract the 0.7.0 release ZIP and choose Extensions → Developer mode → Load unpacked. A separate installation starts with its own local vault.",
       "For an unpacked upgrade, sync all devices and save the key and encrypted JSON. Before the first 0.7.0 sync, update every browser sharing the GitHub vault. The upgraded history requires 0.7.0. Replace the files in the same folder and reload that extension.",
       "Open the toolbar icon. Check the version, extension ID and login count. A different ID has separate storage. Keep the original profile."
     ]
@@ -92,7 +92,7 @@
     "title": "Use an alternate GitHub setup",
     "steps": [
       "If advanced creation is available and you already have a short-lived creation token, review the owner and name before creating. Replace that token with one limited to the new repository.",
-      "The packaged preview uses a repository token. Device sign-in is development-only. Start sign-in, compare the displayed code and approve the expected account on GitHub. Reject mismatches and restart expired requests.",
+      "The packaged extension uses a repository token. Device sign-in is development-only. Start sign-in, compare the displayed code and approve the expected account on GitHub. Reject mismatches and restart expired requests.",
       "Check the account and repository in Keyvault. If neither option appears, create a private repository on GitHub first and use a repository token."
     ]
   },

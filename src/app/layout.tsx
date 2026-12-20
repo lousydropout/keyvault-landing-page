@@ -13,9 +13,9 @@ export const metadata: Metadata = {
       { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
     ],
   },
-  title: "Keyvault | Open-source password manager for Chrome",
+  title: "Keyvault 0.7.0 | Open-source password manager for Chrome and Brave",
   description:
-    "Manage passwords, passkeys and one-time codes in Chrome or Brave with Keyvault 0.5.0. Explore S3 backups in the unreleased 0.7.0 preview.",
+    "Manage passwords, passkeys and one-time codes in Chrome or Brave with Keyvault 0.7.0. Sync with GitHub or S3, verify backups and practice recovery.",
 };
 
 export const viewport: Viewport = {

@@ -33,7 +33,7 @@ export default function History() {
   const [fault, setFault] = useState<keyof typeof cases>("intact");
   return (
     <section className={styles.lab} id="history">
-      <p className="eyebrow">0.7.0 preview · GitHub simulation</p>
+      <p className="eyebrow">0.7.0 · GitHub simulation</p>
       <h2>Why are there still files after I delete a login?</h2>
       <p>
         Deleting a login removes it from your current vault. Earlier encrypted

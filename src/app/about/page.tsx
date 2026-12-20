@@ -32,16 +32,15 @@ export default function About() {
       <p>
         Keyvault encrypts your records in your browser. You can publish
         encrypted updates to Astar or Base by approving transactions in your
-        wallet. The{" "}
-        <Link href="/preview#github">GitHub option in 0.5.0</Link> lets
+        wallet. The <Link href="/guide#preview-B01">GitHub option</Link> lets
         you sync with a private repository instead, without a wallet.
       </p>
       <p>
         If you lose your laptop, you can restore your vault with the original
         key file and a copy of your encrypted records. I can’t replace a lost
         key, so keep the two files separately and{" "}
-        <Link href="/preview#restore">test a restore</Link> while your first
-        browser still works.
+        <Link href="/next-release#restore">test a restore</Link> while your
+        first browser still works.
       </p>
 
       <h2>Explore the project</h2>
@@ -52,15 +51,19 @@ export default function About() {
       </p>
       <h2 id="support">Get help or report a problem</h2>
       <p>
-        For general questions, <a href={repo + "/issues"}>open a GitHub issue</a>.
-        Include your browser, Keyvault version and steps to reproduce using
-        fictional data. GitHub issues are public.
+        For general questions,{" "}
+        <a href={repo + "/issues"}>open a GitHub issue</a>. Include your
+        browser, Keyvault version and steps to reproduce using fictional data.
+        GitHub issues are public.
       </p>
       <p>
         For a suspected security issue,{" "}
-        <a href="mailto:lousydropout@gmail.com">email the developer privately</a>.
-        Leave passwords, tokens, recovery codes, key files and vault backups out
-        of all reports. Check screenshots for sensitive details before sharing.
+        <a href="mailto:lousydropout@gmail.com">
+          email the developer privately
+        </a>
+        . Leave passwords, tokens, recovery codes, key files and vault backups
+        out of all reports. Check screenshots for sensitive details before
+        sharing.
       </p>
     </article>
   );

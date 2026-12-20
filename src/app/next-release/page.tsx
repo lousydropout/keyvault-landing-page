@@ -5,6 +5,7 @@ import {
   latestRelease,
   latestZip,
   latestPdf,
+  store,
   repo,
 } from "@/components/links";
 
@@ -25,11 +26,16 @@ export default function NextRelease() {
         wallet updates manually on Astar or Base.
       </p>
       <aside>
-        <strong>Installed from the Chrome Web Store?</strong> Wait for the
-        automatic update. A separate unpacked installation starts with its own
-        local vault. Check the version beside the logo and follow the{" "}
+        <strong>Chrome and Brave</strong>
+        <p>
+          <a href={store}>Install Keyvault 0.7.0 from the Chrome Web Store</a>.
+          If you already installed it from the Store, keep that installation for
+          automatic updates. A separate unpacked installation starts with its
+          own local vault.
+        </p>
+        Check the version beside the logo. For earlier versions, see the{" "}
         <Link href="/preview">0.5.0 guide</Link> or the{" "}
-        <Link href="/docs">0.2.0 guide</Link> until your browser updates.
+        <Link href="/docs">0.2.0 guide</Link>.
       </aside>
       <aside>
         <strong>Before upgrading a GitHub vault</strong>

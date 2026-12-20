@@ -6,7 +6,7 @@
     ],
     "title": "Install or upgrade",
     "steps": [
-      "For a Store installation, wait for the automatic update. For a new manual install, extract the 0.7.0 release ZIP and choose Extensions → Developer mode → Load unpacked. A separate installation starts with its own local vault.",
+      "Install Keyvault 0.7.0 from the Chrome Web Store in Chrome or Brave. Keep existing Store installations for automatic updates. For a new manual install, extract the 0.7.0 release ZIP and choose Extensions → Developer mode → Load unpacked. A separate installation starts with its own local vault.",
       "For an unpacked upgrade, sync all devices and save the key and encrypted JSON. Before the first 0.7.0 sync, update every browser sharing the GitHub vault. The upgraded history requires 0.7.0. Replace the files in the same folder and reload that extension.",
       "Open the toolbar icon. Check the version, extension ID and login count. A different ID has separate storage. Keep the original profile."
     ]

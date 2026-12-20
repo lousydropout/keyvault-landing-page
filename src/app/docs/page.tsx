@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { store, wallet } from "@/components/links";
+import { wallet } from "@/components/links";
 
 export const metadata = { title: "Chrome 0.2.0 setup and restore | Keyvault" };
 const videos = [
@@ -42,9 +42,10 @@ export default function Guide() {
       <h2 id="encryption">Create a vault and save the key</h2>
       <ol>
         <li>
-          Check the version of <a href={store}>Keyvault</a> in Chrome. For
-          0.5.0, use the <Link href="/preview">0.5.0 guide</Link>. For 0.2.0,
-          open it from the browser’s Extensions menu.
+          Check the version beside the Keyvault logo. For 0.7.0, see the{" "}
+          <Link href="/next-release">current guide</Link>. For 0.5.0, use the{" "}
+          <Link href="/preview">0.5.0 guide</Link>. For 0.2.0, open it from the
+          browser’s Extensions menu.
         </li>
         <li>
           At the <strong>pubkey</strong> prompt, paste your public wallet
@@ -97,9 +98,9 @@ export default function Guide() {
           <a href={wallet}>wallet sync page</a> with the network selected.
         </li>
         <li>
-          Choose <strong>Connect wallet</strong> and use the matching MetaMask account.
-          Check the address and network. If prompted, switch networks in your
-          wallet.
+          Choose <strong>Connect wallet</strong> and use the matching MetaMask
+          account. Check the address and network. If prompted, switch networks
+          in your wallet.
         </li>
         <li>
           Keep that tab active. In the extension, return to{" "}

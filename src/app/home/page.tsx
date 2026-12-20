@@ -80,21 +80,18 @@ export default function Home() {
             matches your vault.
           </p>
           <div className="actions">
-            <a href={latestZip} className="primary">
-              <Download size={18} /> Download 0.7.0 ZIP
+            <a href={store} className="primary">
+              <Chrome size={18} aria-hidden="true" /> Install from Chrome Web
+              Store
             </a>
-            <Link href="/next-release" className="textlink">
-              Install or upgrade <ArrowRight size={16} />
-            </Link>
+            <a href={latestZip} className="textlink">
+              <Download size={18} aria-hidden="true" /> Download 0.7.0 ZIP
+            </a>
           </div>
           <p className="fine">
-            <a href={store}>
-              <Chrome size={16} aria-hidden="true" className="inline mr-1" />
-              Chrome Web Store · 0.5.0
-            </a>
-            <span>
-              Already installed from the Store? Wait for the automatic update.
-            </span>
+            <Link href="/next-release">
+              Upgrading a GitHub vault? Read this before syncing
+            </Link>
             <a href={latestRelease}>Release notes and checksum</a>
             <Link href="/guide">User guide</Link>
           </p>

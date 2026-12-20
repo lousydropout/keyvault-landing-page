@@ -45,13 +45,14 @@ export default function PreviewGuide() {
         <a href={releaseGuide}>0.5.0 guide ↗</a>
         <a href={pdf}>0.5.0 PDF ↗</a>
       </nav>
-      <h2 id="install">Install Keyvault 0.5.0</h2>
+      <h2 id="install">Using an older installation</h2>
       <p>
-        Install from the <a href={store}>Chrome Web Store</a> in Chrome or
-        Brave. Open Keyvault from Extensions and check the version beside the
-        logo. For the latest ZIP, see the <Link href="/next-release">0.7.0 guide</Link>.
+        The <a href={store}>Chrome Web Store</a> now distributes 0.7.0. If the
+        version beside the Keyvault logo is 0.5.0, these instructions still
+        apply. Before syncing with 0.7.0, read the{" "}
+        <Link href="/next-release">upgrade guide</Link>.
       </p>
-      <h3>Optional manual installation from the ZIP</h3>
+      <h3>Archived 0.5.0 ZIP</h3>
       <ol>
         <li>
           <a href={releaseZip}>Download the Chrome 0.5.0 ZIP</a> from the

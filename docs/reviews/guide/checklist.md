@@ -107,3 +107,10 @@ The local static build passed with the existing Browserslist data warning. Four 
 - [x] Check the public GitHub ZIP against the published SHA-256 and confirm versioned Markdown and PDF links. The Store still listed 0.5.0 at review time.
 - [x] Put the download, setup and Store guidance first. [Desktop](lead-1440.png) · [Phone](lead-360.png)
 - [x] Check the homepage at five widths, the storage shortcut, seven static tests, 58 task links and 400 recovery combinations at both browser test widths. Axe reported no violations across 17 pages at those widths.
+
+## Chrome Web Store release · December 20, 2026
+
+- [x] Confirmed the public Chrome Web Store listing shows 0.7.0. This supersedes the earlier 0.5.0 Store check.
+- [x] Made the Store the primary install action and kept the 0.7.0 ZIP secondary. Checked older guides and GitHub migration guidance.
+- [x] Static build and seven tests passed. Chromium walkthroughs passed at 360 and 1440 pixels. Automated accessibility and layout checks reported no issues.
+- [x] Checked the homepage at five widths from 320 to 1440 pixels. See [mobile](store-360.png) and [desktop](store-1440.png).

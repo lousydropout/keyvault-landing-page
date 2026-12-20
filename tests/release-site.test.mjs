@@ -13,18 +13,26 @@ const pages = new Map(
     ]),
 );
 
-test("homepage leads with 0.7.0 while the Store delivers 0.5.0", () => {
+test("Chrome Web Store is the primary 0.7.0 installation with a matching manual ZIP", () => {
   const home = pages.get("/home");
   assert.match(
     home,
-    /href="https:\/\/chromewebstore.google.com\/detail\/[^"]+"/,
+    /href="https:\/\/chromewebstore.google.com\/detail\/[^"]+" class="primary"/,
   );
   assert.match(
     home,
-    /releases\/download\/v0\.7\.0\/keyvault-chrome-0\.7\.0\.zip" class="primary"/,
+    /releases\/download\/v0\.7\.0\/keyvault-chrome-0\.7\.0\.zip" class="textlink"/,
   );
-  assert.match(home, /Chrome Web Store · 0\.5\.0/);
-  assert.match(home, /Wait for the automatic update/);
+  assert.match(home, /Install from Chrome Web Store/);
+  assert.match(
+    pages.get("/next-release"),
+    /Install Keyvault 0\.7\.0 from the Chrome Web Store/,
+  );
+  assert.doesNotMatch(
+    home,
+    /Chrome Web Store · 0\.5\.0|Wait for the automatic update/,
+  );
+  assert.match(pages.get("/preview"), /Archived 0\.5\.0 ZIP/);
   for (const html of pages.values())
     assert.doesNotMatch(html, /0\.7\.0 preview|unreleased 0\.7\.0/i);
   assert.match(pages.get("/preview"), /blob\/v0\.5\.0\/docs\/guide/);

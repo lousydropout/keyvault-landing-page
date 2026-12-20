@@ -48,7 +48,6 @@ button {
 .bar,
 .brand,
 .bar nav,
-.foot,
 .outline-link,
 .actions,
 .primary,
@@ -95,12 +94,6 @@ button {
 }
 .bar nav {
   gap: clamp(14px, 1.7vw, 24px);
-}
-.foot {
-  gap: 32px;
-}
-.bar nav,
-.foot {
   color: #c8cddd;
   font-size: 14px;
   font-weight: 500;
@@ -423,9 +416,32 @@ button {
   border-top: 1px solid var(--line);
   padding: 32px 0;
   margin-top: var(--page-space);
-  flex-wrap: wrap;
   font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
+}
+.foot-legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.foot nav {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  justify-items: start;
+  gap: 12px 24px;
+  color: #c8cddd;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
 }
 .foot span {
   margin-right: auto;
@@ -638,8 +654,15 @@ button {
     flex-direction: column;
     padding: 24px;
   }
-  .foot {
-    gap: 16px;
+}
+@media (max-width: 640px) {
+  .foot nav {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 12px;
+  }
+  .foot-legal {
+    justify-content: flex-start;
+    column-gap: 16px;
   }
   .foot span {
     width: 100%;
@@ -698,8 +721,7 @@ button {
     font-size: 11px;
   }
   .foot {
-    gap: 14px;
-    font-size: 12px;
+    padding: 24px 0;
   }
 }
 .risk {

@@ -42,6 +42,16 @@ async function checkSpacing(p, width) {
   assert.equal(await gap("article > section:last-child", "footer"), pageGap);
   await p.goto("http://localhost/home");
   await p.evaluate(() => document.fonts.ready);
+  const rows = await p.locator("footer nav a").evaluateAll((links) =>
+    Object.values(
+      links.reduce((counts, link) => {
+        counts[link.offsetTop] = (counts[link.offsetTop] || 0) + 1;
+        return counts;
+      }, {}),
+    ),
+  );
+  assert.deepEqual(rows, width <= 640 ? [2, 2, 2, 2] : [4, 4]);
+  assert.equal(await p.locator("footer .foot-legal a").count(), 2);
   assert.equal(await gap("#papers h2", "#papers > .textlink"), 16);
   assert.equal(await gap("#papers > .textlink", "#papers .columns"), groupGap);
   await p.goto("http://localhost/next-release");
